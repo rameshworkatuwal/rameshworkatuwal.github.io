@@ -335,3 +335,6 @@ html:not([data-theme="light"]) body .album-folder:not(:has(.album-folder-frame))
 html:not([data-theme="light"]) body .album-folder:not(:has(.album-folder-frame)) .camera-meta{
   background:rgba(255,255,255,.06)!important;border-color:rgba(150,175,215,.16)!important}
 html:not([data-theme="light"]) body .album-folder:not(:has(.album-folder-frame)) .camera-meta b{color:#dfe5f0!important}
+
+/* keep the footer at the bottom when the portfolio has no tab open */
+html body main.portfolio-page{min-height:calc(100svh - 230px)}
