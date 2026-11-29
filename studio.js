@@ -3,9 +3,6 @@
    Everything here is additive and progressive: the site works
    without it, and it backs off for touch screens, reduced motion
    and keyboard users.
-     · cursor ring with context labels (desktop only)
-     · magnetic buttons
-     · word-by-word title reveal
      · nav that hides on scroll down, returns on scroll up
      · scroll progress hairline
      · command palette (Ctrl/⌘ + K, or "/")
@@ -19,7 +16,6 @@
 
   var root = document.documentElement;
   var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var mqFine = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   function ready(fn) {
     if (document.readyState !== 'loading') fn();
@@ -88,99 +84,6 @@
     }, { passive: true });
     if (nav) nav.addEventListener('focusin', function () { nav.classList.remove('st-hide'); });
     update();
-  }
-
-  /* ---------- word-by-word title reveal ---------- */
-  function splitTitles() {
-    if (mqReduce.matches || !('IntersectionObserver' in window)) return;
-    qsa('.page-title, .htitle').forEach(function (h) {
-      if (h.dataset.stSplit) return;
-      h.dataset.stSplit = '1';
-      var i = 0;
-      function wrapText(node) {
-        var parts = node.textContent.split(/(\s+)/);
-        var frag = document.createDocumentFragment();
-        parts.forEach(function (p) {
-          if (!p) return;
-          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
-          var w = el('span', 'st-w');
-          var inner = el('span', 'st-wi');
-          inner.textContent = p;
-          inner.style.setProperty('--i', i++);
-          w.appendChild(inner);
-          frag.appendChild(w);
-        });
-        node.parentNode.replaceChild(frag, node);
-      }
-      [h].concat(qsa('*', h)).forEach(function (n) {
-        Array.prototype.slice.call(n.childNodes).forEach(function (c) {
-          if (c.nodeType === 3 && c.textContent.trim()) wrapText(c);
-        });
-      });
-      h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
-      h.classList.add('st-split');
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { h.classList.add('st-in'); io.disconnect(); }
-        });
-      }, { threshold: 0.2 });
-      io.observe(h);
-    });
-  }
-
-  /* ---------- cursor ring + magnetic hover ---------- */
-  function cursor() {
-    if (!mqFine.matches || mqReduce.matches) return;
-    var ring = el('div', 'st-cursor', '<span class="st-cursor-label"></span>');
-    var dot = el('div', 'st-cursor-dot');
-    ring.setAttribute('aria-hidden', 'true');
-    dot.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(ring);
-    document.body.appendChild(dot);
-    var label = ring.firstChild;
-    var x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, shown = false, running = false;
-
-    function loop() {
-      rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
-      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
-      if (Math.abs(x - rx) + Math.abs(y - ry) > 0.2) requestAnimationFrame(loop);
-      else running = false;
-    }
-    window.addEventListener('pointermove', function (e) {
-      if (e.pointerType && e.pointerType !== 'mouse') return;
-      x = e.clientX; y = e.clientY;
-      dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      if (!shown) { shown = true; root.classList.add('st-has-cursor'); rx = x; ry = y; }
-      if (!running) { running = true; requestAnimationFrame(loop); }
-    }, { passive: true });
-    document.documentElement.addEventListener('mouseleave', function () { root.classList.remove('st-has-cursor'); shown = false; });
-    window.addEventListener('pointerdown', function () { ring.classList.add('st-press'); });
-    window.addEventListener('pointerup', function () { ring.classList.remove('st-press'); });
-
-    var VIEW = '.album-folder, .gal-item, .wtile, .blog-card, .reel-card, .project-card, [data-cursor="view"]';
-    var PLAY = '[data-cursor="play"]';
-    var HOT = 'a, button, [role="button"], input, select, textarea, label, .tag, .portfolio-tab';
-    document.addEventListener('pointerover', function (e) {
-      var t = e.target;
-      if (!t.closest) return;
-      var mode = '', text = '';
-      if (t.closest(PLAY)) { mode = 'st-view'; text = 'Play'; }
-      else if (t.closest(VIEW)) { mode = 'st-view'; text = 'View'; }
-      else if (t.closest(HOT)) { mode = 'st-hot'; }
-      ring.className = 'st-cursor ' + mode + (ring.classList.contains('st-press') ? ' st-press' : '');
-      label.textContent = text;
-    });
-
-    // magnetic pull on primary controls
-    qsa('.btn, .nav-cta, .st-cta-btn, .soc, #themeToggle, .st-kbd').forEach(function (b) {
-      b.classList.add('st-mag');
-      b.addEventListener('pointermove', function (e) {
-        var r = b.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        b.style.translate = (dx * 0.2).toFixed(1) + 'px ' + (dy * 0.25).toFixed(1) + 'px';
-      });
-      b.addEventListener('pointerleave', function () { b.style.translate = ''; });
-    });
   }
 
   /* ---------- command palette ---------- */
@@ -371,10 +274,8 @@
     root.classList.add('st-ready');
     hygiene();
     scrollLayer();
-    splitTitles();
     palette();
     footer();
-    cursor();
     signature();
   });
 })();
