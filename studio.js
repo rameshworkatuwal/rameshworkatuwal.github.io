@@ -86,6 +86,33 @@
     update();
   }
 
+  /* ---------- editorial eyebrow above each page title ---------- */
+  var EYEBROW = {
+    'about.html': ['01', 'Who I am'],
+    'skills.html': ['02', 'What I do'],
+    'experience.html': ['03', 'Where I have worked'],
+    'portfolio.html': ['04', 'Selected work'],
+    'photography.html': ['05', 'Through the lens'],
+    'channel.html': ['06', 'Content'],
+    'blog.html': ['07', 'Journal']
+  };
+  function eyebrow() {
+    var here = location.pathname.split('/').pop() || 'index.html';
+    var e = EYEBROW[here];
+    if (!e) return;
+    var h = document.querySelector('.page-title, .portfolio-hero h1, .portfolio-page h1');
+    if (!h || (h.previousElementSibling && /label|eyebrow|kicker/.test(h.previousElementSibling.className))) return;
+    var p = el('p', 'st-eyebrow', '<span class="st-eb-n">' + e[0] + '</span><span class="st-eb-line"></span><span>' + e[1] + '</span>');
+    p.setAttribute('aria-hidden', 'true');
+    // in a flex row (portfolio heading row) the eyebrow goes above the row, not beside the title
+    var anchor = h;
+    var pd = getComputedStyle(h.parentNode);
+    if (pd.display.indexOf('flex') > -1 && pd.flexDirection.indexOf('column') < 0) anchor = h.parentNode;
+    var ac = getComputedStyle(anchor.parentNode);
+    if (ac.textAlign === 'center' || getComputedStyle(anchor).textAlign === 'center' || pd.justifyContent === 'center' || ac.alignItems === 'center') p.classList.add('center');
+    anchor.parentNode.insertBefore(p, anchor);
+  }
+
   /* ---------- command palette ---------- */
   var PAGES = [
     ['Home', 'index.html', 'Start here'],
@@ -274,6 +301,7 @@
     root.classList.add('st-ready');
     hygiene();
     scrollLayer();
+    eyebrow();
     palette();
     footer();
     signature();
