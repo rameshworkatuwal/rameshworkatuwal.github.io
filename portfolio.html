@@ -1786,5 +1786,29 @@ document.querySelectorAll('.nav-links a').forEach(link => {
   if (editPanel && !editPanel.hidden) ensureApi(null);
 })();
 </script>
+<script>
+/* Keep the sliding pill on the active tab, whatever the tab grid looks like. */
+(function () {
+  var sw = document.querySelector('.portfolio-switch');
+  var g = sw && sw.querySelector('.portfolio-switch-glider');
+  if (!g) return;
+  function place() {
+    var t = sw.querySelector('.portfolio-tab.is-active, .portfolio-tab[aria-selected="true"]');
+    if (!t) return;
+    g.style.setProperty('top', '0px', 'important');
+    g.style.setProperty('left', '0px', 'important');
+    g.style.setProperty('bottom', 'auto', 'important');
+    g.style.setProperty('width', t.offsetWidth + 'px', 'important');
+    g.style.setProperty('height', t.offsetHeight + 'px', 'important');
+    g.style.setProperty('transform', 'translate(' + t.offsetLeft + 'px,' + t.offsetTop + 'px)', 'important');
+  }
+  new MutationObserver(place).observe(sw, { attributes: true, subtree: true, attributeFilter: ['data-active', 'class'] });
+  window.addEventListener('resize', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  window.addEventListener('load', place);
+  sw.addEventListener('transitionend', function (e) { if (e.target === sw) place(); });
+  place();
+})();
+</script>
 </body>
 </html>

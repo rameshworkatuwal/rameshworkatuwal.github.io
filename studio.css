@@ -1,6 +1,6 @@
 /* ============================================================
    studio.css — interaction + craft layer (pairs with studio.js).
-   Page transitions, smart nav, cursor, title reveal, command
+   Page transitions, smart nav, command
    palette, footer CTA, typographic details.
    ============================================================ */
 
@@ -65,38 +65,6 @@ html[data-theme="light"] .st-kbd{background:#fff}
 @media (max-width:900px),(hover:none){
   .st-kbd{display:none}
 }
-
-/* ---------- title reveal ---------- */
-.st-split .st-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
-.st-split .st-wi{display:inline-block;transform:translateY(105%);opacity:0;
-  transition:transform 1s var(--st-ease),opacity .6s;transition-delay:calc(var(--i) * 70ms + 80ms)}
-.st-split.st-in .st-wi{transform:none;opacity:1}
-/* keep gradient text working on split words */
-html body .page-title.st-split .st-wi{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}
-.htitle.st-split .g .st-wi{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* ---------- cursor ---------- */
-.st-cursor,.st-cursor-dot{position:fixed;left:0;top:0;z-index:100001;pointer-events:none;opacity:0;transition:opacity .3s}
-html.st-has-cursor .st-cursor,html.st-has-cursor .st-cursor-dot{opacity:1}
-html.st-pal-open .st-cursor,html.st-pal-open .st-cursor-dot{opacity:0}
-.st-cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--st-cy);box-shadow:0 0 10px rgba(70,220,255,.9)}
-.st-cursor{width:38px;height:38px;margin:-19px 0 0 -19px;}
-.st-cursor::before{content:'';position:absolute;inset:0;border-radius:50%;border:1px solid rgba(70,220,255,.55);
-  transition:transform .45s var(--st-ease),background .35s,border-color .35s}
-.st-cursor.st-hot::before{transform:scale(1.55);background:rgba(70,220,255,.08);border-color:rgba(70,220,255,.8)}
-.st-cursor.st-view::before{transform:scale(2.3);background:rgba(255,255,255,.92);border-color:transparent;backdrop-filter:blur(2px)}
-.st-cursor.st-press::before{transform:scale(.8)}
-.st-cursor.st-view.st-press::before{transform:scale(2)}
-.st-cursor-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font:700 .62rem/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#05070d;
-  opacity:0;transform:scale(.6);transition:opacity .25s,transform .45s var(--st-ease)}
-.st-cursor.st-view .st-cursor-label{opacity:1;transform:none}
-.st-cursor.st-view ~ .st-cursor-dot{opacity:0}
-html[data-theme="light"] .st-cursor::before{border-color:rgba(2,136,209,.55)}
-html[data-theme="light"] .st-cursor.st-view::before{background:#0d1526}
-html[data-theme="light"] .st-cursor-label{color:#fff}
-html[data-theme="light"] .st-cursor-dot{background:#0288d1}
-.st-mag{transition:translate .5s var(--st-ease)}
 
 /* ---------- command palette ---------- */
 .st-pal{position:fixed;inset:0;z-index:100002;display:flex;align-items:flex-start;justify-content:center;padding:14vh 16px 16px}
@@ -181,5 +149,4 @@ html[data-theme="light"] .st-cta-btn{background:#0d1526;color:#fff}
 @media (prefers-reduced-motion:reduce){
   .st-dot{animation:none}
   html.st-ready body > nav{transition:none}
-  .st-split .st-wi{transform:none;opacity:1;transition:none}
 }
