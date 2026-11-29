@@ -171,7 +171,7 @@ html body .album-folder > img{
   transition:transform 1.2s var(--pm-ease),filter .6s!important;
 }
 html body .album-folder:hover > img{transform:scale(1.07)!important}
-html body .album-folder::after{
+html body .album-folder:not(:has(.album-folder-frame))::after{
   content:''!important;position:absolute!important;inset:0!important;z-index:-1!important;
   background:linear-gradient(180deg,rgba(5,7,13,0) 35%,rgba(5,7,13,.55) 65%,rgba(5,7,13,.92) 100%)!important;
 }
@@ -192,18 +192,18 @@ html body .album-folder:not(:has(.album-folder-frame)) small{
   font-family:'Space Grotesk',sans-serif!important;font-size:.62rem!important;letter-spacing:.16em!important;
   text-transform:uppercase!important;color:rgba(255,255,255,.72)!important;line-height:1.35!important;
 }
-html body .album-folder .camera-meta{
+html body .album-folder:not(:has(.album-folder-frame)) .camera-meta{
   order:1;position:static!important;display:inline-flex!important;align-items:center!important;gap:.4rem!important;
   max-width:100%!important;width:auto!important;height:auto!important;margin:0!important;
   padding:.3rem .6rem!important;border-radius:999px!important;
   background:rgba(255,255,255,.92)!important;border:0!important;
   color:#0d1526!important;font-size:.62rem!important;line-height:1.2!important;white-space:normal!important;
 }
-html body .album-folder .camera-meta img{
+html body .album-folder:not(:has(.album-folder-frame)) .camera-meta img{
   position:static!important;inset:auto!important;width:auto!important;height:10px!important;
   z-index:auto!important;transform:none!important;object-fit:contain!important;flex:none;
 }
-html body .album-folder .camera-meta b{font-weight:700!important;color:#0d1526!important}
+html body .album-folder:not(:has(.album-folder-frame)) .camera-meta b{font-weight:700!important;color:#0d1526!important}
 html body .album-folder:hover{transform:translateY(-6px)!important;border-color:rgba(70,220,255,.5)!important;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 40px -12px rgba(70,220,255,.35)!important}
 
 /* gallery tiles */
@@ -241,3 +241,97 @@ html body .portfolio-switch .portfolio-tab strong{white-space:nowrap;overflow:hi
    The icon had 15px padding inside a 20px box, so with border-box sizing
    the triangle collapsed to nothing and only an empty dark circle showed. */
 html body .reel-card-play svg{box-sizing:content-box;width:20px;height:20px;padding:15px}
+
+/* ---------- portfolio photography: framed album cards ----------
+   A clean photo card: picture on top, title and details on a plain
+   surface below. No dark fade, no gradient text, every line readable
+   in both themes. */
+html body .album-folder:has(.album-folder-frame){
+  display:flex!important;flex-direction:column!important;
+  padding:8px!important;border-radius:22px!important;
+  background:var(--pm-card,#ffffff)!important;
+  border:1px solid var(--pm-line)!important;
+  box-shadow:0 1px 2px rgba(15,30,60,.05),0 18px 40px -24px rgba(15,30,60,.28)!important;
+  transition:transform .5s var(--pm-ease),box-shadow .5s var(--pm-ease),border-color .4s!important;
+}
+html body .album-folder:has(.album-folder-frame)::after,
+html body .album-folder:has(.album-folder-frame)::before{display:none!important;content:none!important}
+html body .album-folder:has(.album-folder-frame):hover{
+  transform:translateY(-6px)!important;border-color:rgba(70,220,255,.45)!important;
+  box-shadow:0 2px 4px rgba(15,30,60,.06),0 30px 60px -28px rgba(15,30,60,.38)!important}
+html body .album-folder .album-folder-frame{
+  position:relative!important;display:block!important;overflow:hidden!important;
+  aspect-ratio:4/3!important;border-radius:15px!important;background:#e9eef5}
+html body .album-folder .album-folder-frame::before,
+html body .album-folder .album-folder-frame::after{display:none!important}
+html body .album-folder .album-folder-frame img{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;
+  filter:none!important;transform:none;transition:transform 1.1s var(--pm-ease)!important}
+html body .album-folder:has(.album-folder-frame):hover .album-folder-frame img{transform:scale(1.05)!important}
+html body .album-folder:has(.album-folder-frame) .album-folder-copy{
+  position:static!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  gap:.6rem!important;min-height:0!important;margin:0!important;padding:.85rem .45rem .35rem!important;background:none!important}
+html body .album-folder:has(.album-folder-frame) .album-folder-title{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:.45rem!important;min-width:0!important}
+html body .album-folder:has(.album-folder-frame) strong{
+  display:block!important;min-height:0!important;margin:0!important;
+  font-family:var(--pm-display)!important;font-weight:700!important;font-size:1.02rem!important;line-height:1.2!important;letter-spacing:-.01em!important;
+  background:none!important;-webkit-text-fill-color:currentColor!important;color:#0d1526!important;text-shadow:none!important}
+html body .album-folder:has(.album-folder-frame) small{
+  display:block!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
+  font:600 .64rem/1.35 'Space Grotesk',system-ui,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important;
+  color:#5a6678!important;-webkit-text-fill-color:currentColor!important}
+html body .album-folder:has(.album-folder-frame) .camera-meta{
+  position:static!important;display:inline-flex!important;align-items:center!important;gap:.45rem!important;
+  width:auto!important;max-width:100%!important;height:auto!important;margin:0!important;padding:.32rem .65rem!important;
+  border-radius:999px!important;background:#f2f5fa!important;border:1px solid rgba(20,50,90,.08)!important;box-shadow:none!important;
+  font-size:.64rem!important;line-height:1.25!important;white-space:normal!important}
+html body .album-folder:has(.album-folder-frame) .camera-meta img{
+  position:static!important;inset:auto!important;width:auto!important;height:10px!important;transform:none!important;flex:none}
+html body .album-folder:has(.album-folder-frame) .camera-meta b{font-weight:600!important;color:#26324a!important;-webkit-text-fill-color:currentColor!important}
+html body .album-folder:has(.album-folder-frame) .album-count{
+  flex:none!important;margin:0!important;padding:.3rem .6rem!important;border-radius:999px!important;
+  background:#f2f5fa!important;border:1px solid rgba(20,50,90,.08)!important;color:#5a6678!important;
+  font:600 .66rem/1 'Space Grotesk',system-ui,sans-serif!important;white-space:nowrap!important}
+
+/* dark theme */
+html:not([data-theme="light"]) body .album-folder:has(.album-folder-frame){
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important;
+  box-shadow:0 24px 50px -30px rgba(0,0,0,.9)!important}
+html:not([data-theme="light"]) body .album-folder .album-folder-frame{background:#0d1220}
+html:not([data-theme="light"]) body .album-folder:has(.album-folder-frame) strong{color:#eff2f8!important}
+html:not([data-theme="light"]) body .album-folder:has(.album-folder-frame) small{color:#97a1b6!important}
+html:not([data-theme="light"]) body .album-folder:has(.album-folder-frame) .camera-meta,
+html:not([data-theme="light"]) body .album-folder:has(.album-folder-frame) .album-count{
+  background:rgba(255,255,255,.06)!important;border-color:rgba(150,175,215,.16)!important;color:#c3cbda!important}
+html:not([data-theme="light"]) body .album-folder:has(.album-folder-frame) .camera-meta b{color:#dfe5f0!important}
+html:not([data-theme="light"]) body .album-folder:has(.album-folder-frame) .camera-meta img{filter:brightness(1.15)}
+
+/* photography page uses the same clean card (image on top, text below),
+   instead of text over a dark fade */
+html body .album-folder:not(:has(.album-folder-frame)){
+  display:flex!important;flex-direction:column!important;min-height:0!important;
+  padding:8px!important;border-radius:22px!important;overflow:hidden!important;
+  background:#ffffff!important;border:1px solid var(--pm-line)!important;
+  box-shadow:0 1px 2px rgba(15,30,60,.05),0 18px 40px -24px rgba(15,30,60,.28)!important}
+html body .album-folder:not(:has(.album-folder-frame))::after{display:none!important;content:none!important}
+html body .album-folder:not(:has(.album-folder-frame)) > img{
+  position:relative!important;inset:auto!important;z-index:auto!important;
+  width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:15px!important}
+html body .album-folder:not(:has(.album-folder-frame)):hover > img{transform:scale(1.03)!important}
+html body .album-folder:not(:has(.album-folder-frame)) .album-folder-copy{
+  position:static!important;padding:.85rem .45rem .35rem!important;gap:.45rem!important}
+html body .album-folder:not(:has(.album-folder-frame)) strong{
+  color:#0d1526!important;-webkit-text-fill-color:#0d1526!important;text-shadow:none!important;font-size:1.02rem!important}
+html body .album-folder:not(:has(.album-folder-frame)) small{color:#5a6678!important;-webkit-text-fill-color:currentColor!important}
+html body .album-folder:not(:has(.album-folder-frame)) .camera-meta{
+  background:#f2f5fa!important;border:1px solid rgba(20,50,90,.08)!important}
+html body .album-folder:not(:has(.album-folder-frame)) .camera-meta b{color:#26324a!important}
+html:not([data-theme="light"]) body .album-folder:not(:has(.album-folder-frame)){
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important;
+  box-shadow:0 24px 50px -30px rgba(0,0,0,.9)!important}
+html:not([data-theme="light"]) body .album-folder:not(:has(.album-folder-frame)) strong{color:#eff2f8!important;-webkit-text-fill-color:#eff2f8!important}
+html:not([data-theme="light"]) body .album-folder:not(:has(.album-folder-frame)) small{color:#97a1b6!important}
+html:not([data-theme="light"]) body .album-folder:not(:has(.album-folder-frame)) .camera-meta{
+  background:rgba(255,255,255,.06)!important;border-color:rgba(150,175,215,.16)!important}
+html:not([data-theme="light"]) body .album-folder:not(:has(.album-folder-frame)) .camera-meta b{color:#dfe5f0!important}
