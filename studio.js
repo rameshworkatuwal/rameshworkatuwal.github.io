@@ -301,9 +301,7 @@
     root.classList.add('st-ready');
     hygiene();
     scrollLayer();
-    eyebrow();
     palette();
-    footer();
     signature();
   });
 })();
