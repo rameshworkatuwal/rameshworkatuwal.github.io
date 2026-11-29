@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="widgets.css">
 <link rel="stylesheet" href="premium.css?v=20261129">
 <link rel="stylesheet" href="certifications.css">
+<link rel="stylesheet" href="studio.css?v=20261129">
+<script src="studio.js?v=20261129" defer></script>
 <style>
 .tools-grid2{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
 .lp{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem 1rem .45rem .45rem;border:1px solid var(--line);border-radius:40px;background:rgba(255,255,255,.04);font-size:.9rem;color:var(--text);transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s,box-shadow .28s;cursor:default}
@@ -96,7 +98,15 @@ html body .page .rk-tools-shell .tools-grid2 .lp.rk-tool-card{animation:none!imp
     <div class="cert-card" data-anim="pop" style="--d:3" data-glow data-lift data-tilt><div class="cert-badge"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0288D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div class="cert-title">Communicating with Confidence</div><span class="cert-issuer">LinkedIn Learning</span></div>
   </div></section>
 </div>
-<footer><div class="social-row" style="justify-content:center;margin-bottom:1rem"><a href="https://www.youtube.com/@RiteshKatwal" target="_blank" class="soc" title="YouTube">YouTube</a><a href="https://www.instagram.com/riteshhrk/" target="_blank" class="soc" title="Instagram">Instagram</a><a href="https://www.linkedin.com/in/riteshkatwal/" target="_blank" class="soc" title="LinkedIn">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=100063894348763" target="_blank" class="soc" title="Facebook">Facebook</a></div>© 2026 Ritesh Katuwal</footer>
+<footer>
+  <section class="st-cta" aria-labelledby="st-cta-title">
+    <p class="st-cta-eyebrow"><span class="st-dot" aria-hidden="true"></span>Open to full-time, part-time &amp; contract work</p>
+    <h2 class="st-cta-title" id="st-cta-title">Let&rsquo;s make something <em>worth watching.</em></h2>
+    <div class="st-cta-row">
+      <a class="st-cta-btn" href="about.html#contact">Start a conversation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="st-cta-meta">Based in Dubai, UAE &middot; <span data-st-clock>--:--</span> local time</span>
+    </div>
+  </section><div class="social-row" style="justify-content:center;margin-bottom:1rem"><a href="https://www.youtube.com/@RiteshKatwal" target="_blank" class="soc" title="YouTube">YouTube</a><a href="https://www.instagram.com/riteshhrk/" target="_blank" class="soc" title="Instagram">Instagram</a><a href="https://www.linkedin.com/in/riteshkatwal/" target="_blank" class="soc" title="LinkedIn">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=100063894348763" target="_blank" class="soc" title="Facebook">Facebook</a></div>© 2026 Ritesh Katuwal</footer>
 <script>(function(){function initSkillTagMotion(){var tags=[].slice.call(document.querySelectorAll('.rk-skill-tag'));if(!tags.length)return;var fine=false,reduce=false;try{fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(!fine||reduce)return;tags.forEach(function(tag){var raf=0,x=.5,y=.5;function paint(){raf=0;tag.style.setProperty('--tag-x',(x*100).toFixed(1)+'%');tag.style.setProperty('--tag-y',(y*100).toFixed(1)+'%');tag.style.setProperty('--tag-ry',((x-.5)*10).toFixed(2)+'deg');tag.style.setProperty('--tag-rx',((.5-y)*8).toFixed(2)+'deg')}tag.addEventListener('pointermove',function(e){var r=tag.getBoundingClientRect();if(!r.width||!r.height)return;x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));if(!raf)raf=requestAnimationFrame(paint)},{passive:true});tag.addEventListener('pointerleave',function(){if(raf){cancelAnimationFrame(raf);raf=0}tag.style.setProperty('--tag-x','50%');tag.style.setProperty('--tag-y','50%');tag.style.setProperty('--tag-rx','0deg');tag.style.setProperty('--tag-ry','0deg')},{passive:true})})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSkillTagMotion);else initSkillTagMotion()})();</script>
 <script src="site.js"></script><script src="theme.js"></script><script src="availability.js"></script><script src="weather.js"></script><script src="motion.js"></script>
 </body>
