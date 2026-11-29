@@ -37,10 +37,10 @@
     dynamicFolder: true,
     verifyFiles: true,
     files: [
-      'kulekhani/kulekhani-01.png',
-      'kulekhani/kulekhani-02.png',
-      'kulekhani/kulekhani-03.png',
-      'kulekhani/kulekhani-04.png'
+      'kulekhani/kulekhani-01.jpg',
+      'kulekhani/kulekhani-02.jpg',
+      'kulekhani/kulekhani-03.jpg',
+      'kulekhani/kulekhani-04.jpg'
     ]
   });
 
@@ -51,7 +51,21 @@
     sub: 'Canon PowerShot SX740 HS Lite Edition',
     cameraLogo: true,
     note: 'Dhangadi, Nepal',
-    dynamicFolder: true
+    dynamicFolder: true,
+    files: [
+      'photography-2015/2015-canon-powershot-sx740-hs-01.jpg',
+      'photography-2015/2015-canon-powershot-sx740-hs-02.jpg',
+      'photography-2015/2015-canon-powershot-sx740-hs-03.jpg',
+      'photography-2015/2015-canon-powershot-sx740-hs-04.jpg',
+      'photography-2015/2015-canon-powershot-sx740-hs-05.jpg',
+      'photography-2015/2015-canon-powershot-sx740-hs-06.jpg',
+      'photography-2015/2015-canon-powershot-sx740-hs-07.jpg',
+      'photography-2015/2015-canon-powershot-sx740-hs-08.jpg',
+      'photography-2015/2015-canon-powershot-sx740-hs-09.jpg',
+      'photography-2015/2015-canon-powershot-sx740-hs-10.jpg',
+      'photography-2015/2015-canon-powershot-sx740-hs-11.jpg',
+      'photography-2015/2015-canon-powershot-sx740-hs-12.jpg'
+    ]
   });
 
   function el(tag, cls) {
