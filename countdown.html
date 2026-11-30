@@ -192,7 +192,7 @@ revealEls.forEach(el => observer.observe(el));
 <script src="countdown.js?v=20261121h"></script>
 <script src="countdown-sound.js?v=20261121i"></script>
 <script>
-/* Daily window — 09:30 to 18:30 Gulf Standard Time (UTC+4). Sat–Thu working, Fri off. */
+/* Daily window — 09:30 to 18:30 Gulf Standard Time (UTC+4). Sat–Thu working, Fri off, plus the extra off dates in HOLIDAYS. */
 (function(){
   var timeEl=document.getElementById('cd-daily-time');
   var stateEl=document.getElementById('cd-daily-state');
@@ -202,19 +202,23 @@ revealEls.forEach(el => observer.observe(el));
   if(!timeEl) return;
   var START=9.5*3600000, END=18.5*3600000, SPAN=END-START; // milliseconds into the day
   var ORDER=[6,0,1,2,3,4,5]; // Sat, Sun, Mon, Tue, Wed, Thu, Fri
+  var HOLIDAYS={'2026-12-02':'Holiday','2026-12-03':'Holiday'}; // extra off dates (UAE date)
+  function ymd(t){var d=new Date(t);return d.getUTCFullYear()+'-'+two(d.getUTCMonth()+1)+'-'+two(d.getUTCDate());}
   function two(n){return String(n).padStart(2,'0');}
   function fmtMs(ms){
     ms=Math.max(0,ms); var s=Math.floor(ms/1000);
     return { hms: two(Math.floor(s/3600))+':'+two(Math.floor((s%3600)/60))+':'+two(s%60),
              ms: String(Math.floor(ms%1000)).padStart(3,'0') };
   }
-  function paintWeek(day){
+  function paintWeek(day,uaeMs){
     if(!weekEl) return;
     var ds=weekEl.querySelectorAll('span'), todayPos=ORDER.indexOf(day);
     for(var i=0;i<ds.length;i++){
       var d=+ds[i].getAttribute('data-day'), pos=ORDER.indexOf(d);
+      var isOff=d===5 || !!HOLIDAYS[ymd(uaeMs+(pos-todayPos)*86400000)];
       ds[i].classList.remove('past','today','future');
-      if(d===5){ if(d===day) ds[i].classList.add('today'); continue; } // Friday keeps .off
+      ds[i].classList.toggle('off',isOff);
+      if(isOff){ if(d===day) ds[i].classList.add('today'); continue; } // off days keep .off
       if(pos<todayPos) ds[i].classList.add('past');
       else if(pos===todayPos) ds[i].classList.add('today');
       else ds[i].classList.add('future');
@@ -224,9 +228,11 @@ revealEls.forEach(el => observer.observe(el));
     var uae=new Date(Date.now()+4*3600000);
     var day=uae.getUTCDay();
     var md=((uae.getUTCHours()*3600+uae.getUTCMinutes()*60+uae.getUTCSeconds())*1000)+uae.getUTCMilliseconds();
-    paintWeek(day);
+    paintWeek(day,uae.getTime());
+    var hol=HOLIDAYS[ymd(uae.getTime())];
     var pct=0, state='', mode='', phase='idle', rem=0;
     if(day===5){ timeEl.textContent='Off'; state='Rest day · Friday'; mode='off'; }
+    else if(hol){ timeEl.textContent='Off'; state='Rest day · '+hol; mode='off'; }
     else if(md<START){ rem=START-md; state='Opens in'; mode='before'; phase='idle'; }
     else if(md<END){ rem=END-md; state='Remaining today'; mode='live'; pct=(md-START)/SPAN*100; phase=pct<40?'early':(pct<78?'mid':'late'); }
     else { rem=0; state='Wrapped for today'; mode='after'; pct=100; }
