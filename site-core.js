@@ -119,10 +119,10 @@
 #gear-panel .gear-heading{
   position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin:0 0 .75rem;
 }
-#gear-panel .gear-eyebrow{display:block;margin-bottom:.48rem;color:#68dfff;font:700 .64rem/1 'Space Grotesk',sans-serif;letter-spacing:.17em;text-transform:uppercase}
+#gear-panel .gear-eyebrow{display:block;margin-bottom:.48rem;color:#68dfff;font:700 .64rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;letter-spacing:.17em;text-transform:uppercase}
 #gear-panel .gear-heading h2{
   margin:0;
-  font-family:'Space Grotesk',sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
   font-size:clamp(2.15rem,4.45vw,3.75rem);
   font-weight:700;
   line-height:.9;
@@ -239,10 +239,10 @@
 #gear-panel .gear-sony{--brand:73,145,255}
 #gear-panel .gear-gopro{--brand:35,203,240}
 #gear-panel .gear-dji{--brand:161,112,255}
-#gear-panel .gear-number{position:absolute;top:.85rem;left:.95rem;z-index:7;color:rgba(var(--brand),.95);font:700 .64rem/1 'Space Grotesk',sans-serif;letter-spacing:.15em;transition:transform .3s,text-shadow .3s}
+#gear-panel .gear-number{position:absolute;top:.85rem;left:.95rem;z-index:7;color:rgba(var(--brand),.95);font:700 .64rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;letter-spacing:.15em;transition:transform .3s,text-shadow .3s}
 #gear-panel .gear-card.is-current .gear-number{animation:gearNumberPulse 1.9s ease-in-out infinite alternate}
 @keyframes gearNumberPulse{from{transform:translateY(0);text-shadow:0 0 0 rgba(var(--brand),0)}to{transform:translateY(-2px);text-shadow:0 0 16px rgba(var(--brand),.72)}}
-#gear-panel .gear-type{position:absolute;top:.72rem;right:.72rem;z-index:7;max-width:65%;padding:.34rem .52rem;border:1px solid rgba(143,176,210,.14);border-radius:999px;background:rgba(4,9,17,.64);color:#a5b5c8;font:700 .49rem/1 'Space Grotesk',sans-serif;letter-spacing:.09em;text-align:center;text-transform:uppercase;backdrop-filter:blur(9px);transition:transform .3s,border-color .3s,background .3s}
+#gear-panel .gear-type{position:absolute;top:.72rem;right:.72rem;z-index:7;max-width:65%;padding:.34rem .52rem;border:1px solid rgba(143,176,210,.14);border-radius:999px;background:rgba(4,9,17,.64);color:#a5b5c8;font:700 .49rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;letter-spacing:.09em;text-align:center;text-transform:uppercase;backdrop-filter:blur(9px);transition:transform .3s,border-color .3s,background .3s}
 #gear-panel .gear-card.is-current .gear-type{transform:translateY(-2px);border-color:rgba(var(--brand),.3);background:rgba(var(--brand),.09)}
 
 #gear-panel .gear-orbit{
@@ -281,7 +281,7 @@
 #gear-panel .gear-dji-pocket4 .gear-product img{max-height:94%!important;max-width:76%!important}
 
 #gear-panel .gear-card-copy{position:relative;z-index:6;padding:.82rem 1rem 1.18rem;transform:translateZ(36px)}
-#gear-panel .gear-card-copy h3{margin:0;color:#f4f8ff;font:800 1.08rem/1.14 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;transition:text-shadow .35s,transform .35s}
+#gear-panel .gear-card-copy h3{margin:0;color:#f4f8ff;font:800 1.08rem/1.14 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;letter-spacing:-.02em;transition:text-shadow .35s,transform .35s}
 #gear-panel .gear-card.is-current .gear-card-copy h3{transform:translateY(-1px);text-shadow:0 0 22px rgba(var(--brand),.18)}
 #gear-panel .gear-now{
   display:inline-flex!important;align-items:center;gap:.34rem!important;width:max-content;margin-top:.56rem!important;padding:.26rem .48rem;border:1px solid rgba(74,222,128,.22);border-radius:999px;background:rgba(34,197,94,.08);color:#86efac!important;font-size:.52rem!important;font-weight:700;letter-spacing:.08em!important;text-transform:uppercase;

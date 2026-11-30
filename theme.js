@@ -8,14 +8,6 @@
   var CAMERA_URL = 'https://en.canon-me.com/store/ae/canon-powershot-sx740-hs-lite-edition-camera-black/2955C039/';
 
   function installSitePolish() {
-    if (!document.querySelector('link[data-rk-instagram-font]')) {
-      var font = document.createElement('link');
-      font.rel = 'stylesheet';
-      font.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap';
-      font.setAttribute('data-rk-instagram-font', 'true');
-      document.head.appendChild(font);
-    }
-
     if (document.getElementById('rk-site-polish')) return;
     var style = document.createElement('style');
     style.id = 'rk-site-polish';
@@ -27,7 +19,7 @@
 }
 
 :root{
-  --rk-ig-sans:'Plus Jakarta Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --rk-ig-sans:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
 }
 
 html,body,button,input,textarea,select,a,p,li,label,small,strong,b,em,h1,h2,h3,h4,h5,h6{
@@ -40,7 +32,7 @@ body{
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   letter-spacing:0;
-  word-spacing:.035em;
+  word-spacing:normal;
 }
 
 h1,h2,h3,h4,h5,h6,
@@ -54,7 +46,7 @@ h1,h2,h3,h4,h5,h6,
   font-family:var(--rk-ig-sans)!important;
   font-weight:700!important;
   letter-spacing:-.022em!important;
-  word-spacing:.09em!important;
+  word-spacing:normal!important;
 }
 
 nav,.nav-logo,.nav-links,.nav-links a,.nav-more-button,
@@ -69,20 +61,20 @@ nav,.nav-logo,.nav-links,.nav-links a,.nav-more-button,
 .nav-logo,.nav-links a,.nav-more-button,.btn,.portfolio-tab strong{
   font-weight:600!important;
   letter-spacing:0!important;
-  word-spacing:.045em!important;
+  word-spacing:normal!important;
 }
 
 p,li,.hero-subtitle,.about-text,.info-row,
 .job-points,.skill-desc,.gal-set-note,.portfolio-panel-hint{
   font-weight:400;
   letter-spacing:0!important;
-  word-spacing:.05em!important;
+  word-spacing:normal!important;
 }
 
 .page-label,.eyebrow,#gear-panel .gear-eyebrow,#gear-panel .gear-number,#gear-panel .gear-type{
   font-weight:700!important;
   letter-spacing:.11em!important;
-  word-spacing:.05em!important;
+  word-spacing:normal!important;
 }
 
 /* ---------- Photography overview ----------
