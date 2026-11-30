@@ -100,7 +100,7 @@
   border-radius:999px;
   background:rgba(5,11,20,.55);
   color:#fff;
-  font:700 .53rem/1 'Space Grotesk',sans-serif;
+  font:700 .53rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
   letter-spacing:.1em;
   backdrop-filter:blur(10px);
   opacity:0;
@@ -139,7 +139,7 @@
 .album-folder strong{
   display:inline-block!important;
   max-width:100%!important;
-  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif!important;
   font-size:clamp(.98rem,1.5vw,1.15rem)!important;
   font-weight:800!important;
   line-height:1.08!important;
@@ -170,7 +170,7 @@
   border-radius:999px!important;
   background:rgba(255,255,255,.04)!important;
   color:var(--muted)!important;
-  font:500 .64rem/1 'Space Grotesk',sans-serif!important;
+  font:500 .64rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif!important;
   white-space:nowrap!important;
 }
 
@@ -213,7 +213,7 @@
 }
 .gal-set-head h3{
   margin:0!important;
-  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif!important;
   font-size:clamp(1.6rem,2.7vw,2.35rem)!important;
   font-weight:800!important;
   line-height:.98!important;
@@ -300,7 +300,7 @@
   border-radius:999px;
   background:rgba(4,9,16,.5);
   color:#fff;
-  font:700 .55rem/1 'Space Grotesk',sans-serif;
+  font:700 .55rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
   letter-spacing:.08em;
   backdrop-filter:blur(10px);
   opacity:.7;
@@ -422,7 +422,7 @@
   border-radius:999px!important;
   background:rgba(8,14,24,.55)!important;
   color:rgba(255,255,255,.82)!important;
-  font:600 .72rem/1 'Space Grotesk',sans-serif!important;
+  font:600 .72rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif!important;
   letter-spacing:.06em!important;
   text-align:center!important;
   box-shadow:0 8px 24px rgba(0,0,0,.18)!important;

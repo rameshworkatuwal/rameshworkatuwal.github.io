@@ -23,7 +23,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   background: var(--page-bg);
   background-attachment: fixed;
   color: var(--text);
@@ -60,7 +60,7 @@ nav {
 }
 
 .nav-logo {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size: 1.1rem;
   color: var(--blue);
   letter-spacing: 0.05em;
@@ -121,7 +121,7 @@ nav {
 }
 
 .page-title {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 700;
   color: var(--text);
@@ -151,7 +151,7 @@ nav {
   transition: all 0.2s;
   cursor: pointer;
   border: none;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
 }
 
 .btn-primary {
@@ -251,7 +251,7 @@ footer {
 }
 
 h1 {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size: clamp(3rem, 7vw, 5.5rem);
   font-weight: 700;
   line-height: 1.08;
@@ -291,7 +291,7 @@ h1 {
 .stat-item:hover { transform: scale(1.12); }
 
 .stat-num {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size: 2rem;
   color: var(--blue);
   display: block;
@@ -710,7 +710,7 @@ h1 {
 
 .impact-card strong {
   color: var(--blue);
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size: 1.7rem;
   line-height: 1;
 }
@@ -928,7 +928,7 @@ h1 {
    preview the paper article that opens inside.
    ============================================================ */
 .blog-intro {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, Georgia, serif;
   font-style: italic;
   font-size: clamp(1rem, 1.6vw, 1.2rem);
   color: var(--muted);
@@ -987,7 +987,7 @@ h1 {
   content: counter(post, decimal-leading-zero);
   position: absolute;
   top: -0.32em; right: 0.12em;
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, Georgia, serif;
   font-weight: 600;
   font-size: 6rem;
   line-height: 1;
@@ -996,7 +996,7 @@ h1 {
 }
 .blog-header-band::after {
   content: 'STORY';
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size: 0.62rem;
   letter-spacing: 0.3em;
   font-weight: 600;
@@ -1034,7 +1034,7 @@ h1 {
 .blog-readtime::before { content: '•'; margin-right: 0.6rem; opacity: 0.55; }
 
 .blog-title {
-  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, Georgia, 'Times New Roman', serif;
   font-optical-sizing: auto;
   font-size: 1.5rem;
   font-weight: 600;
@@ -1053,7 +1053,7 @@ h1 {
 
 .blog-read-more {
   margin-top: auto;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -1101,7 +1101,7 @@ h1 {
 }
 
 .blog-empty h3 {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size: 1.3rem;
   color: var(--text);
   margin-bottom: 0.6rem;
@@ -1173,12 +1173,12 @@ html[data-theme="light"] .modal-box {
   color: #9a8d7a;
   display: flex; align-items: center; justify-content: center;
   transition: all 0.25s;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
 }
 .modal-close:hover { background: rgba(176,92,56,0.14); color: #b05c38; transform: rotate(90deg); }
 
 .modal-cat {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.22em;
@@ -1192,7 +1192,7 @@ html[data-theme="light"] .modal-box {
 }
 
 .modal-title {
-  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, Georgia, 'Times New Roman', serif;
   font-optical-sizing: auto;
   font-size: clamp(2rem, 4.6vw, 2.95rem);
   font-weight: 600;
@@ -1203,7 +1203,7 @@ html[data-theme="light"] .modal-box {
 }
 
 .modal-date {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, Georgia, serif;
   font-style: italic;
   font-size: 1rem;
   color: #9a8d7a;
@@ -1219,7 +1219,7 @@ html[data-theme="light"] .modal-box {
 }
 
 .modal-content {
-  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, Georgia, 'Times New Roman', serif;
   font-size: clamp(1.08rem, 1.5vw, 1.22rem);
   color: #413b31;
   line-height: 1.85;
@@ -1237,7 +1237,7 @@ html[data-theme="light"] .modal-box {
   justify-content: center;
   gap: 1rem;
   text-align: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.28em;
   font-size: 0.72rem;
@@ -1254,7 +1254,7 @@ html[data-theme="light"] .modal-box {
 
 /* drop cap on the first paragraph of the story */
 .modal-content .lead-para::first-letter {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, Georgia, serif;
   font-weight: 600;
   font-size: 3.5em;
   line-height: 0.72;
@@ -1264,7 +1264,7 @@ html[data-theme="light"] .modal-box {
 }
 
 .modal-content h3 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, Georgia, serif;
   font-size: clamp(1.3rem, 2.2vw, 1.5rem);
   font-weight: 600;
   color: #2c2822;
@@ -1993,7 +1993,7 @@ body {
 }
 
 .hero-name {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size: clamp(2.4rem, 4.5vw, 4rem);
   font-weight: 700;
   line-height: 1.1;
@@ -2252,7 +2252,7 @@ html[data-theme="light"] .ims-glow{ opacity:0.35; }
 .portfolio-heading-row h1{
   margin:0;
   color:var(--text);
-  font-family:'Bricolage Grotesque',sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
   font-size:clamp(2.5rem,5vw,4.7rem);
   line-height:.96;
   letter-spacing:-0.01em;
@@ -2389,7 +2389,7 @@ html[data-theme="light"] .ims-glow{ opacity:0.35; }
 
 .portfolio-tab strong{
   display:block;
-  font-family:'Bricolage Grotesque', sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size:2rem;
   font-weight:800;
   letter-spacing:-.025em;
@@ -2560,7 +2560,7 @@ html[data-theme="light"] .ims-glow{ opacity:0.35; }
 .panel-intro h2{
   margin:0;
   color:var(--text);
-  font-family:'Bricolage Grotesque',sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
   font-size:clamp(1.9rem,4vw,3rem);
   line-height:1;
   letter-spacing:-0.01em;
@@ -2695,7 +2695,7 @@ html[data-theme="light"] .ims-glow{ opacity:0.35; }
 .portfolio-page .video-details h3{
   margin:0 0 .25rem;
   color:#fff;
-  font-family:'Bricolage Grotesque',sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
   font-size:clamp(1.3rem,2.1vw,1.7rem);
   line-height:1.1;
 }
@@ -2864,7 +2864,7 @@ html[data-theme="light"] .ims-glow{ opacity:0.35; }
   top:.95rem;
   right:1.1rem;
   color:rgba(255,255,255,.18);
-  font-family:'Bricolage Grotesque',sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
   font-size:2.1rem;
   font-weight:800;
   letter-spacing:-.07em;
@@ -3343,7 +3343,7 @@ html[data-theme="light"] .portfolio-page .video-feature{
   border-radius:14px;
   text-decoration:none;
   color:#04121d;
-  font-family:'Bricolage Grotesque', sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size:1rem;
   font-weight:700;
   letter-spacing:-.01em;

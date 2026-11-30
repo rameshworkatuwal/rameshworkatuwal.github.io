@@ -185,7 +185,7 @@ html.rk-ready .rk-page-heading{opacity:1;transform:none}
 .skills-grid .skill-card.rk-skill-premium h3{
   position:relative;z-index:2;
   margin-bottom:.9rem!important;
-  font-family:'Bricolage Grotesque',sans-serif!important;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif!important;
   font-size:clamp(1.03rem,1.25vw,1.22rem)!important;
   line-height:1.14!important;
   letter-spacing:-.025em!important;
@@ -305,7 +305,7 @@ html[data-theme="light"] .skills-grid .skill-card.rk-skill-premium:hover .tag{co
 @keyframes rkToolsShellSweep{to{background-position:220% 0}}
 .rk-tools-shell .tools-section{position:relative;z-index:2}
 .rk-tools-shell .tools-section>h3{
-  margin:0 0 1.25rem!important;font:800 clamp(.86rem,1.2vw,1.05rem)/1 'Space Grotesk',sans-serif!important;
+  margin:0 0 1.25rem!important;font:800 clamp(.86rem,1.2vw,1.05rem)/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif!important;
   letter-spacing:.08em!important;text-transform:uppercase!important;
   background:linear-gradient(90deg,#27d7ff,#448dff 48%,#8a72ff 86%);background-size:180% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent!important;
@@ -325,7 +325,7 @@ html[data-theme="light"] .skills-grid .skill-card.rk-skill-premium:hover .tag{co
   background:
     radial-gradient(220px circle at var(--tool-x) var(--tool-y),rgba(var(--tool-a),.115),transparent 57%),
     linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025) 58%,rgba(var(--tool-a),.045))!important;
-  color:var(--text)!important;font-family:'Plus Jakarta Sans',sans-serif!important;font-size:.80rem!important;font-weight:650!important;
+  color:var(--text)!important;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif!important;font-size:.80rem!important;font-weight:650!important;
   box-shadow:0 12px 30px rgba(4,15,30,.11),inset 0 1px 0 rgba(255,255,255,.08)!important;
   transform-style:preserve-3d;backface-visibility:hidden;will-change:transform;
   transform:perspective(900px) translate3d(0,var(--tool-float,0px),0) rotateX(var(--tool-rx)) rotateY(var(--tool-ry));

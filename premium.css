@@ -2,7 +2,7 @@
    premium.css — shared premium layer for every inner page.
    Loaded after style.css / widgets.css so it can refine them
    without rewriting them. Matches the home page look:
-   deep navy, cyan → violet accents, Bricolage Grotesque display type,
+   deep navy, cyan → violet accents, SF system display type,
    aurora light, film grain, glass surfaces.
    Selectors are prefixed with `html body` where older layers
    (including styles injected by theme.js) use !important.
@@ -19,7 +19,7 @@
   --pm-edge:linear-gradient(140deg,rgba(70,220,255,.45),rgba(154,123,255,.25) 40%,rgba(255,255,255,.04) 70%);
   --pm-shadow:0 30px 80px -30px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.04) inset;
   --pm-ease:cubic-bezier(.19,1,.22,1);
-  --pm-display:'Bricolage Grotesque','Space Grotesk',system-ui,sans-serif;
+  --pm-display:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
 }
 html[data-theme="light"]{
   --pm-bg:#f5f7fb;
@@ -83,7 +83,7 @@ html[data-theme="light"] body .nav-links a.active{background:rgba(2,136,209,.07)
 /* ---------- headings ---------- */
 html body .page-label{
   display:inline-flex;align-items:center;gap:.55rem;
-  font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.22em;color:var(--pm-cy);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.22em;color:var(--pm-cy);
 }
 html body .page-label::before{content:'';width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--pm-cy))}
 html body .page-title{
@@ -189,7 +189,7 @@ html body .album-folder:not(:has(.album-folder-frame)) strong{
 }
 html body .album-folder:not(:has(.album-folder-frame)) small{
   order:1;margin:0!important;max-width:100%!important;
-  font-family:'Space Grotesk',sans-serif!important;font-size:.62rem!important;letter-spacing:.16em!important;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif!important;font-size:.62rem!important;letter-spacing:.16em!important;
   text-transform:uppercase!important;color:rgba(255,255,255,.72)!important;line-height:1.35!important;
 }
 html body .album-folder:not(:has(.album-folder-frame)) .camera-meta{
@@ -279,7 +279,7 @@ html body .album-folder:has(.album-folder-frame) strong{
   background:none!important;-webkit-text-fill-color:currentColor!important;color:#0d1526!important;text-shadow:none!important}
 html body .album-folder:has(.album-folder-frame) small{
   display:block!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
-  font:600 .64rem/1.35 'Space Grotesk',system-ui,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important;
+  font:600 .64rem/1.35 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important;
   color:#5a6678!important;-webkit-text-fill-color:currentColor!important}
 html body .album-folder:has(.album-folder-frame) .camera-meta{
   position:static!important;display:inline-flex!important;align-items:center!important;gap:.45rem!important;
@@ -292,7 +292,7 @@ html body .album-folder:has(.album-folder-frame) .camera-meta b{font-weight:600!
 html body .album-folder:has(.album-folder-frame) .album-count{
   flex:none!important;margin:0!important;padding:.3rem .6rem!important;border-radius:999px!important;
   background:#f2f5fa!important;border:1px solid rgba(20,50,90,.08)!important;color:#5a6678!important;
-  font:600 .66rem/1 'Space Grotesk',system-ui,sans-serif!important;white-space:nowrap!important}
+  font:600 .66rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif!important;white-space:nowrap!important}
 
 /* dark theme */
 html:not([data-theme="light"]) body .album-folder:has(.album-folder-frame){

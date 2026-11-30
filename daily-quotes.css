@@ -18,7 +18,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font: 600 0.68rem/1.6 'Space Grotesk', sans-serif;
+  font: 600 0.68rem/1.6 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: var(--blue, #38bdf8);
@@ -40,14 +40,14 @@
 }
 
 .daily-quotes-head h2 {
-  font: 700 clamp(1.25rem, 2.4vw, 1.65rem)/1.2 'Bricolage Grotesque', sans-serif;
+  font: 700 clamp(1.25rem, 2.4vw, 1.65rem)/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   letter-spacing: -0.03em;
   color: var(--text, #fff);
   margin-top: 0.3rem;
 }
 
 .daily-quotes-date {
-  font: 500 0.72rem/1.5 'Space Grotesk', sans-serif;
+  font: 500 0.72rem/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   color: var(--muted, #94a3b8);
   white-space: nowrap;
 }
@@ -130,7 +130,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font: 500 0.65rem/1.2 'Space Grotesk', sans-serif;
+  font: 500 0.65rem/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #a5f3fc;
@@ -146,7 +146,7 @@
   color: var(--muted, #cbd5e1);
   padding: 0.28rem 0.65rem;
   border-radius: 8px;
-  font: 500 0.68rem/1 'Space Grotesk', sans-serif;
+  font: 500 0.68rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -173,7 +173,7 @@
 
 .quote-body {
   margin: 0 0 1rem;
-  font: 500 clamp(1.1rem, 2vw, 1.35rem)/1.45 'Bricolage Grotesque', sans-serif;
+  font: 500 clamp(1.1rem, 2vw, 1.35rem)/1.45 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   letter-spacing: -0.015em;
   color: #f1f5f9;
   text-wrap: pretty;
@@ -199,7 +199,7 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font: 600 0.78rem/1.4 'Plus Jakarta Sans', sans-serif;
+  font: 600 0.78rem/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   color: #38bdf8;
   letter-spacing: 0.01em;
 }
@@ -214,7 +214,7 @@
 }
 
 .daily-quotes-source {
-  font: 400 0.65rem/1.4 'Space Grotesk', sans-serif;
+  font: 400 0.65rem/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   color: var(--muted, #94a3b8);
   margin: 0;
 }

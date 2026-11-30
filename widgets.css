@@ -282,7 +282,7 @@
 
 .wx-panel-city{
   margin:0;
-  font-family:'Plus Jakarta Sans', sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size:1.5rem;
   font-weight:500;
   letter-spacing:-.015em;
@@ -294,7 +294,7 @@
 /* the big Apple-style thin temperature */
 .wx-panel-temp{
   margin:.1rem 0 -.1rem;
-  font-family:'Plus Jakarta Sans', sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto, sans-serif;
   font-size:4.4rem;
   font-weight:200;
   line-height:1;
