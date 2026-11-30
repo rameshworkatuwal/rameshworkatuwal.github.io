@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="studio.css?v=20261129d">
 <script src="studio.js?v=20261129d" defer></script>
 <style>
-/* layout: full-bleed dark scroll story — hero, marquee, stats, craft, work, cta */
+/* layout: full-bleed dark scroll story — hero, stats, craft, work, cta */
 :root{
   --bg:#070810; --bg2:#0b0d18; --panel:rgba(255,255,255,.045);
   --fg:#eff2f8; --muted:#878fa4; --line:rgba(150,175,215,.14);
@@ -121,18 +121,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(14px);b
 .chip.c2{bottom:12%;left:-10%;animation:bob 6s ease-in-out infinite}
 .chip.c3{bottom:-3%;right:8%;animation:bob 7s ease-in-out infinite}
 #top.off .pring,#top.off .chip,#top.off .hname .ch,#top.off .eyebrow .d,#top.off .scue i{animation-play-state:paused}
-.mq.off .mqt{animation-play-state:paused}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
 .scue{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:3}
 .scue i{width:1px;height:32px;background:linear-gradient(var(--cy),transparent);animation:sd 1.8s ease-in-out infinite}
 @keyframes sd{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
-
-/* marquee */
-.mq{border-block:1px solid var(--line);background:rgba(11,14,26,.5);overflow:hidden;padding-block:1.1rem;margin-top:1rem}
-.mqt{display:flex;gap:2.6rem;width:max-content;animation:scr 34s linear infinite}
-.mqt i{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:700;font-size:1.15rem;color:var(--muted);display:flex;align-items:center;gap:2.6rem;font-style:normal}
-.mqt i::after{content:'✦';color:var(--cy);font-size:.7rem}
-@keyframes scr{to{transform:translateX(-50%)}}
 
 /* stats */
 .stats{padding-block:5.5rem}
@@ -215,7 +207,6 @@ html[data-theme="light"] .vig{background:radial-gradient(ellipse 120% 110% at 50
 html[data-theme="light"] .aur{opacity:.2}
 html[data-theme="light"] .grain{opacity:.03}
 html[data-theme="light"] .chip{background:rgba(255,255,255,.92);box-shadow:0 8px 24px rgba(40,70,120,.14)}
-html[data-theme="light"] .mq{background:rgba(255,255,255,.55)}
 html[data-theme="light"] .photo{border-color:#ffffff;box-shadow:0 30px 70px rgba(30,55,100,.22)}
 html[data-theme="light"] .stat,
 html[data-theme="light"] .card,
@@ -296,10 +287,6 @@ html[data-theme="light"] #themeToggle{background:rgba(255,255,255,.82);box-shado
   </div>
   <div class="scue"><i></i>Scroll</div>
 </header>
-
-<div class="mq" aria-hidden="true"><div class="mqt" id="mqt">
-  <i>Video Editing</i><i>Photography</i><i>SEO Content</i><i>Social Media</i><i>Videography</i><i>Colour Grading</i><i>Script Writing</i><i>Thumbnails</i>
-</div></div>
 
 <section class="stats wrap">
   <div class="sgrid">
@@ -397,7 +384,6 @@ html[data-theme="light"] #themeToggle{background:rgba(255,255,255,.82);box-shado
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});});
     ['top'].forEach(function(id){var n=document.getElementById(id);n&&io.observe(n);});
-    var mqb=document.querySelector('.mq'); mqb&&io.observe(mqb);
   }
 
   /* copy email */
@@ -409,9 +395,6 @@ html[data-theme="light"] #themeToggle{background:rgba(255,255,255,.82);box-shado
   });
 
   if(reduce) return;
-
-  /* duplicate marquee */
-  var mqt=document.getElementById('mqt'); if(mqt) mqt.innerHTML+=mqt.innerHTML;
 
   /* magnetic + glow + tilt */
   if(!touch){
