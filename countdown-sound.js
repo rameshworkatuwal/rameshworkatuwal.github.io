@@ -12,12 +12,24 @@
   var secsEl = document.querySelector('[data-unit="secs"]');
   var daysEl = document.getElementById('cd-trackdays');
 
-  // ---------- days tracked ----------
+  // ---------- time tracked since the start: days + live h:m:s.ms ----------
+  function two(n){ return (n < 10 ? '0' : '') + n; }
+  if (daysEl) {
+    daysEl.innerHTML = '<span class="td-days"></span><span class="td-clock"><span class="td-hms"></span><span class="td-ms"></span></span><span class="td-since">· 2 Aug 2026</span>';
+  }
+  var tdDays = daysEl && daysEl.querySelector('.td-days');
+  var tdHms = daysEl && daysEl.querySelector('.td-hms');
+  var tdMs = daysEl && daysEl.querySelector('.td-ms');
+  var lastDays = -1, lastHms = '';
   function updDays() {
     if (!daysEl) return;
-    var d = Math.floor((Date.now() - START) / 86400000);
-    if (d < 0) d = 0;
-    daysEl.textContent = d.toLocaleString('en-US') + (d === 1 ? ' day' : ' days') + ' · 2 Aug 2026';
+    var ms = Math.max(0, Date.now() - START);
+    var d = Math.floor(ms / 86400000), r = ms % 86400000;
+    if (d !== lastDays) { lastDays = d; tdDays.textContent = d.toLocaleString('en-US') + (d === 1 ? ' day' : ' days'); }
+    var hms = two(Math.floor(r / 3600000)) + ':' + two(Math.floor(r % 3600000 / 60000)) + ':' + two(Math.floor(r % 60000 / 1000));
+    if (hms !== lastHms) { lastHms = hms; tdHms.textContent = hms; }
+    tdMs.textContent = '.' + String(Math.floor(r % 1000)).padStart(3, '0');
+    requestAnimationFrame(updDays);
   }
   updDays();
 
