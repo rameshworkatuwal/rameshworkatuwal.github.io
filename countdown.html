@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="widgets.css">
-<link rel="stylesheet" href="countdown.css?v=20261122">
+<link rel="stylesheet" href="countdown.css?v=20261201">
 <link rel="stylesheet" href="studio.css?v=20261129d">
 <script src="studio.js?v=20261129d" defer></script>
 <script>(function(){try{if(localStorage.getItem('rk_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
@@ -143,9 +143,32 @@
         <span class="cd-daily-eyebrow"><span class="cd-daily-dot" id="cd-daily-dot"></span> Daily · GST</span>
         <span class="cd-daily-range">09:30 – 18:30</span>
       </div>
-      <div class="cd-daily-time" id="cd-daily-time" role="timer" aria-live="off">--:--:--</div>
-      <div class="cd-daily-state" id="cd-daily-state">&nbsp;</div>
-      <div class="cd-daily-track"><span class="cd-daily-bar" id="cd-daily-bar"></span></div>
+      <div class="cd-daily-main">
+        <div class="cd-daily-readout">
+          <div class="cd-daily-time" id="cd-daily-time" role="timer" aria-live="off">--:--:--</div>
+          <div class="cd-daily-state" id="cd-daily-state">&nbsp;</div>
+        </div>
+        <div class="cd-ring" id="cd-ring" role="progressbar" aria-label="Today's window done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="cdRingGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9a7bff"/>
+                <stop offset="1" stop-color="#46dcff"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-90 60 60)">
+              <circle class="cd-ring-track" cx="60" cy="60" r="52"/>
+              <circle class="cd-ring-glow" id="cd-ring-glow" cx="60" cy="60" r="52" pathLength="100"/>
+              <circle class="cd-ring-arc" id="cd-ring-arc" cx="60" cy="60" r="52" pathLength="100"/>
+              <circle class="cd-ring-sec-track" cx="60" cy="60" r="43"/>
+              <circle class="cd-ring-sec" id="cd-ring-sec" cx="60" cy="60" r="43" pathLength="100"/>
+            </g>
+            <circle class="cd-ring-tip-halo" id="cd-ring-halo" cx="60" cy="8" r="7"/>
+            <circle class="cd-ring-tip" id="cd-ring-tip" cx="60" cy="8" r="4"/>
+          </svg>
+          <div class="cd-ring-center"><span><b id="cd-ring-pct">0.00</b><i id="cd-ring-pct-fine">0</i><small>%</small></span></div>
+        </div>
+      </div>
       <div class="cd-week" id="cd-week" aria-label="Working days">
         <span data-day="6">Sa</span>
         <span data-day="0">Su</span>
@@ -196,7 +219,12 @@ revealEls.forEach(el => observer.observe(el));
 (function(){
   var timeEl=document.getElementById('cd-daily-time');
   var stateEl=document.getElementById('cd-daily-state');
-  var barEl=document.getElementById('cd-daily-bar');
+  var ringEl=document.getElementById('cd-ring');
+  var arcEl=document.getElementById('cd-ring-arc'), glowEl=document.getElementById('cd-ring-glow');
+  var secEl=document.getElementById('cd-ring-sec');
+  var tipEl=document.getElementById('cd-ring-tip'), haloEl=document.getElementById('cd-ring-halo');
+  var pctEl=document.getElementById('cd-ring-pct'), pctFineEl=document.getElementById('cd-ring-pct-fine');
+  var lastPct='';
   var cardEl=document.querySelector('.cd-daily-card');
   var weekEl=document.getElementById('cd-week');
   if(!timeEl) return;
@@ -239,7 +267,20 @@ revealEls.forEach(el => observer.observe(el));
     if(mode!=='off'){ var f=fmtMs(rem); timeEl.innerHTML='<span class="cd-daily-hms">'+f.hms+'</span><span class="cd-daily-ms">'+f.ms+'</span>'; }
     timeEl.setAttribute('data-phase', phase);
     stateEl.textContent=state;
-    if(barEl) barEl.style.width=pct.toFixed(3)+'%';
+    if(ringEl){
+      var p=Math.min(100,Math.max(0,pct));
+      var dash=p.toFixed(4)+' 100';
+      arcEl.style.strokeDasharray=dash; glowEl.style.strokeDasharray=dash;
+      arcEl.style.visibility=glowEl.style.visibility=p>0.05?'visible':'hidden';
+      // inner ring sweeps once a minute so the card always visibly moves
+      var secP=(md%60000)/600;
+      secEl.style.strokeDasharray=secP.toFixed(3)+' 100';
+      var a=(p/100)*2*Math.PI-Math.PI/2, tx=(60+52*Math.cos(a)).toFixed(2), ty=(60+52*Math.sin(a)).toFixed(2);
+      tipEl.setAttribute('cx',tx); tipEl.setAttribute('cy',ty); haloEl.setAttribute('cx',tx); haloEl.setAttribute('cy',ty);
+      var s3=p.toFixed(3);
+      if(s3!==lastPct){ lastPct=s3; pctEl.textContent=s3.slice(0,-1); pctFineEl.textContent=s3.slice(-1); ringEl.setAttribute('aria-valuenow',p.toFixed(1)); }
+      ringEl.setAttribute('data-mode',mode);
+    }
     if(cardEl) cardEl.setAttribute('data-mode',mode);
     requestAnimationFrame(tick);
   }
