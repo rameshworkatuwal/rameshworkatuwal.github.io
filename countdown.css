@@ -882,8 +882,47 @@ html[data-theme="light"] .cd-daily-time[data-phase="late"] .cd-daily-hms{ color:
   font-family:'Space Grotesk',-apple-system,sans-serif; font-size:.74rem; font-weight:500;
   letter-spacing:.06em; text-transform:uppercase; color:#8095ad; margin-top:.45rem;
 }
-.cd-daily-track{ margin-top:1.1rem; height:6px; border-radius:100px; background:rgba(150,175,215,.14); overflow:hidden; }
-.cd-daily-bar{ display:block; height:100%; width:0; border-radius:100px; background:linear-gradient(90deg,#46dcff,#9a7bff); transition:width .5s ease; }
+/* ===== Daily card — live progress ring ===== */
+.cd-daily-main{ display:flex; align-items:center; justify-content:space-between; gap:1.4rem; }
+.cd-daily-readout{ min-width:0; }
+.cd-ring{ position:relative; flex:0 0 auto; width:136px; height:136px; }
+.cd-ring svg{ display:block; width:100%; height:100%; overflow:visible; }
+.cd-ring circle{ fill:none; }
+.cd-ring-track{ stroke:rgba(150,175,215,.14); stroke-width:9; }
+.cd-ring-arc{ stroke:url(#cdRingGrad); stroke-width:9; stroke-linecap:round; stroke-dasharray:0 100; }
+.cd-ring-glow{ stroke:url(#cdRingGrad); stroke-width:16; stroke-linecap:round; stroke-dasharray:0 100; opacity:.28; filter:blur(5px); animation:cdRingBreath 2.4s ease-in-out infinite; }
+@keyframes cdRingBreath{ 0%,100%{ opacity:.18; } 50%{ opacity:.5; } }
+.cd-ring-sec-track{ stroke:rgba(150,175,215,.08); stroke-width:2; }
+.cd-ring-sec{ stroke:#37e39b; stroke-width:2; stroke-linecap:round; stroke-dasharray:0 100; opacity:.85; }
+.cd-ring-tip{ fill:#fff; stroke:#9a7bff; stroke-width:2; }
+.cd-ring-tip-halo{ fill:rgba(154,123,255,.45); transform-box:fill-box; transform-origin:center; animation:cdTipPulse 1s ease-out infinite; }
+@keyframes cdTipPulse{ 0%{ transform:scale(.6); opacity:.9; } 100%{ transform:scale(2.2); opacity:0; } }
+.cd-ring-center{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center; white-space:nowrap;
+  font-family:'Space Grotesk',-apple-system,sans-serif; font-variant-numeric:tabular-nums; color:#eaf4fb; pointer-events:none;
+}
+.cd-ring-center b{ font-size:1.32rem; font-weight:700; letter-spacing:-.02em; line-height:1; }
+.cd-ring-center i{ font-style:normal; font-size:.82rem; font-weight:700; opacity:.45; margin-left:1px; }
+.cd-ring-center small{ font-size:.72rem; font-weight:600; opacity:.6; margin-left:2px; }
+.cd-ring:not([data-mode="live"]) .cd-ring-tip,
+.cd-ring:not([data-mode="live"]) .cd-ring-tip-halo{ display:none; }
+.cd-ring:not([data-mode="live"]) .cd-ring-glow{ animation:none; opacity:.15; }
+.cd-ring[data-mode="off"] .cd-ring-sec{ opacity:.25; }
+.cd-ring[data-mode="off"] .cd-ring-center{ opacity:.5; }
+html[data-theme="light"] .cd-ring-track{ stroke:rgba(2,132,199,.09); }
+html[data-theme="light"] .cd-ring-sec-track{ stroke:rgba(2,132,199,.07); }
+html[data-theme="light"] .cd-ring-sec{ stroke:#0f9d63; }
+html[data-theme="light"] .cd-ring-glow{ opacity:.22; }
+html[data-theme="light"] .cd-ring-center{ color:#10202e; }
+@media (max-width: 480px){
+  .cd-daily-main{ flex-direction:column; align-items:flex-start; gap:1.1rem; }
+  .cd-ring{ align-self:center; width:168px; height:168px; }
+  .cd-ring-center b{ font-size:1.6rem; }
+  .cd-ring-center i{ font-size:.95rem; }
+}
+@media (prefers-reduced-motion: reduce){
+  .cd-ring-glow, .cd-ring-tip-halo{ animation:none; }
+}
 
 /* ===== Daily card — weekday strip (Sat–Thu working, Fri off) ===== */
 .cd-week{ display:flex; gap:.4rem; justify-content:center; margin-top:1.2rem; flex-wrap:wrap; }
