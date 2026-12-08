@@ -986,3 +986,34 @@ html[data-theme="light"] .cd-edge-spark.alt{ fill:#0ea5e9; }
 @media (prefers-reduced-motion: reduce){
   .cd-edge-glow, .cd-edge-halo, .cd-edge-trackpulse{ animation:none; }
 }
+
+/* ── Count-up card (compact) ─────────────────── */
+.cd-streak{ padding:0 1.25rem 4rem; margin-top:-2.6rem; }
+.cd-streak-card{
+  display:flex; align-items:center; justify-content:center; gap:.9rem;
+  width:max-content; max-width:100%; margin:0 auto;
+  padding:.6rem .6rem .6rem 1.2rem; border-radius:999px;
+  border:1px solid rgba(45,212,191,.22);
+  background:linear-gradient(160deg, rgba(16,40,44,.55), rgba(8,18,24,.7));
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.7);
+}
+html[data-theme="light"] .cd-streak-card{ background:#fff; border-color:rgba(13,148,136,.2); box-shadow:0 14px 36px -24px rgba(30,60,110,.3); }
+.cd-streak-grid{ display:flex; align-items:baseline; gap:.55rem; }
+.cd-streak-u{ display:inline-flex; align-items:baseline; gap:.12rem; }
+.cd-streak-u strong{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,sans-serif;
+  font-weight:700; font-size:1.35rem; line-height:1; letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums; color:#5eead4;
+}
+.cd-streak-u i{ font-style:normal; font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif; font-size:.78rem; font-weight:500; color:#8aa9b0; }
+html[data-theme="light"] .cd-streak-u strong{ color:#0f766e; }
+html[data-theme="light"] .cd-streak-u i{ color:#5d7183; }
+.cd-streak-reset{
+  width:30px; height:30px; border-radius:50%; flex:none;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  background:rgba(45,212,191,.08); border:1px solid rgba(45,212,191,.18); color:#6f8f96;
+  transition:color .2s, border-color .2s;
+}
+.cd-streak-reset:hover, .cd-streak-reset:focus-visible{ color:#5eead4; border-color:rgba(45,212,191,.45); outline:none; }
+html[data-theme="light"] .cd-streak-reset{ background:rgba(13,148,136,.06); border-color:rgba(13,148,136,.18); color:#5d7183; }
+html[data-theme="light"] .cd-streak-reset:hover{ color:#0f766e; }
