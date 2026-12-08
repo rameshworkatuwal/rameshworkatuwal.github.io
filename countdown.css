@@ -1017,3 +1017,13 @@ html[data-theme="light"] .cd-streak-u i{ color:#5d7183; }
 .cd-streak-reset:hover, .cd-streak-reset:focus-visible{ color:#5eead4; border-color:rgba(45,212,191,.45); outline:none; }
 html[data-theme="light"] .cd-streak-reset{ background:rgba(13,148,136,.06); border-color:rgba(13,148,136,.18); color:#5d7183; }
 html[data-theme="light"] .cd-streak-reset:hover{ color:#0f766e; }
+.cd-streak{ display:flex; flex-direction:column; align-items:center; gap:.7rem; }
+.cd-streak .cd-streak-card{ margin:0; }
+.cd-bday-card{ padding:.6rem 1.2rem .6rem .9rem; gap:.6rem; }
+.cd-bday-ic{ font-size:1.15rem; line-height:1; }
+.cd-bday-card .cd-streak-u strong{ color:#f9a8d4; }
+html[data-theme="light"] .cd-bday-card .cd-streak-u strong{ color:#be185d; }
+.cd-bday-card.is-today .cd-streak-grid{ display:none; }
+.cd-bday-card.is-today .cd-bday-ic::after{ content:" 🎉"; }
+.cd-bday-card{ border-color:rgba(244,114,182,.24); background:linear-gradient(160deg, rgba(48,20,40,.5), rgba(18,10,20,.7)); }
+html[data-theme="light"] .cd-bday-card{ background:#fff; border-color:rgba(190,24,93,.18); }
