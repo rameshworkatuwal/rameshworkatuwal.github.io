@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="widgets.css">
-<link rel="stylesheet" href="countdown.css?v=20261208a">
+<link rel="stylesheet" href="countdown.css?v=20261208b">
 <link rel="stylesheet" href="studio.css?v=20261129d">
 <script src="studio.js?v=20261129d" defer></script>
 <script>(function(){try{if(localStorage.getItem('rk_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
@@ -181,15 +181,15 @@
 
 <section class="cd-streak">
   <div class="cd-streak-card">
-    <button class="cd-streak-reset" id="cd-streak-reset" type="button" aria-label="Reset" title="Reset">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-    </button>
     <div class="cd-streak-grid" id="cd-streak" role="timer" aria-live="off">
-      <div class="cd-streak-box"><strong data-s="d">0</strong><span>Days</span></div>
-      <div class="cd-streak-box"><strong data-s="h">00</strong><span>Hours</span></div>
-      <div class="cd-streak-box"><strong data-s="m">00</strong><span>Minutes</span></div>
-      <div class="cd-streak-box"><strong data-s="s">00</strong><span>Seconds</span></div>
+      <span class="cd-streak-u"><strong data-s="d">0</strong><i>d</i></span>
+      <span class="cd-streak-u"><strong data-s="h">00</strong><i>h</i></span>
+      <span class="cd-streak-u"><strong data-s="m">00</strong><i>m</i></span>
+      <span class="cd-streak-u"><strong data-s="s">00</strong><i>s</i></span>
     </div>
+    <button class="cd-streak-reset" id="cd-streak-reset" type="button" aria-label="Reset" title="Reset">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
   </div>
 </section>
 
