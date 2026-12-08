@@ -948,44 +948,8 @@ html[data-theme="light"] .cd-week span.today{ border-color:#0f9d63; color:#0f9d6
 .countdown-progress-val .pv-micro{ font-size:.58em; opacity:.5; margin-left:1px; letter-spacing:.01em; }
 .countdown-progress-val .pv-pct{ margin-left:2px; opacity:.85; }
 
-/* ===== Main card — progress runs around the card edge ===== */
+/* ===== Main card ===== */
 .countdown-progress-section{ margin-top:1.6rem; }
-.cd-edge{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; overflow:visible; }
-.cd-edge path, .cd-edge circle{ fill:none; }
-.cd-edge-maskpath{ stroke:#fff; stroke-width:12; stroke-linecap:round; fill:none; }
-.cd-edge-track{ stroke:rgba(255,255,255,.08); stroke-width:6; }
-.cd-edge-trackpulse{ stroke:#38e1ff; stroke-width:6; opacity:.06; animation:cdEdgeTrack 1.6s ease-in-out infinite; }
-@keyframes cdEdgeTrack{ 0%,100%{ opacity:.03; } 50%{ opacity:.16; } }
-.cd-edge-arc{ stroke:url(#cdEdgeGrad); stroke-width:7; stroke-linecap:round; stroke-dasharray:0 100; }
-.cd-edge-glow{ stroke:url(#cdEdgeGlowGrad); stroke-width:20; stroke-linecap:round; stroke-dasharray:0 100; filter:blur(8px); opacity:.6; animation:cdEdgeBreath 1.4s ease-in-out infinite; }
-@keyframes cdEdgeBreath{ 0%,100%{ opacity:.35; } 50%{ opacity:.95; } }
-.cd-edge-flow{ stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-dasharray:.6 1.6; opacity:.75; }
-.cd-edge-flow2{ stroke:#bff4ff; stroke-width:2; stroke-linecap:round; stroke-dasharray:.25 3.2; opacity:.9; }
-.cd-edge-t4{ stroke:#e072ff; stroke-width:9; stroke-linecap:round; opacity:.25; }
-.cd-edge-t3{ stroke:#e9a2ff; stroke-width:10; stroke-linecap:round; opacity:.4; }
-.cd-edge-t2{ stroke:#f6d6ff; stroke-width:9; stroke-linecap:round; opacity:.65; }
-.cd-edge-t1{ stroke:#fff; stroke-width:7; stroke-linecap:round; opacity:.95; }
-.cd-edge-g1, .cd-edge-g2, .cd-edge-g3{ stroke:#fff; stroke-width:5; stroke-linecap:round; opacity:0; }
-.cd-edge-oah, .cd-edge-obh{ stroke-width:9; stroke-linecap:round; opacity:.22; }
-.cd-edge-oa, .cd-edge-ob{ stroke-width:3; stroke-linecap:round; opacity:.95; }
-.cd-edge-ohead{ stroke:#fff; stroke-width:1.5; }
-.cd-edge-tip{ fill:#fff; stroke:#e072ff; stroke-width:3; }
-.cd-edge-halo{ fill:rgba(224,114,255,.35); transform-box:fill-box; transform-origin:center; animation:cdEdgeHalo .9s ease-in-out infinite alternate; }
-@keyframes cdEdgeHalo{ from{ transform:scale(.7); opacity:.55; } to{ transform:scale(1.25); opacity:1; } }
-.cd-edge-ring{ stroke:#e072ff; stroke-width:2; opacity:0; }
-.cd-edge-spark{ fill:#fff; }
-.cd-edge-spark.alt{ fill:#7ff0ff; }
-.cd-edge.is-empty .cd-edge-arc, .cd-edge.is-empty .cd-edge-glow, .cd-edge.is-empty [class*="cd-edge-t"]:not(.cd-edge-track):not(.cd-edge-trackpulse),
-.cd-edge.is-empty .cd-edge-g1, .cd-edge.is-empty .cd-edge-g2, .cd-edge.is-empty .cd-edge-g3,
-.cd-edge.is-empty .cd-edge-tip, .cd-edge.is-empty .cd-edge-halo, .cd-edge.is-empty .cd-edge-ring{ visibility:hidden; }
-html[data-theme="light"] .cd-edge-track{ stroke:rgba(2,132,199,.1); }
-html[data-theme="light"] .cd-edge-trackpulse{ stroke:#0284c7; }
-html[data-theme="light"] .cd-edge-glow{ opacity:.45; }
-html[data-theme="light"] .cd-edge-spark{ fill:#9d6eff; }
-html[data-theme="light"] .cd-edge-spark.alt{ fill:#0ea5e9; }
-@media (prefers-reduced-motion: reduce){
-  .cd-edge-glow, .cd-edge-halo, .cd-edge-trackpulse{ animation:none; }
-}
 
 /* ── Count-up card (compact) ─────────────────── */
 .cd-streak{ padding:0 1.25rem 4rem; margin-top:-2.6rem; }
