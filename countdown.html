@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="widgets.css">
-<link rel="stylesheet" href="countdown.css?v=20261201c">
+<link rel="stylesheet" href="countdown.css?v=20261208a">
 <link rel="stylesheet" href="studio.css?v=20261129d">
 <script src="studio.js?v=20261129d" defer></script>
 <script>(function(){try{if(localStorage.getItem('rk_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
@@ -179,6 +179,20 @@
   </div>
 </section>
 
+<section class="cd-streak">
+  <div class="cd-streak-card">
+    <button class="cd-streak-reset" id="cd-streak-reset" type="button" aria-label="Reset" title="Reset">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <div class="cd-streak-grid" id="cd-streak" role="timer" aria-live="off">
+      <div class="cd-streak-box"><strong data-s="d">0</strong><span>Days</span></div>
+      <div class="cd-streak-box"><strong data-s="h">00</strong><span>Hours</span></div>
+      <div class="cd-streak-box"><strong data-s="m">00</strong><span>Minutes</span></div>
+      <div class="cd-streak-box"><strong data-s="s">00</strong><span>Seconds</span></div>
+    </div>
+  </div>
+</section>
+
 <button id="cd-sound" class="cd-sound-mini on" type="button" aria-pressed="true" aria-label="Toggle ticking sound" title="Tick sound">
   <svg class="ic-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
   <svg class="ic-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
@@ -283,6 +297,31 @@ revealEls.forEach(el => observer.observe(el));
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* Count-up timer. Start: 7 Dec 2026 21:23 GST (UTC+4). Reset saves the run to localStorage. */
+(function(){
+  var KEY='rk_fs_v1', DEF=Date.UTC(2026,11,7,17,23,0);
+  var root=document.getElementById('cd-streak'); if(!root) return;
+  var el={}; ['d','h','m','s'].forEach(function(k){ el[k]=root.querySelector('[data-s="'+k+'"]'); });
+  function load(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); if(o&&typeof o.start==='number') return o; }catch(e){} return {start:DEF,best:0,history:[]}; }
+  function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+  var st=load(), last={};
+  function two(n){ return String(n).padStart(2,'0'); }
+  function set(k,v){ if(last[k]!==v){ last[k]=v; el[k].textContent=v; } }
+  function tick(){
+    var t=Math.max(0,Math.floor((Date.now()-st.start)/1000));
+    set('d',String(Math.floor(t/86400))); set('h',two(Math.floor(t%86400/3600)));
+    set('m',two(Math.floor(t%3600/60))); set('s',two(t%60));
+  }
+  document.getElementById('cd-streak-reset').addEventListener('click',function(){
+    if(!confirm('Are you sure?')) return;
+    var now=Date.now(), dur=Math.max(0,now-st.start);
+    st.history=(st.history||[]); st.history.unshift({start:st.start,end:now,dur:dur});
+    st.best=Math.max(st.best||0,dur); st.start=now; save(st); last={}; tick();
+  });
+  tick(); setInterval(tick,250);
 })();
 </script>
 <script src="countdown-cinematic.js?v=20261118"></script>
