@@ -985,7 +985,8 @@ html[data-theme="light"] .cd-streak-reset:hover{ color:#0f766e; }
 .cd-streak .cd-streak-card{ margin:0; }
 
 /* ── Birthday countdown (23 June, GST) — same glass card as the main countdown, rose/gold palette ── */
-.cd-bday.countdown-page-wrap{ margin-top:-5rem; margin-bottom:0; padding-top:0; padding-bottom:1rem; }
+.cd-bday.countdown-page-wrap, .cd-ny.countdown-page-wrap{ margin-top:-5rem; margin-bottom:0; padding-top:0; padding-bottom:1rem; }
+.cd-ny.countdown-page-wrap{ margin-top:1.5rem; }
 .cd-bday-emoji{ -webkit-text-fill-color:initial; }
 .cd-bday-scene{ --cd-glow-x:50%; --cd-glow-y:30%; transform:none; }
 .cd-bday-scene::after{ background:linear-gradient(90deg, transparent, rgba(255,255,255,.15) 20%, rgba(255,214,236,.85) 50%, rgba(251,191,36,.6) 75%, transparent); }
@@ -1046,3 +1047,57 @@ html[data-theme="light"] .cd-bday-pct{ background:linear-gradient(180deg,#db2777
 
 @media (max-width:480px){ .cd-bday .countdown-tile.ms-tile{ grid-column:auto; } .cd-bday-foot{ font-size:.9rem; } }
 @media (prefers-reduced-motion: reduce){ .cd-bday .countdown-tile.cd-pop{ animation:none; } }
+
+/* ── New Year countdown (1 Jan, GST) — same glass card, midnight + champagne gold, fireworks ── */
+.cd-ny-scene{ --cd-glow-x:50%; --cd-glow-y:30%; transform:none; }
+.cd-ny-scene::after{ background:linear-gradient(90deg, transparent, rgba(255,255,255,.15) 20%, rgba(253,230,138,.85) 50%, rgba(129,140,248,.6) 75%, transparent); }
+.cd-ny-scene::before{ background:radial-gradient(650px circle at 50% 0%, rgba(251,191,36,.12), rgba(99,102,241,.07) 40%, transparent 70%); }
+.cd-ny-fx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.cd-ny-fx-back{ z-index:1; }
+.cd-ny-fx-front{ z-index:6; }
+.cd-ny .countdown-tiles{ z-index:3; }
+.cd-ny .countdown-tile{ background:linear-gradient(165deg, rgba(30,30,66,.62) 0%, rgba(12,12,32,.86) 100%); }
+.cd-ny .countdown-tile.hero-tile{
+  font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  background:linear-gradient(155deg, #3b2f8f 0%, #23195e 50%, #0f0b30 100%);
+  border-color:rgba(253,224,140,.5);
+  box-shadow:0 22px 48px -10px rgba(30,20,90,.6), 0 0 35px -6px rgba(251,191,36,.3), inset 0 1.5px 2px rgba(255,255,255,.3);
+}
+.cd-ny .countdown-tile.hero-tile:focus-visible{ outline:2px solid #fde68a; outline-offset:3px; }
+.cd-ny .countdown-tile.hero-tile strong{ background:linear-gradient(180deg,#fff 15%,#fef3c7 60%,#fbbf24 100%); -webkit-background-clip:text; background-clip:text; }
+.cd-ny .countdown-tile.hero-tile span{ color:#fef3c7; }
+.cd-ny .countdown-tile.hero-tile span b{ font-weight:inherit; color:#fcd34d; }
+.cd-ny .countdown-tile span{ color:#b9b6dc; }
+.cd-ny .countdown-tile.ms-tile{ border-color:rgba(251,191,36,.3); background:linear-gradient(165deg, rgba(34,30,70,.8), rgba(14,12,34,.94)); }
+.cd-ny .countdown-tile.ms-tile strong{ background:linear-gradient(180deg,#fff 0%,#fde68a 45%,#f59e0b 100%); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 0 14px rgba(251,191,36,.4)); }
+.cd-ny .countdown-tile.ms-tile span{ color:#fcd34d; }
+.cd-ny .ms-radar-dot{ background:#fbbf24; box-shadow:0 0 10px #fbbf24, 0 0 20px #fbbf24; }
+.cd-ny .countdown-liquid{ background:linear-gradient(180deg, rgba(129,140,248,.18), rgba(99,102,241,.34)); }
+.cd-ny .countdown-liquid > i{ background:rgba(251,191,36,.22); }
+.cd-ny .countdown-liquid > i:nth-child(2){ background:rgba(167,139,250,.24); }
+@media (hover:hover) and (pointer:fine){
+  .cd-ny .countdown-tile:hover{ border-color:rgba(251,191,36,.5); box-shadow:0 26px 50px -12px rgba(0,0,0,.6), 0 0 35px rgba(251,191,36,.25), inset 0 1.5px 1px rgba(255,255,255,.35); }
+}
+.cd-ny .countdown-tile.cd-pop{ animation:cdBdayPop .7s cubic-bezier(.2,1.6,.4,1); }
+.cd-ny-foot{ position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; margin-top:1.6rem; font:700 1rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif; letter-spacing:.05em; font-variant-numeric:tabular-nums; }
+.cd-ny-date{ color:#fcd34d; }
+.cd-ny-pct{ background:linear-gradient(180deg,#fff 0%,#fbbf24 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.cd-ny-pct small{ font-size:.58em; opacity:.55; margin-left:1px; letter-spacing:.01em; }
+.cd-ny-today{ display:none; position:relative; z-index:3; text-align:center; padding:clamp(2rem,5vw,3.4rem) 0;
+  font:800 clamp(2.2rem,6.5vw,5rem)/1.05 -apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif; letter-spacing:-.04em;
+  background:linear-gradient(100deg,#fde68a,#f59e0b 45%,#a78bfa); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.cd-ny-scene.is-today .countdown-tiles, .cd-ny-scene.is-today .cd-ny-pct{ display:none; }
+.cd-ny-scene.is-today .cd-ny-today{ display:block; }
+
+html[data-theme="light"] .cd-ny-scene::before{ background:radial-gradient(650px circle at 50% 0%, rgba(245,158,11,.08), rgba(99,102,241,.05) 40%, transparent 70%); }
+html[data-theme="light"] .cd-ny-scene::after{ background:linear-gradient(90deg, transparent, rgba(180,120,10,.4), transparent); }
+html[data-theme="light"] .cd-ny .countdown-tile:not(.hero-tile){ background:linear-gradient(165deg,#ffffff 0%,#f6f5fd 100%); border-color:rgba(210,206,240,.9); box-shadow:0 10px 24px -6px rgba(40,30,110,.1), inset 0 1px 1px #fff; }
+html[data-theme="light"] .cd-ny .countdown-tile:not(.hero-tile) strong{ background:linear-gradient(180deg,#14103a 10%,#2e2775 60%,#4f46e5 100%); -webkit-background-clip:text; background-clip:text; }
+html[data-theme="light"] .cd-ny .countdown-tile:not(.hero-tile) span{ color:#5f5b86; }
+html[data-theme="light"] .cd-ny .countdown-tile.ms-tile strong{ background:linear-gradient(180deg,#d97706 0%,#b45309 100%); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 0 8px rgba(217,119,6,.22)); }
+html[data-theme="light"] .cd-ny .countdown-tile.ms-tile span{ color:#b45309; }
+html[data-theme="light"] .cd-ny .countdown-liquid{ background:linear-gradient(180deg, rgba(129,140,248,.12), rgba(99,102,241,.22)); }
+html[data-theme="light"] .cd-ny-date{ color:#b45309; }
+html[data-theme="light"] .cd-ny-pct{ background:linear-gradient(180deg,#d97706,#92400e); -webkit-background-clip:text; background-clip:text; }
+@media (max-width:480px){ .cd-ny .countdown-tile.ms-tile{ grid-column:auto; } .cd-ny-foot{ font-size:.9rem; } }
+@media (prefers-reduced-motion: reduce){ .cd-ny .countdown-tile.cd-pop{ animation:none; } }
