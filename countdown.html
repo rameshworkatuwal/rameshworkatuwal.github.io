@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="widgets.css">
-<link rel="stylesheet" href="countdown.css?v=20261208c">
+<link rel="stylesheet" href="countdown.css?v=20261209a">
 <link rel="stylesheet" href="studio.css?v=20261129d">
 <script src="studio.js?v=20261129d" defer></script>
 <script>(function(){try{if(localStorage.getItem('rk_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
@@ -131,6 +131,43 @@
       </div>
     </div>
   </div>
+  <section class="countdown-page-wrap cd-bday" aria-label="Birthday countdown">
+    <div class="countdown-scene cd-bday-scene" id="cd-bday">
+      <canvas class="cd-bday-fx cd-bday-fx-back" aria-hidden="true"></canvas>
+      <div class="countdown-tiles" role="timer" aria-live="off">
+        <button class="countdown-tile hero-tile cd-bday-hero" type="button" style="--i:0" title="Celebrate">
+          <div class="countdown-liquid" aria-hidden="true"><i></i><i></i></div>
+          <strong data-b="d">—</strong>
+          <span>Days to 🎂</span>
+        </button>
+        <div class="countdown-tile" style="--i:1">
+          <div class="countdown-liquid" aria-hidden="true"><i></i><i></i></div>
+          <strong data-b="h">—</strong>
+          <span>Hours</span>
+        </div>
+        <div class="countdown-tile" style="--i:2">
+          <div class="countdown-liquid" aria-hidden="true"><i></i><i></i></div>
+          <strong data-b="m">—</strong>
+          <span>Minutes</span>
+        </div>
+        <div class="countdown-tile" style="--i:3">
+          <div class="countdown-liquid" aria-hidden="true"><i></i><i></i></div>
+          <strong data-b="s">—</strong>
+          <span>Seconds</span>
+        </div>
+        <div class="countdown-tile ms-tile" style="--i:4">
+          <strong data-b="ms">—</strong>
+          <span><span class="ms-radar-dot"></span> Millisec</span>
+        </div>
+      </div>
+      <div class="cd-bday-today" aria-live="polite">Happy Birthday <span class="cd-bday-emoji">🎉</span></div>
+      <div class="cd-bday-foot">
+        <span class="cd-bday-date">23 June</span>
+        <span class="cd-bday-pct" data-b="pct">0.00%</span>
+      </div>
+      <canvas class="cd-bday-fx cd-bday-fx-front" aria-hidden="true"></canvas>
+    </div>
+  </section>
 </main>
 
 <section class="cd-daily">
@@ -190,15 +227,6 @@
     <button class="cd-streak-reset" id="cd-streak-reset" type="button" aria-label="Reset" title="Reset">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
     </button>
-  </div>
-  <div class="cd-streak-card cd-bday-card">
-    <span class="cd-bday-ic" aria-hidden="true">🎂</span>
-    <div class="cd-streak-grid" id="cd-bday" role="timer" aria-live="off" aria-label="Birthday countdown">
-      <span class="cd-streak-u"><strong data-s="d">0</strong><i>d</i></span>
-      <span class="cd-streak-u"><strong data-s="h">00</strong><i>h</i></span>
-      <span class="cd-streak-u"><strong data-s="m">00</strong><i>m</i></span>
-      <span class="cd-streak-u"><strong data-s="s">00</strong><i>s</i></span>
-    </div>
   </div>
 </section>
 
@@ -332,27 +360,7 @@ revealEls.forEach(el => observer.observe(el));
   tick(); setInterval(tick,250);
 })();
 </script>
-<script>
-/* Birthday: counts down to the next 23 June, 00:00 GST (UTC+4). Shows 🎉 all day on the 23rd. */
-(function(){
-  var root=document.getElementById('cd-bday'); if(!root) return;
-  var el={}; ['d','h','m','s'].forEach(function(k){ el[k]=root.querySelector('[data-s="'+k+'"]'); });
-  var card=root.parentNode, last={};
-  function two(n){ return String(n).padStart(2,'0'); }
-  function set(k,v){ if(last[k]!==v){ last[k]=v; el[k].textContent=v; } }
-  function tick(){
-    var now=Date.now(), g=new Date(now+4*3600000), y=g.getUTCFullYear();
-    var today=g.getUTCMonth()===5 && g.getUTCDate()===23;
-    card.classList.toggle('is-today',today);
-    if(today) return;
-    var t=Date.UTC(y,5,23)-4*3600000; if(t<=now) t=Date.UTC(y+1,5,23)-4*3600000;
-    var s=Math.floor((t-now)/1000);
-    set('d',String(Math.floor(s/86400))); set('h',two(Math.floor(s%86400/3600)));
-    set('m',two(Math.floor(s%3600/60))); set('s',two(s%60));
-  }
-  tick(); setInterval(tick,250);
-})();
-</script>
+<script src="countdown-birthday.js?v=20261209a"></script>
 <script src="countdown-cinematic.js?v=20261118"></script>
 <script src="site.js"></script>
 <script src="theme.js"></script>
