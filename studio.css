@@ -51,6 +51,60 @@ html.st-ready body > nav.st-hide{transform:translateY(-110%)}
 html body > nav.st-scrolled{box-shadow:0 18px 50px -24px rgba(0,0,0,.75)}
 html[data-theme="light"] body > nav,html[data-theme="light"] body > nav.st-scrolled{box-shadow:0 14px 36px -24px rgba(30,60,110,.35)}
 
+/* ---------- grouped menu items: Experience (Skills) and Extra (Live Sports, Countdown) ---------- */
+html body > nav .nm{position:relative;display:flex;align-items:center}
+html body > nav .nm-btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;margin:0;padding:.45rem .3rem;
+  border:0;border-radius:8px;background:none;box-shadow:none;color:var(--st-muted);font:inherit;line-height:inherit;cursor:pointer;transform:none;translate:none;transition:color .3s}
+html body > nav .nm > a + .nm-btn{margin-left:-.5rem}
+html body > nav .nlinks .nm > a + .nm-btn{margin-left:0}
+html body > nav .nm-word{font-size:.94rem;font-weight:600;padding:.45rem .6rem}
+html body > nav .nlinks .nm-word{font-size:.82rem;font-weight:500;padding:.3rem 0}
+html body > nav .nm-btn svg{flex:none;width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:rotate .35s var(--st-ease)}
+html body > nav :is(.nm-btn:hover,.nm.open > .nm-btn,.nm-on > .nm-btn){color:var(--st-fg)}
+html body > nav .nm.open > .nm-btn svg{rotate:180deg}
+html body > nav .nm-sub{list-style:none;margin:0;padding:.4rem}
+html body > nav :is(.nm-sub a,.nm-btn){transform:none!important}
+html body > nav .nm-sub a{display:block;width:100%} /* Live Sports and Countdown pages enlarge the current link */
+@media (min-width:1201px){html body > nav > .nav-links{align-items:center}}
+@media (max-width:700px){html body > nav .nav-links .nm-word{font-size:.84rem}}
+
+/* floating panel while the menu is a bar (home and Channels stay a bar down to 981px) */
+@media (min-width:981px){
+  html body > nav .nm-sub{position:absolute;top:calc(100% + .5rem);left:-.4rem;min-width:172px;border:1px solid var(--st-line);border-radius:16px;
+    background:#0e111e;box-shadow:0 24px 50px -20px rgba(0,0,0,.7);
+    visibility:hidden;opacity:0;translate:0 -6px;transition:opacity .2s,translate .35s var(--st-ease),visibility 0s .2s}
+  html body > nav .nm:last-child .nm-sub{left:auto;right:-.4rem}
+  html body > nav .nm-sub::before{content:'';position:absolute;left:0;right:0;top:-.7rem;height:.7rem} /* the pointer can cross the gap */
+  html body > nav .nm.open > .nm-sub{visibility:visible;opacity:1;translate:none;transition-delay:0s}
+  html body > nav .nm-sub a{padding:.6rem .8rem;border-radius:10px;white-space:nowrap}
+  html body > nav .nm-sub :is(a:hover,a.active){background:rgba(255,255,255,.07)}
+  html body > nav .nm-sub a::after{display:none}
+  html[data-theme="light"] body > nav .nm-sub{background:#fff;box-shadow:0 24px 50px -24px rgba(30,60,110,.45)}
+  html[data-theme="light"] body > nav .nm-sub :is(a:hover,a.active){background:var(--pl-card,#e3edff)}
+}
+/* inside the ☰ list: the group opens in place */
+@media (max-width:1200px){
+  html body > nav .nav-links .nm{flex-wrap:wrap}
+  html body > nav .nav-links .nm > a{flex:1;width:auto}
+  html body > nav .nav-links .nm-btn{align-self:stretch;width:52px;margin:0;border-bottom:1px solid var(--st-line);border-radius:0}
+  html body > nav .nav-links .nm-word{width:100%;justify-content:space-between;padding:.78rem 19px .78rem .25rem;text-align:left}
+  html body > nav .nav-links .nm-btn svg{width:14px;height:14px}
+  html body > nav .nav-links .nm-sub{position:static;display:none;width:100%;min-width:0;padding:0 0 0 1.1rem;border:0;border-radius:0;background:none!important;box-shadow:none!important;visibility:visible;opacity:1;translate:none}
+  html body > nav .nav-links .nm-sub::before{display:none}
+  html body > nav .nav-links .nm.open > .nm-sub{display:block}
+  html body > nav .nav-links .nm-sub a{padding:.78rem .25rem;border-radius:0}
+}
+@media (max-width:980px){
+  html body > nav .nlinks .nm{flex-wrap:wrap}
+  html body > nav .nlinks .nm > a{flex:1;width:auto}
+  html body > nav .nlinks .nm-btn{align-self:stretch;width:52px;margin:0;border-bottom:1px solid var(--st-line);border-radius:0}
+  html body > nav .nlinks .nm-word{width:100%;justify-content:space-between;padding:.95rem 19px .95rem 0;text-align:left}
+  html body > nav .nlinks .nm-btn svg{width:14px;height:14px}
+  html body > nav .nlinks .nm-sub{position:static;display:none;width:100%;min-width:0;padding:0 0 0 1.1rem;border:0;border-radius:0;background:none!important;box-shadow:none!important;visibility:visible;opacity:1;translate:none}
+  html body > nav .nlinks .nm-sub::before{display:none}
+  html body > nav .nlinks .nm.open > .nm-sub{display:block}
+}
+
 /* search chip */
 .st-kbd{display:inline-flex;align-items:center;gap:.45rem;margin-left:.6rem;padding:.42rem .65rem .42rem .55rem;
   border:1px solid var(--st-line);border-radius:10px;background:rgba(255,255,255,.035);color:var(--st-muted);
