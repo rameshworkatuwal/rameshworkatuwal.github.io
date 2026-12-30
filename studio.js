@@ -352,6 +352,34 @@
   });
 })();
 
+/* ---------- smooth wheel scrolling on the inner pages (home sets up its own) ----------
+   Mouse and trackpad only: phones already scroll smoothly by themselves. */
+(function () {
+  if (window.Lenis || /countdown/.test(location.pathname)) return;
+  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches ||
+      window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var s = document.createElement('script');
+  s.src = 'lenis.min.js?v=1.3.32';
+  s.onload = function () {
+    var lenis = new window.Lenis({
+      lerp: .1,
+      autoRaf: true,
+      allowNestedScroll: true, // chat, search and match panels keep their own scroll
+      virtualScroll: function () { return getComputedStyle(document.body).overflowY !== 'hidden'; } // photo viewer open
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || a.closest('.portfolio-page,.gallery-page')) return;
+      var id = a.getAttribute('href').slice(1), to = id && document.getElementById(id);
+      if (!to || a.classList.contains('st-skip')) return;
+      e.preventDefault();
+      history.pushState(null, '', '#' + id);
+      lenis.scrollTo(to);
+    });
+  };
+  document.head.appendChild(s);
+})();
+
 /* the menu measures its own width, so let it measure again once Figtree is in */
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(function () { window.dispatchEvent(new Event('resize')); });
