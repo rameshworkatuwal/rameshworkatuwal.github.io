@@ -9,7 +9,7 @@
   if (window.__rkBot) return;
   window.__rkBot = true;
 
-  var VERSION = '20261230';
+  var VERSION = '20261230p';
   var STORE = 'rk-bot-v1';
   var EMAIL = 'riteshkatwal25@gmail.com';
 

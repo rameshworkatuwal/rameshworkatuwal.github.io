@@ -64,7 +64,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 if(!document.querySelector('link[data-rk-sports-runtime]')){
   var css=document.createElement('link');
   css.rel='stylesheet';
-  css.href='sports-runtime-enhancements.css?v=20260823-2';
+  css.href='sports-runtime-enhancements.css?v=20261230p';
   css.dataset.rkSportsRuntime='1';
   document.head.appendChild(css);
 }

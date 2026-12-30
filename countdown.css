@@ -34,7 +34,7 @@
 }
 .cd-eyebrow {
   display: inline-block;
-  font: 600 0.72rem/1 'Space Grotesk', -apple-system, sans-serif;
+  font: 600 0.72rem/1 Figtree, -apple-system, sans-serif;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: #7ce2f8;
@@ -46,7 +46,7 @@
   backdrop-filter: blur(8px);
 }
 .cd-headline {
-  font: 800 clamp(2.5rem, 6.2vw, 4.6rem)/1.02 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  font: 800 clamp(2.5rem, 6.2vw, 4.6rem)/1.02 Figtree, -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.035em;
   margin: 0 0 0.7rem;
   background: linear-gradient(180deg, #ffffff 0%, #bfeaff 55%, #46dcff 100%);
@@ -57,7 +57,7 @@
   filter: drop-shadow(0 6px 30px rgba(56, 225, 255, 0.25));
 }
 .cd-sub {
-  font: 400 clamp(0.95rem, 1.6vw, 1.12rem)/1.5 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font: 400 clamp(0.95rem, 1.6vw, 1.12rem)/1.5 Figtree, -apple-system, sans-serif;
   color: #9fc0da;
   margin: 0 auto;
   max-width: 540px;
@@ -343,7 +343,7 @@ html[data-theme="light"] .cd-sub { color: #506e86; }
 }
 
 .countdown-tile.ms-tile strong {
-  font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Space Grotesk', ui-monospace, monospace;
+  font-family: Figtree, -apple-system, BlinkMacSystemFont, Figtree, ui-monospace, monospace;
   background: linear-gradient(180deg, #ffffff 0%, #b8f0ff 40%, #38e1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -359,7 +359,7 @@ html[data-theme="light"] .cd-sub { color: #506e86; }
   position: relative;
   z-index: 2;
   display: block;
-  font: 800 clamp(2.3rem, 5.4vw, 4.6rem)/1 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Space Grotesk', sans-serif;
+  font: 800 clamp(2.3rem, 5.4vw, 4.6rem)/1 Figtree, -apple-system, BlinkMacSystemFont, Figtree, sans-serif;
   color: #ffffff;
   background: linear-gradient(180deg, #ffffff 15%, #e8f3ff 60%, #b2d7fc 100%);
   -webkit-background-clip: text;
@@ -376,7 +376,7 @@ html[data-theme="light"] .cd-sub { color: #506e86; }
   position: relative;
   z-index: 2;
   display: block;
-  font: 600 clamp(0.72rem, 1.25vw, 0.88rem)/1 -apple-system, BlinkMacSystemFont, 'Space Grotesk', sans-serif;
+  font: 600 clamp(0.72rem, 1.25vw, 0.88rem)/1 Figtree,-apple-system, BlinkMacSystemFont, Figtree, sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #a4c2dc;
@@ -478,12 +478,12 @@ html[data-theme="light"] .cd-sub { color: #506e86; }
   align-items: center;
   justify-content: flex-end;
   margin-bottom: 0.75rem;
-  font: 600 0.85rem/1 -apple-system, BlinkMacSystemFont, 'Space Grotesk', sans-serif;
+  font: 600 0.85rem/1 Figtree,-apple-system, BlinkMacSystemFont, Figtree, sans-serif;
   color: #8dafc9;
 }
 
 .countdown-progress-val {
-  font: 700 1rem/1 -apple-system, BlinkMacSystemFont, 'Space Grotesk', ui-monospace, monospace;
+  font: 700 1rem/1 Figtree,-apple-system, BlinkMacSystemFont, Figtree, ui-monospace, monospace;
   color: #38e1ff;
   letter-spacing: 0.05em;
   background: linear-gradient(180deg, #ffffff 0%, #38e1ff 100%);
@@ -571,7 +571,7 @@ html[data-theme="light"] .cd-sub { color: #506e86; }
 }
 
 .countdown-quote-text {
-  font: 400 1.02rem/1.6 -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif;
+  font: 400 1.02rem/1.6 Figtree,-apple-system, BlinkMacSystemFont, Figtree, sans-serif;
   color: #cfe3f5;
   margin: 0;
   max-width: 660px;
@@ -595,7 +595,7 @@ html[data-theme="light"] .cd-sub { color: #506e86; }
   background: linear-gradient(135deg, #1f94ea 0%, #0c6ab4 100%);
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: #ffffff;
-  font: 600 0.88rem/1 -apple-system, BlinkMacSystemFont, 'Space Grotesk', sans-serif;
+  font: 600 0.88rem/1 Figtree,-apple-system, BlinkMacSystemFont, Figtree, sans-serif;
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -791,7 +791,7 @@ html[data-theme="light"] .countdown-quote-text strong {
 .cd-trackdays{
   margin-top: 1.5rem;
   display: inline-block;
-  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-family: Figtree, -apple-system, sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -849,7 +849,7 @@ html[data-theme="light"] .cd-daily-card{
 .cd-daily-top{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.7rem; }
 .cd-daily-eyebrow{
   display:inline-flex; align-items:center; gap:.5rem;
-  font-family:'Space Grotesk',-apple-system,sans-serif; font-size:.64rem; font-weight:600;
+  font-family:Figtree,-apple-system,sans-serif; font-size:.64rem; font-weight:600;
   letter-spacing:.22em; text-transform:uppercase; color:#7ce2f8;
 }
 html[data-theme="light"] .cd-daily-eyebrow{ color:#0284c7; }
@@ -857,21 +857,21 @@ html[data-theme="light"] .cd-daily-eyebrow{ color:#0284c7; }
 .cd-daily-card[data-mode="live"] .cd-daily-dot{ background:#37e39b; animation:cdPulse 2s infinite; }
 @keyframes cdPulse{0%{box-shadow:0 0 0 0 rgba(55,227,155,.5)}70%{box-shadow:0 0 0 8px rgba(55,227,155,0)}100%{box-shadow:0 0 0 0 rgba(55,227,155,0)}}
 .cd-daily-range{
-  font-family:'Space Grotesk',-apple-system,sans-serif; font-size:.78rem; font-weight:600;
+  font-family:Figtree,-apple-system,sans-serif; font-size:.78rem; font-weight:600;
   letter-spacing:.04em; color:#9fc0da;
 }
 html[data-theme="light"] .cd-daily-range{ color:#5d7183; }
 .cd-daily-time{
-  font-family:'Bricolage Grotesque',-apple-system,sans-serif; font-weight:800;
+  font-family:Figtree,-apple-system,sans-serif; font-weight:800;
   font-size:clamp(2.4rem,7vw,3.4rem); line-height:1; letter-spacing:-.02em;
   font-variant-numeric:tabular-nums; color:#eaf4fb;
 }
 /* big timer — font + colour evolve as the day's window progresses */
-.cd-daily-hms{ font-family:'Bricolage Grotesque',-apple-system,sans-serif; transition:color .8s ease; }
-.cd-daily-time[data-phase="early"] .cd-daily-hms{ font-family:'Bricolage Grotesque',sans-serif; color:#eaf4fb; }
-.cd-daily-time[data-phase="mid"]   .cd-daily-hms{ font-family:'Space Grotesk',sans-serif; color:#f5c76b; letter-spacing:0; }
-.cd-daily-time[data-phase="late"]  .cd-daily-hms{ font-family:ui-monospace,'SF Mono','Courier New',monospace; color:#37e39b; letter-spacing:-.02em; }
-.cd-daily-ms{ font-size:.4em; opacity:.55; margin-left:5px; font-family:'Space Grotesk',sans-serif; font-weight:700; vertical-align:baseline; }
+.cd-daily-hms{ font-family:Figtree,-apple-system,sans-serif; transition:color .8s ease; }
+.cd-daily-time[data-phase="early"] .cd-daily-hms{ font-family:Figtree,sans-serif; color:#eaf4fb; }
+.cd-daily-time[data-phase="mid"]   .cd-daily-hms{ font-family:Figtree,sans-serif; color:#f5c76b; letter-spacing:0; }
+.cd-daily-time[data-phase="late"]  .cd-daily-hms{ font-family:Figtree,sans-serif; color:#37e39b; letter-spacing:-.02em; }
+.cd-daily-ms{ font-size:.4em; opacity:.55; margin-left:5px; font-family:Figtree,sans-serif; font-weight:700; vertical-align:baseline; }
 .cd-daily-time[data-phase="mid"] .cd-daily-ms{ color:#f5c76b; }
 .cd-daily-time[data-phase="late"] .cd-daily-ms{ color:#37e39b; }
 html[data-theme="light"] .cd-daily-time{ color:#10202e; }
@@ -879,7 +879,7 @@ html[data-theme="light"] .cd-daily-time[data-phase="early"] .cd-daily-hms{ color
 html[data-theme="light"] .cd-daily-time[data-phase="mid"] .cd-daily-hms{ color:#b9791a; }
 html[data-theme="light"] .cd-daily-time[data-phase="late"] .cd-daily-hms{ color:#0f9d63; }
 .cd-daily-state{
-  font-family:'Space Grotesk',-apple-system,sans-serif; font-size:.74rem; font-weight:500;
+  font-family:Figtree,-apple-system,sans-serif; font-size:.74rem; font-weight:500;
   letter-spacing:.06em; text-transform:uppercase; color:#8095ad; margin-top:.45rem;
 }
 /* ===== Daily card — live progress ring ===== */
@@ -899,7 +899,7 @@ html[data-theme="light"] .cd-daily-time[data-phase="late"] .cd-daily-hms{ color:
 @keyframes cdTipPulse{ 0%{ transform:scale(.6); opacity:.9; } 100%{ transform:scale(2.2); opacity:0; } }
 .cd-ring-center{
   position:absolute; inset:0; display:flex; align-items:center; justify-content:center; white-space:nowrap;
-  font-family:'Space Grotesk',-apple-system,sans-serif; font-variant-numeric:tabular-nums; color:#eaf4fb; pointer-events:none;
+  font-family:Figtree,-apple-system,sans-serif; font-variant-numeric:tabular-nums; color:#eaf4fb; pointer-events:none;
 }
 .cd-ring-center b{ font-size:1.32rem; font-weight:700; letter-spacing:-.02em; line-height:1; }
 .cd-ring-center i{ font-style:normal; font-size:.82rem; font-weight:700; opacity:.45; margin-left:1px; }
@@ -927,7 +927,7 @@ html[data-theme="light"] .cd-ring-center{ color:#10202e; }
 /* ===== Daily card — weekday strip (Sat–Thu working, Fri off) ===== */
 .cd-week{ display:flex; gap:.4rem; justify-content:center; margin-top:1.2rem; flex-wrap:wrap; }
 .cd-week span{
-  font-family:'Space Grotesk',-apple-system,sans-serif; font-size:.62rem; font-weight:600;
+  font-family:Figtree,-apple-system,sans-serif; font-size:.62rem; font-weight:600;
   letter-spacing:.03em; text-transform:uppercase;
   min-width:30px; height:26px; display:flex; align-items:center; justify-content:center;
   border-radius:8px; border:1px solid transparent;
@@ -965,11 +965,11 @@ html[data-theme="light"] .cd-streak-card{ background:#fff; border-color:rgba(13,
 .cd-streak-grid{ display:flex; align-items:baseline; gap:.55rem; }
 .cd-streak-u{ display:inline-flex; align-items:baseline; gap:.12rem; }
 .cd-streak-u strong{
-  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,sans-serif;
+  font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,sans-serif;
   font-weight:700; font-size:1.35rem; line-height:1; letter-spacing:-.01em;
   font-variant-numeric:tabular-nums; color:#5eead4;
 }
-.cd-streak-u i{ font-style:normal; font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif; font-size:.78rem; font-weight:500; color:#8aa9b0; }
+.cd-streak-u i{ font-style:normal; font-family:Figtree,-apple-system,BlinkMacSystemFont,system-ui,sans-serif; font-size:.78rem; font-weight:500; color:#8aa9b0; }
 html[data-theme="light"] .cd-streak-u strong{ color:#0f766e; }
 html[data-theme="light"] .cd-streak-u i{ color:#5d7183; }
 .cd-streak-reset{
@@ -1021,14 +1021,14 @@ html[data-theme="light"] .cd-streak-reset:hover{ color:#0f766e; }
 .cd-bday .countdown-tile.cd-pop{ animation:cdBdayPop .7s cubic-bezier(.2,1.6,.4,1); }
 @keyframes cdBdayPop{ 0%{ transform:scale(1); } 35%{ transform:scale(.94) rotate(-1.5deg); } 70%{ transform:scale(1.04) rotate(1deg); } 100%{ transform:scale(1); } }
 
-.cd-bday-foot{ position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; margin-top:1.6rem; font:700 1rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif; letter-spacing:.05em; font-variant-numeric:tabular-nums; }
+.cd-bday-foot{ position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; margin-top:1.6rem; font:700 1rem/1 Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif; letter-spacing:.05em; font-variant-numeric:tabular-nums; }
 .cd-bday-date{ color:#f9a8d4; }
 .cd-bday-pct{ background:linear-gradient(180deg,#fff 0%,#f472b6 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .cd-bday-pct small{ font-size:.58em; opacity:.55; margin-left:1px; letter-spacing:.01em; }
 
 /* on the day itself */
 .cd-bday-today{ display:none; position:relative; z-index:3; text-align:center; padding:clamp(2rem,5vw,3.4rem) 0;
-  font:800 clamp(2.4rem,7vw,5.2rem)/1 -apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif; letter-spacing:-.04em;
+  font:800 clamp(2.4rem,7vw,5.2rem)/1 Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif; letter-spacing:-.04em;
   background:linear-gradient(100deg,#f472b6,#fbbf24 45%,#a78bfa); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .cd-bday-scene.is-today .countdown-tiles, .cd-bday-scene.is-today .cd-bday-pct{ display:none; }
 .cd-bday-scene.is-today .cd-bday-today{ display:block; }
@@ -1079,12 +1079,12 @@ html[data-theme="light"] .cd-bday-pct{ background:linear-gradient(180deg,#db2777
   .cd-ny .countdown-tile:hover{ border-color:rgba(251,191,36,.5); box-shadow:0 26px 50px -12px rgba(0,0,0,.6), 0 0 35px rgba(251,191,36,.25), inset 0 1.5px 1px rgba(255,255,255,.35); }
 }
 .cd-ny .countdown-tile.cd-pop{ animation:cdBdayPop .7s cubic-bezier(.2,1.6,.4,1); }
-.cd-ny-foot{ position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; margin-top:1.6rem; font:700 1rem/1 -apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif; letter-spacing:.05em; font-variant-numeric:tabular-nums; }
+.cd-ny-foot{ position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; margin-top:1.6rem; font:700 1rem/1 Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif; letter-spacing:.05em; font-variant-numeric:tabular-nums; }
 .cd-ny-date{ color:#fcd34d; }
 .cd-ny-pct{ background:linear-gradient(180deg,#fff 0%,#fbbf24 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .cd-ny-pct small{ font-size:.58em; opacity:.55; margin-left:1px; letter-spacing:.01em; }
 .cd-ny-today{ display:none; position:relative; z-index:3; text-align:center; padding:clamp(2rem,5vw,3.4rem) 0;
-  font:800 clamp(2.2rem,6.5vw,5rem)/1.05 -apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif; letter-spacing:-.04em;
+  font:800 clamp(2.2rem,6.5vw,5rem)/1.05 Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif; letter-spacing:-.04em;
   background:linear-gradient(100deg,#fde68a,#f59e0b 45%,#a78bfa); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .cd-ny-scene.is-today .countdown-tiles, .cd-ny-scene.is-today .cd-ny-pct{ display:none; }
 .cd-ny-scene.is-today .cd-ny-today{ display:block; }

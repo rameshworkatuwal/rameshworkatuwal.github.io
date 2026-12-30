@@ -23,9 +23,9 @@ html:not([data-theme="light"]) .sports-body{
 .sports-body .sw-hero{align-items:end!important;gap:1.25rem!important;margin-bottom:.85rem!important}
 .sports-body .sw-kicker{margin-bottom:.35rem!important;font-size:.54rem!important;letter-spacing:.14em!important}
 .sports-body .sw-hero h1{font-family:'Sora',sans-serif!important;font-size:clamp(3rem,5.5vw,5.25rem)!important;line-height:.9!important;letter-spacing:-.065em!important}
-.sports-body .sw-meta-pill{font-family:'Manrope',sans-serif!important}
+.sports-body .sw-meta-pill{font-family:Figtree,sans-serif!important}
 .sports-body .sw-tabs{gap:.36rem!important;padding:.12rem 0 .86rem!important}
-.sports-body .sw-tab{padding:.54rem .72rem!important;border-color:var(--sports-line)!important;background:var(--sports-card)!important;color:var(--sports-muted)!important;box-shadow:none!important;font:700 .59rem/1 'Manrope',sans-serif!important}
+.sports-body .sw-tab{padding:.54rem .72rem!important;border-color:var(--sports-line)!important;background:var(--sports-card)!important;color:var(--sports-muted)!important;box-shadow:none!important;font:700 .59rem/1 Figtree,sans-serif!important}
 .sports-body .sw-tab:hover{transform:translateY(-1px)!important;border-color:rgba(38,157,217,.22)!important;color:var(--sports-ink)!important}
 .sports-body .sw-tab.active{color:#fff!important;background:linear-gradient(135deg,#31bce8,#4c8df2)!important;border-color:transparent!important;box-shadow:0 8px 18px rgba(52,147,224,.16)!important}
 
@@ -33,7 +33,7 @@ html:not([data-theme="light"]) .sports-body{
 html:not([data-theme="light"]) .sports-body .sw-shell{background:linear-gradient(180deg,#08131e,#07111b)!important;box-shadow:0 28px 70px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)!important}
 .sports-body .sw-shell::before{opacity:.12!important;background-size:44px 44px!important}
 .sports-body .sw-section-head{margin:.95rem .08rem .72rem!important}
-.sports-body .sw-section-kicker{display:block;margin-bottom:.22rem;color:#27aee1;font:800 .48rem/1 'Manrope',sans-serif;letter-spacing:.15em}
+.sports-body .sw-section-kicker{display:block;margin-bottom:.22rem;color:#27aee1;font:800 .48rem/1 Figtree,sans-serif;letter-spacing:.15em}
 .sports-body .sw-section-head h2{color:var(--sports-ink)!important;font:800 1.18rem/1.1 'Sora',sans-serif!important;letter-spacing:-.035em}
 .sports-body .sw-local-time-note,.sports-body .sw-section-head>span{color:var(--sports-muted)!important}
 .sports-body .sw-grid{gap:.76rem!important}
@@ -68,16 +68,16 @@ html:not([data-theme="light"]) .sports-body .sw-feature{box-shadow:0 22px 52px r
 .sports-body .sw-feature-team:last-child{grid-column:3!important;grid-row:1!important}
 .sports-body .sw-feature-league{display:flex!important;align-items:center!important;gap:.55rem!important;min-width:0!important}
 .sports-body .sw-feature-league b{max-width:440px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:var(--sports-ink)!important;font:800 .7rem/1.15 'Sora',sans-serif!important}
-.sports-body .sw-feature-status{font-family:'Manrope',sans-serif!important}
+.sports-body .sw-feature-status{font-family:Figtree,sans-serif!important}
 .sports-body .sw-feature-logo{display:grid!important;place-items:center!important;width:96px!important;height:96px!important;border:1px solid rgba(40,80,112,.09)!important;border-radius:25px!important;background:#fff!important;box-shadow:0 11px 25px rgba(35,64,89,.095)!important;transform:none!important;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease!important}
 .sports-body .sw-feature-logo img{width:78%!important;height:78%!important;object-fit:contain!important;filter:none!important}
 .sports-body .sw-feature-team:hover .sw-feature-logo{transform:translateY(-2px) scale(1.02)!important;box-shadow:0 15px 29px rgba(35,64,89,.13)!important}
 .sports-body .sw-feature-team h3{max-width:260px!important;margin:0!important;color:var(--sports-ink)!important;font:800 1.02rem/1.15 'Sora',sans-serif!important;letter-spacing:-.025em!important}
-.sports-body .sw-feature-team small{color:var(--sports-muted)!important;font:500 .53rem/1.1 'Manrope',sans-serif!important}
+.sports-body .sw-feature-team small{color:var(--sports-muted)!important;font:500 .53rem/1.1 Figtree,sans-serif!important}
 .sports-body .sw-scoreline{display:flex!important;align-items:center!important;justify-content:center!important;gap:.55rem!important;color:var(--sports-ink)!important;font:800 clamp(2.2rem,4.3vw,4.5rem)/1 'Sora',sans-serif!important;letter-spacing:-.055em!important}
 .sports-body .sw-scoreline span{white-space:nowrap!important}
-.sports-body .sw-clock{padding:.4rem .66rem!important;border:1px solid rgba(var(--lrgb),.14)!important;border-radius:999px!important;background:rgba(var(--lrgb),.055)!important;color:var(--laccent)!important;font:800 .62rem/1 'Manrope',sans-serif!important}
-.sports-body .sw-feature-note{max-width:190px!important;color:var(--sports-muted)!important;font:500 .5rem/1.25 'Manrope',sans-serif!important;text-align:center!important}
+.sports-body .sw-clock{padding:.4rem .66rem!important;border:1px solid rgba(var(--lrgb),.14)!important;border-radius:999px!important;background:rgba(var(--lrgb),.055)!important;color:var(--laccent)!important;font:800 .62rem/1 Figtree,sans-serif!important}
+.sports-body .sw-feature-note{max-width:190px!important;color:var(--sports-muted)!important;font:500 .5rem/1.25 Figtree,sans-serif!important;text-align:center!important}
 .sports-body .sw-league-logo{display:grid!important;place-items:center!important;width:30px!important;height:30px!important;padding:5px!important;border:1px solid rgba(var(--lrgb),.12)!important;border-radius:9px!important;background:#fff!important;box-shadow:0 4px 12px rgba(35,64,89,.07)!important}
 .sports-body .sw-league-logo img{max-width:100%!important;max-height:100%!important;object-fit:contain!important}
 
@@ -107,12 +107,12 @@ html:not([data-theme="light"]) .sports-body .sw-card:hover{box-shadow:0 20px 42p
 
 /* The league already identifies the competition. Repeating FOOTBALL / RUGBY on every card was visual noise. */
 .sports-body .sw-card-sport{display:none!important}
-.sports-body .sw-card-top{position:relative!important;z-index:2!important;display:flex!important;justify-content:flex-end!important;min-height:16px!important;margin-bottom:.18rem!important;color:var(--sports-muted)!important;font:750 .51rem/1 'Manrope',sans-serif!important;letter-spacing:.05em!important}
+.sports-body .sw-card-top{position:relative!important;z-index:2!important;display:flex!important;justify-content:flex-end!important;min-height:16px!important;margin-bottom:.18rem!important;color:var(--sports-muted)!important;font:750 .51rem/1 Figtree,sans-serif!important;letter-spacing:.05em!important}
 .sports-body .sw-card-state{color:#667d91!important;font-weight:800!important}
 html:not([data-theme="light"]) .sports-body .sw-card-state{color:#9badbd!important}
 .sports-body .sw-card.live .sw-card-state{color:#ef4768!important}
 .sports-body .sw-league-line{position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;gap:.5rem!important;margin:.1rem 0 .68rem!important;min-height:29px!important}
-.sports-body .sw-league{margin:0!important;color:var(--sports-muted)!important;font:650 .58rem/1.25 'Manrope',sans-serif!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.sports-body .sw-league{margin:0!important;color:var(--sports-muted)!important;font:650 .58rem/1.25 Figtree,sans-serif!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .sports-body .sw-mini-league-logo{display:grid!important;place-items:center!important;width:29px!important;height:29px!important;flex:0 0 29px!important;padding:4px!important;border:1px solid rgba(var(--lrgb),.11)!important;border-radius:9px!important;background:#fff!important;box-shadow:0 4px 10px rgba(32,59,82,.06)!important}
 .sports-body .sw-mini-league-logo img{max-width:100%!important;max-height:100%!important;object-fit:contain!important}
 .sports-body .sw-mini-league-logo .sw-logo-fallback{font-size:.46rem!important;color:#617386!important}
@@ -121,8 +121,8 @@ html:not([data-theme="light"]) .sports-body .sw-card-state{color:#9badbd!importa
 .sports-body .sw-team-logo{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;border:1px solid rgba(40,80,112,.085)!important;border-radius:12px!important;background:#fff!important;box-shadow:0 4px 11px rgba(34,62,88,.065)!important;transform:none!important;transition:transform .2s cubic-bezier(.16,1,.3,1)!important}
 .sports-body .sw-team-row:hover .sw-team-logo{transform:scale(1.035)!important}
 .sports-body .sw-team-logo img{width:78%!important;height:78%!important;object-fit:contain!important;filter:none!important}
-.sports-body .sw-team-name b{color:var(--sports-ink)!important;font:750 .74rem/1.16 'Manrope',sans-serif!important}
-.sports-body .sw-team-name small{margin-top:.13rem!important;color:var(--sports-muted)!important;font:500 .47rem/1.1 'Manrope',sans-serif!important}
+.sports-body .sw-team-name b{color:var(--sports-ink)!important;font:750 .74rem/1.16 Figtree,sans-serif!important}
+.sports-body .sw-team-name small{margin-top:.13rem!important;color:var(--sports-muted)!important;font:500 .47rem/1.1 Figtree,sans-serif!important}
 .sports-body .sw-team-score{color:var(--sports-ink)!important;font:800 1rem/1 'Sora',sans-serif!important}
 .sports-body .sw-team-score.pending{color:#8ca0b1!important;font-weight:600!important}
 .sports-body .sw-card-foot{position:relative!important;z-index:2!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:.55rem!important;margin-top:.6rem!important;padding-top:.52rem!important;border-top:1px solid var(--sports-line)!important;color:var(--sports-muted)!important}

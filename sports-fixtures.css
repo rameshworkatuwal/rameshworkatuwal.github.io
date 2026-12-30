@@ -1,6 +1,6 @@
 /* Fixture-first Match Center layout — clean, league-led and broadcast readable. */
 .sports-body{
-  --fixture-font:'Inter Tight',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --fixture-font:Figtree,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --fixture-condensed:'Roboto Condensed',Arial,sans-serif;
   --fixture-ink:#121a27;
   --fixture-muted:#6d7788;

@@ -14,7 +14,7 @@
     'html.cd30-on body{padding-top:var(--cd30-h)}',
     'html.cd30-on body > nav{top:var(--cd30-h)!important}',
     '.cd30{position:fixed;top:0;left:0;right:0;z-index:10050;overflow:hidden;color:#eff2f8;',
-      'font-family:"Space Grotesk","Inter",system-ui,sans-serif;',
+      'font-family:Figtree,system-ui,sans-serif;',
       'background:radial-gradient(120% 220% at 0% 0%,rgba(70,220,255,.28),transparent 55%),',
       'radial-gradient(120% 220% at 100% 100%,rgba(154,123,255,.32),transparent 55%),#0a0c18;',
       'border-bottom:1px solid rgba(150,175,215,.18);box-shadow:0 14px 40px -24px rgba(0,0,0,.9);',

@@ -1,0 +1,190 @@
+/* ============================================================
+   palette.css — Figtree (every page, both themes) and the light
+   mode colours. Loaded last. Dark mode colours are untouched.
+   White page, pale blue cards, ink buttons, one blue accent.
+   ============================================================ */
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-wght-normal.woff2) format('woff2');
+  unicode-range:U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Figtree;font-style:italic;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-wght-italic.woff2) format('woff2');
+  unicode-range:U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+20AC,U+2122}
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range:U+100-113,U+116-127,U+12A-12B,U+12E-130,U+132-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-161,U+164-165,U+16A-17E,U+1CD-1CE,U+218-21B,U+1E80-1E85,U+1E9E,U+1EF2-1EF3,U+20B9}
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree-extra-wght-normal.woff2) format('woff2');
+  unicode-range:U+2070,U+2074-2079,U+2080-2089,U+215B-215E,U+2190,U+2192,U+2196-2199,U+2260,U+2264-2265}
+
+/* daynight.css names the system font; the bar should match the menu */
+.dn-bar .dn-info{font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+
+/* ============================================================
+   LIGHT MODE
+   ============================================================ */
+html[data-theme="light"]{
+  --pl-card:#e3edff; --pl-ink:#15120f; --pl-text:#3c4a59; --pl-soft:#cddaed; --pl-blue:#2747fb;
+  --pl-r:28px;
+  /* premium.css */
+  --pm-bg:#fff; --pm-fg:var(--pl-ink); --pm-muted:var(--pl-text); --pm-cy:var(--pl-blue); --pm-vi:var(--pl-blue);
+  --pm-line:rgba(39,71,251,.1); --pm-glass:var(--pl-card); --pm-edge:none; --pm-shadow:none;
+  /* studio.css */
+  --st-cy:var(--pl-blue); --st-vi:var(--pl-blue); --st-fg:var(--pl-ink); --st-muted:var(--pl-text); --st-line:rgba(21,18,15,.1); --st-panel:#fff;
+  /* style.css */
+  --page-bg:#fff; --surface:var(--pl-card); --shadow:none; --blue:var(--pl-blue); --blue-light:var(--pl-blue); --blue-mid:var(--pl-blue);
+  --dark:var(--pl-ink); --text:var(--pl-ink); --accent:var(--pl-card);
+}
+/* index.html and youtube.html set these on :root themselves */
+html[data-theme="light"]:root:root{
+  --bg:#fff; --bg2:var(--pl-card); --panel:var(--pl-card); --fg:var(--pl-ink); --muted:var(--pl-text);
+  --line:rgba(21,18,15,.1); --cy:var(--pl-blue); --vi:var(--pl-blue);
+}
+html[data-theme="light"] ::selection{background:var(--pl-blue);color:#fff}
+
+/* flat white page: no aurora, grid or vignette */
+html[data-theme="light"] body{background:#fff}
+html[data-theme="light"] :is(.rk-ambient,.field,.vig,.grain){display:none}
+html[data-theme="light"] body > nav,
+html[data-theme="light"] body > nav.st-scrolled{background:rgba(255,255,255,.9);border-bottom-color:transparent;box-shadow:none}
+html[data-theme="light"] body > nav.st-scrolled{border-bottom-color:rgba(21,18,15,.08)}
+html[data-theme="light"] body :is(.nav-links,.nlinks) a:hover,
+html[data-theme="light"] body :is(.nav-links,.nlinks) a.active{color:var(--pl-ink)}
+html[data-theme="light"] body .nav-links a:hover,
+html[data-theme="light"] body .nav-links a.active{background:var(--pl-card)}
+html[data-theme="light"] body .nav-links a.active::after{display:none}
+html[data-theme="light"] .nlinks a::after,
+html[data-theme="light"] :is(.st-progress,.prog,.divider-line){background:var(--pl-blue)!important;box-shadow:none!important}
+
+/* headings: solid ink, one accent word */
+html[data-theme="light"] body .page-title.page-title.page-title,
+html[data-theme="light"] body .gal-set .gal-set-head.gal-set-head h3,
+html[data-theme="light"] body .rk-tools-shell.rk-tools-shell h3,
+html[data-theme="light"] body main .panel-intro h2{background:none!important;color:var(--pl-ink)!important;-webkit-text-fill-color:var(--pl-ink)!important;animation:none!important}
+html[data-theme="light"] body .page .divider-line.divider-line.divider-line{background:var(--pl-blue)!important;box-shadow:none!important}
+html[data-theme="light"] .hname .accent .ch,
+html[data-theme="light"] .hname .accent,
+html[data-theme="light"] .htitle .g,
+html[data-theme="light"] body .portfolio-gradient-word{background:none!important;color:var(--pl-blue)!important;-webkit-text-fill-color:var(--pl-blue)!important;animation:none}
+html[data-theme="light"] .snum{text-shadow:none}
+
+/* ---------- buttons: ink pill first, soft blue pill second ---------- */
+html[data-theme="light"] body :is(.btn,.btn-primary,.btn-outline,.send-mail,.video-watch,.reach-whatsapp){border-radius:999px;box-shadow:none}
+html[data-theme="light"] body :is(.btn-primary,.btn.p,.send-mail,.video-watch){background:var(--pl-ink);color:#fff;border-color:transparent;box-shadow:none}
+html[data-theme="light"] body :is(.btn-primary,.btn.p,.send-mail,.video-watch):hover{background:#36302a;box-shadow:none}
+/* on the dark film card the button flips to white */
+html[data-theme="light"] body .video-feature .video-watch.video-watch{background:#fff;color:var(--pl-ink)}
+html[data-theme="light"] body .send-mail *{color:#fff}
+html[data-theme="light"] body .send-mail-glow{display:none}
+html[data-theme="light"] body :is(.btn-outline,.btn.g,.reach-whatsapp){background:var(--pl-soft);color:var(--pl-ink);border-color:transparent}
+html[data-theme="light"] body :is(.btn-outline,.btn.g,.reach-whatsapp):hover{background:#bccde6;border-color:transparent}
+html[data-theme="light"] body .soc{background:var(--pl-card);color:var(--pl-ink);border-color:transparent}
+html[data-theme="light"] body .soc:hover{background:var(--pl-ink);color:#fff;border-color:transparent;box-shadow:none}
+html[data-theme="light"] body .foot .soc{background:none}
+html[data-theme="light"] body .foot .soc a{background:var(--pl-card);color:var(--pl-ink);border-color:transparent}
+html[data-theme="light"] body .foot .soc a:hover{background:var(--pl-ink);color:#fff}
+
+/* ---------- cards: pale blue, big corners, no border or shadow ---------- */
+html[data-theme="light"] body :is(.info-card,.profile-card,.availability-card,.reach-card,.blog-card,.stat,.card,.ctabox,.flag,.cgrid .ch,.ch-tab,.ch-live,.tiktok-showcase,.lotus-work-card),
+html[data-theme="light"] body .timeline .exp-card.exp-card,
+html[data-theme="light"] body .gal-set.gal-set,
+html[data-theme="light"] body .album-folder.album-folder,
+html[data-theme="light"] body .rk-tools-shell.rk-tools-shell,
+html[data-theme="light"] body .skills-certs .cert-card.cert-card,
+html[data-theme="light"] body .page .skills-grid .skill-card.rk-skill-premium.rk-skill-premium{
+  background:var(--pl-card)!important;border-color:transparent!important;border-radius:var(--pl-r)!important;box-shadow:none!important}
+html[data-theme="light"] body :is(.card,.cgrid .ch,.ch-tab,.blog-card):hover{box-shadow:0 22px 44px -26px rgba(39,71,251,.45)!important}
+html[data-theme="light"] body .flag::before,
+html[data-theme="light"] body .ch-tab::before,
+html[data-theme="light"] body .page .skills-grid .skill-card.rk-skill-premium.rk-skill-premium::before{display:none!important}
+
+/* the old tinted glows on and behind the cards */
+html[data-theme="light"] body :is(.skills-grid,.skills-certs)::before,
+html[data-theme="light"] body .rk-tools-shell::before,
+html[data-theme="light"] body .rk-tools-shell::after,
+html[data-theme="light"] body .skills-certs .cert-card::before,
+html[data-theme="light"] body .profile-card::after,
+html[data-theme="light"] body .video-editing-panel-glow::before,
+html[data-theme="light"] body .gal-set::before,
+html[data-theme="light"] body .gal-set::after,
+html[data-theme="light"] body .timeline .exp-card::before,
+html[data-theme="light"] body .timeline .exp-card::after{display:none!important}
+html[data-theme="light"] body .profile-ring{background:#fff;filter:none;animation:none;opacity:1}
+
+/* white pieces that sit on a card */
+html[data-theme="light"] body :is(.plat,.mail,.highlight-box),
+html[data-theme="light"] body .rk-tools-shell .lp.rk-tool-card.rk-tool-card,
+html[data-theme="light"] body .page .skills-grid .skill-card.rk-skill-premium.rk-skill-premium .skill-tags .tag.rk-skill-tag{
+  background:#fff!important;border-color:transparent!important;box-shadow:none!important;color:var(--pl-ink)!important}
+html[data-theme="light"] body .mail{border-radius:999px}
+html[data-theme="light"] body .rk-tools-shell .lp.rk-tool-card{border-radius:18px!important}
+html[data-theme="light"] body .plat{border-radius:18px}
+html[data-theme="light"] body .copy{border:0;border-radius:999px;background:var(--pl-ink);color:#fff}
+html[data-theme="light"] body .cico{background:#fff;border-color:transparent;border-radius:16px}
+html[data-theme="light"] body .chip{background:#fff;border-color:transparent;box-shadow:0 10px 26px -10px rgba(21,18,15,.28)}
+html[data-theme="light"] body .pring{background:var(--pl-card);filter:none;animation:none;opacity:1}
+html[data-theme="light"] body .photo{box-shadow:none}
+html[data-theme="light"] body .wtile{border:0;border-radius:var(--pl-r)}
+html[data-theme="light"] body .highlight-box{background:var(--pl-card)!important;border:0!important;border-radius:20px!important}
+
+html[data-theme="light"] body .page .skills-grid .skill-card.rk-skill-premium.rk-skill-premium .skill-icon,
+html[data-theme="light"] body .skills-certs .cert-card.cert-card .cert-badge{background:#fff!important;border-color:transparent!important;box-shadow:none!important}
+html[data-theme="light"] body .page .skills-grid .skill-card .skill-icon::before{display:none}
+html[data-theme="light"] body .page .skills-grid .skill-card.rk-skill-premium .skill-icon{color:var(--pl-blue)!important}
+html[data-theme="light"] body :is(.ch-ava,.ch-tab .ico){background-color:#fff!important}
+html[data-theme="light"] body .ch-ava.ic-yt{color:#ff2a44}
+html[data-theme="light"] body .blog-cat{background:#fff;border-color:transparent;color:var(--pl-ink)}
+
+/* card text */
+html[data-theme="light"] body .page .skills-grid .skill-card.rk-skill-premium.rk-skill-premium h3,
+html[data-theme="light"] body .skills-certs .cert-card.cert-card .cert-title{color:var(--pl-ink)!important;font-weight:700!important;text-shadow:none}
+html[data-theme="light"] body .skills-certs .cert-card .cert-issuer{color:var(--pl-text)!important;background:#fff!important;border-color:transparent!important}
+html[data-theme="light"] body .timeline .exp-card.exp-card .job-title{color:var(--pl-ink)!important}
+html[data-theme="light"] body .timeline .exp-card.exp-card :is(.job-company,.job-points li){color:var(--pl-text)!important}
+html[data-theme="light"] body .timeline .exp-card.exp-card .job-period{color:var(--pl-ink)!important;background:#fff!important;border-color:transparent!important}
+html[data-theme="light"] body .timeline .exp-card.exp-card .job-points li::before{color:var(--pl-blue)!important}
+html[data-theme="light"] body :is(.prabhu-glow,.jwc-glow,.hk-glow,.tn-glow,.ims-glow){display:none}
+html[data-theme="light"] body .lang-bar{background:#fff}
+html[data-theme="light"] body .lang-fill{background:var(--pl-blue);box-shadow:none}
+
+/* photography */
+html[data-theme="light"] body .album-folder .album-folder-frame{border-radius:20px!important}
+html[data-theme="light"] body :is(.album-count,.camera-meta){background:#fff!important;border-color:transparent!important;color:var(--pl-ink)!important;box-shadow:none!important}
+html[data-theme="light"] #photography-panel .gal-item.gal-item,
+html[data-theme="light"] body .gal-set .gal-item{border-radius:18px!important;box-shadow:none!important}
+
+html[data-theme="light"] body .gal-item.gal-item{border:0!important;background:none!important}
+
+/* sports keeps its league colours, on the same white page */
+html[data-theme="light"] body.sports-body.sports-body{background:#fff!important}
+html[data-theme="light"] .sports-world-page::before,
+html[data-theme="light"] .sports-world-page::after{display:none}
+html[data-theme="light"] body.sports-body .sw-more button{background:var(--pl-ink)!important;color:#fff!important;border-color:transparent!important}
+
+/* portfolio tabs: the chosen one is an ink pill */
+html[data-theme="light"] body .portfolio-switch{background:var(--pl-card);border-color:transparent;border-radius:var(--pl-r);box-shadow:none}
+html[data-theme="light"] body .portfolio-switch::before,
+html[data-theme="light"] body .portfolio-switch-glider::after{display:none}
+html[data-theme="light"] body .portfolio-switch-glider{background:var(--pl-ink);border-radius:20px;box-shadow:none}
+html[data-theme="light"] body .portfolio-switch .portfolio-tab.is-active{transform:none!important}
+html[data-theme="light"] body :is(.video-feature,.gear-panel,.tiktok-card-media,.ai-card){border-radius:var(--pl-r)}
+
+/* the Dubai story */
+html[data-theme="light"] .article-paper{background:var(--pl-card);color:var(--pl-text);border:0;border-radius:var(--pl-r);box-shadow:none}
+html[data-theme="light"] :is(.article-title,.article-body,.article-body p strong,.article-body h3){color:var(--pl-ink)}
+html[data-theme="light"] :is(.article-eyebrow,.article-body .dateline,.article-end){color:var(--pl-blue)}
+html[data-theme="light"] .article-body .lead-para::first-letter{color:var(--pl-blue)}
+html[data-theme="light"] :is(.article-byline,.article-signoff){color:var(--pl-text)}
+html[data-theme="light"] .article-rule{background:rgba(39,71,251,.22)}
+html[data-theme="light"] .article-eyebrow .dot,
+html[data-theme="light"] .read-progress{background:var(--pl-blue)}
+html[data-theme="light"] .article-body .dateline::before,
+html[data-theme="light"] .article-body .dateline::after{background:rgba(39,71,251,.3)}
+
+/* chatbot (chatbot.css loads later, so these carry extra weight) */
+html[data-theme="light"] body .rkb{--rkb-cy:var(--pl-blue);--rkb-vi:var(--pl-blue);--rkb-fg:var(--pl-ink);--rkb-muted:var(--pl-text);--rkb-bub:var(--pl-card);--rkb-bg:#fff}
+html[data-theme="light"] body .rkb :is(.rkb-btn,.rkb-send,.rkb-me .rkb-bub){background:var(--pl-ink);color:#fff}
+html[data-theme="light"] body .rkb .rkb-btn{box-shadow:0 14px 30px -12px rgba(21,18,15,.55)}
+html[data-theme="light"] body .rkb .rkb-btn::before{display:none}
+html[data-theme="light"] body .rkb .rkb-bub a{color:var(--pl-blue)}
+html[data-theme="light"] body .rkb :is(.rkb-link,.rkb-chip){background:var(--pl-soft);border-color:transparent}
+
+/* icons sit dead centre in their footer tiles */
+footer .soc.soc::before{content:none}
+
+@media (max-width:640px){html[data-theme="light"]{--pl-r:22px}}

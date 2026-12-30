@@ -1,7 +1,7 @@
 /* Sports typography v2 — athletic display face + clean UI body */
 .sports-body{
-  --sport-ui:'Montserrat',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --sport-display:'Barlow Condensed','Arial Narrow',sans-serif;
+  --sport-ui:Figtree,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --sport-display:Figtree,'Arial Narrow',sans-serif;
   font-family:var(--sport-ui)!important;
   font-kerning:normal;
   text-rendering:optimizeLegibility;

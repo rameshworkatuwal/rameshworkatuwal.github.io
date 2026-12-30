@@ -16,9 +16,11 @@
 <link rel="alternate icon" type="image/png" href="favicon.png">
 <script>(function(){try{if(localStorage.getItem('rk_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="studio.css?v=20261230">
+<link rel="stylesheet" href="studio.css?v=20261230p">
 <link rel="stylesheet" href="daynight.css?v=20261230d">
-<script src="studio.js?v=20261230" defer></script>
+<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="palette.css?v=20261230p">
+<script src="studio.js?v=20261230p" defer></script>
 <script src="daynight.js?v=20261230d" defer></script>
 <style>
 /* layout: full-bleed dark scroll story — hero, stats, craft, work, cta */
@@ -38,7 +40,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 body{
   background:var(--bg); color:var(--fg);
-  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; line-height:1.6;
+  font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; line-height:1.6;
   overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
@@ -69,12 +71,12 @@ section{position:relative;z-index:2}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(14px);background:rgba(7,8,16,.55);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;padding-block:1.05rem}
-.logo{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.logo{font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
 .logo b{color:var(--cy)}
-.nav-cta{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.8rem;font-weight:600;padding:.5rem 1rem;border:1px solid var(--line);border-radius:30px;background:var(--panel);transition:border-color .3s,background .3s}
+.nav-cta{font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.8rem;font-weight:600;padding:.5rem 1rem;border:1px solid var(--line);border-radius:30px;background:var(--panel);transition:border-color .3s,background .3s}
 .nav-cta:hover{border-color:var(--cy);background:rgba(70,220,255,.08)}
 .nlinks{display:flex;gap:1.4rem;list-style:none;align-items:center}
-.nlinks a{font-size:.82rem;font-weight:500;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;position:relative;padding:.3rem 0;transition:color .3s}
+.nlinks a{font-size:.82rem;font-weight:500;color:var(--muted);font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;position:relative;padding:.3rem 0;transition:color .3s}
 .nlinks a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--cy);box-shadow:0 0 10px var(--cy);transition:width .35s var(--ease)}
 .nlinks a:hover,.nlinks a.active{color:var(--fg)}
 .nlinks a:hover::after,.nlinks a.active::after{width:100%}
@@ -89,23 +91,23 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(14px);b
 
 /* hero */
 .hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:3rem;padding-top:7rem;padding-bottom:3rem}
-.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cy);border:1px solid rgba(70,220,255,.26);border-radius:40px;padding:.42rem .9rem;background:rgba(70,220,255,.05);margin-bottom:1.6rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cy);border:1px solid rgba(70,220,255,.26);border-radius:40px;padding:.42rem .9rem;background:rgba(70,220,255,.05);margin-bottom:1.6rem}
 .eyebrow .d{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(55,227,155,.6);animation:pls 2s infinite}
 @keyframes pls{0%{box-shadow:0 0 0 0 rgba(55,227,155,.5)}70%{box-shadow:0 0 0 9px rgba(55,227,155,0)}100%{box-shadow:0 0 0 0 rgba(55,227,155,0)}}
-.hname{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:800;font-size:clamp(3rem,8vw,6.6rem);line-height:.92;letter-spacing:-.03em;text-wrap:balance}
+.hname{font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:800;font-size:clamp(3rem,8vw,6.6rem);line-height:.92;letter-spacing:-.03em;text-wrap:balance}
 .hname .ln{display:block;overflow:hidden}
 .hname .ch{display:inline-block;will-change:transform}
 .hname .accent{color:var(--cy)}
 .hname .accent .ch{background:linear-gradient(100deg,var(--cy),var(--vi) 60%,var(--cy));background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shim 6s linear infinite}
 @keyframes shim{to{background-position:220% center}}
-.role{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:clamp(1rem,2.2vw,1.5rem);font-weight:600;margin-top:1.3rem;display:flex;gap:.6rem;align-items:center;height:1.5em}
+.role{font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:clamp(1rem,2.2vw,1.5rem);font-weight:600;margin-top:1.3rem;display:flex;gap:.6rem;align-items:center;height:1.5em}
 .role .lab{color:var(--muted);font-weight:400}
 .swap{position:relative;display:inline-block;min-width:11ch}
 .swap span{position:absolute;left:0;white-space:nowrap;color:var(--cy);opacity:0;transform:translateY(12px);filter:blur(5px);transition:all .5s var(--ease)}
 .swap span.on{opacity:1;transform:none;filter:blur(0)}
 .hsub{color:var(--muted);max-width:440px;margin-top:1.4rem;font-size:.98rem}
 .cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
-.btn{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:600;font-size:.92rem;padding:.92rem 1.6rem;border-radius:12px;display:inline-flex;align-items:center;gap:.5rem;will-change:transform;transition:box-shadow .3s}
+.btn{font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:600;font-size:.92rem;padding:.92rem 1.6rem;border-radius:12px;display:inline-flex;align-items:center;gap:.5rem;will-change:transform;transition:box-shadow .3s}
 .btn.p{background:linear-gradient(100deg,var(--cy),#1b9fd6);color:#04121a;box-shadow:0 10px 32px rgba(70,220,255,.3)}
 .btn.p:hover{box-shadow:0 14px 44px rgba(70,220,255,.5)}
 .btn.g{border:1px solid rgba(70,220,255,.34);background:rgba(70,220,255,.04)}
@@ -117,14 +119,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(14px);b
 @keyframes spin{to{transform:rotate(360deg)}}
 .photo{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 18%;z-index:1;border:4px solid #06070e;box-shadow:0 30px 80px rgba(0,0,0,.6);filter:grayscale(1) contrast(1.05)}
 .glare{position:absolute;inset:0;border-radius:50%;z-index:2;background:radial-gradient(circle at var(--gx,30%) var(--gy,24%),rgba(255,255,255,.3),transparent 46%);opacity:.5;pointer-events:none}
-.chip{position:absolute;z-index:6;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.72rem;color:var(--fg);background:rgba(11,14,26,.9);border:1px solid var(--line);padding:.42rem .78rem;border-radius:30px;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
+.chip{position:absolute;z-index:6;font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.72rem;color:var(--fg);background:rgba(11,14,26,.9);border:1px solid var(--line);padding:.42rem .78rem;border-radius:30px;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
 .chip b{color:var(--cy)}
 .chip.c1{top:4%;right:-4%;animation:bob 5s ease-in-out infinite}
 .chip.c2{bottom:12%;left:-10%;animation:bob 6s ease-in-out infinite}
 .chip.c3{bottom:-3%;right:8%;animation:bob 7s ease-in-out infinite}
 #top.off .pring,#top.off .chip,#top.off .hname .ch,#top.off .eyebrow .d,#top.off .scue i{animation-play-state:paused}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
-.scue{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:3}
+.scue{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:3}
 .scue i{width:1px;height:32px;background:linear-gradient(var(--cy),transparent);animation:sd 1.8s ease-in-out infinite}
 @keyframes sd{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
 
@@ -132,13 +134,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(14px);b
 .stats{padding-block:5.5rem}
 .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
 .stat{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:1.8rem 1.4rem}
-.snum{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:700;font-size:clamp(2rem,4vw,2.9rem);color:var(--cy);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 26px rgba(70,220,255,.3)}
+.snum{font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:700;font-size:clamp(2rem,4vw,2.9rem);color:var(--cy);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 26px rgba(70,220,255,.3)}
 .slab{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;margin-top:.5rem}
 
 /* craft */
 .craft{padding-block:3rem 5rem}
-.klab{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cy);margin-bottom:.8rem}
-.ktitle{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:700;font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:2.6rem;text-wrap:balance}
+.klab{font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cy);margin-bottom:.8rem}
+.ktitle{font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:700;font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:2.6rem;text-wrap:balance}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
 .card{position:relative;padding:2rem;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;transform-style:preserve-3d;transition:border-color .4s,box-shadow .4s;will-change:transform}
 .card::after{content:'';position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(70,220,255,.16),transparent 65%);left:var(--mx,50%);top:var(--my,50%);transform:translate(-50%,-50%);opacity:0;transition:opacity .35s;pointer-events:none}
@@ -146,7 +148,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(14px);b
 .card:hover::after{opacity:1}
 .cico{width:52px;height:52px;border-radius:14px;background:rgba(70,220,255,.1);border:1px solid rgba(70,220,255,.22);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
 .cico svg{width:26px;height:26px;stroke:var(--cy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.card h3{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:.5rem}
+.card h3{font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:.5rem}
 .card p{color:var(--muted);font-size:.92rem}
 
 /* work */
@@ -155,15 +157,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(14px);b
 .wtile{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
 .wtile img{width:100%;height:100%;object-fit:cover;filter:saturate(.92);transition:transform .9s var(--ease),filter .5s}
 .wtile:hover img{transform:scale(1.07);filter:saturate(1.08)}
-.wtile figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1rem .9rem;background:linear-gradient(transparent,rgba(4,6,12,.86));font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.84rem;font-weight:600}
+.wtile figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1rem .9rem;background:linear-gradient(transparent,rgba(4,6,12,.86));font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:.84rem;font-weight:600}
 .wtile figcaption span{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
 
 /* cta */
 .ctaS{padding-block:2rem 6rem}
 .ctabox{border:1px solid rgba(70,220,255,.24);border-radius:24px;background:linear-gradient(120deg,rgba(70,220,255,.08),rgba(154,123,255,.08));padding:3.6rem 2rem;text-align:center;overflow:hidden}
-.ctabox h2{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:800;font-size:clamp(1.9rem,4.5vw,3.2rem);letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+.ctabox h2{font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-weight:800;font-size:clamp(1.9rem,4.5vw,3.2rem);letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
 .ctabox p{color:var(--muted);margin:.9rem auto 1.8rem;max-width:460px}
-.mail{display:inline-flex;align-items:center;gap:.7rem;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:1rem;border:1px solid var(--line);border-radius:12px;padding:.7rem 1.1rem;background:var(--panel);user-select:all}
+.mail{display:inline-flex;align-items:center;gap:.7rem;font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;font-size:1rem;border:1px solid var(--line);border-radius:12px;padding:.7rem 1.1rem;background:var(--panel);user-select:all}
 .copy{font-size:.72rem;color:var(--cy);border:1px solid rgba(70,220,255,.3);border-radius:8px;padding:.3rem .6rem;cursor:pointer;background:none;font-family:inherit}
 
 footer{border-top:1px solid var(--line);padding-block:2.4rem}
@@ -452,5 +454,5 @@ html[data-theme="light"] .card:hover{box-shadow:0 20px 50px rgba(30,60,110,.14)}
   });
 })();
 </script>
-<script src="countdown-banner.js?v=20261130" defer></script>
-<script src="chatbot.js?v=20261230" defer></script>
+<script src="countdown-banner.js?v=20261230p" defer></script>
+<script src="chatbot.js?v=20261230p" defer></script>

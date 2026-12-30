@@ -14,7 +14,7 @@
   if (!document.querySelector('link[data-gallery-premium]')) {
     var premium = document.createElement('link');
     premium.rel = 'stylesheet';
-    premium.href = 'gallery-premium.css?v=20260819-premium';
+    premium.href = 'gallery-premium.css?v=20261230p';
     premium.setAttribute('data-gallery-premium', 'true');
     document.head.appendChild(premium);
   }

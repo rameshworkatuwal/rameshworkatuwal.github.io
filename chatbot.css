@@ -9,7 +9,7 @@
   --rkb-bub:rgba(255,255,255,.06);
   --rkb-ease:cubic-bezier(.19,1,.22,1);
   --rkb-r:20px; --rkb-b:76px;
-  font:400 15px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
+  font:400 15px/1.5 Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;
   color:var(--rkb-fg);
 }

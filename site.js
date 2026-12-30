@@ -56,7 +56,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
   var core = document.createElement('script');
-  core.src = 'site-core.js?v=20260820';
+  core.src = 'site-core.js?v=20261230p';
   core.async = false;
   document.head.appendChild(core);
 })();
