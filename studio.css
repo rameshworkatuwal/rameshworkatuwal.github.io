@@ -105,6 +105,35 @@ html body > nav .nm-sub a{display:block;width:100%} /* Live Sports and Countdown
   html body > nav .nlinks .nm.open > .nm-sub{display:block}
 }
 
+/* ---------- Experience | Skills switch beside the page heading ----------
+   Two links that look like one switch. The thumb carries a view-transition
+   name, so it slides across while the page underneath changes. */
+.duo{position:relative;z-index:2;float:right;display:inline-flex;margin:.55rem 0 0 1.5rem;padding:4px;border:1px solid var(--st-line);border-radius:999px;background:rgba(255,255,255,.045);view-transition-name:duo}
+.duo a{position:relative;z-index:0;min-width:104px;padding:.62rem 1.05rem;border-radius:999px;text-align:center;text-decoration:none;color:var(--st-muted);
+  font:600 .92rem/1.2 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;transition:color .25s}
+.duo a:hover{color:var(--st-fg)}
+.duo a.on{color:#04121a}
+.duo a.on::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--st-cy);view-transition-name:duo-thumb}
+/* the words get their own names so the thumb slides behind them */
+.duo span{display:inline-block}
+.duo a:first-child span{view-transition-name:duo-a}
+.duo a:last-child span{view-transition-name:duo-b}
+html body .page:has(> .duo){opacity:1!important;transform:none!important;transition:none!important} /* no whole-page fade, or the switch blinks out mid-slide */
+.page:has(> .duo){max-width:1280px} /* same width on both pages, so the switch stays put */
+html[data-theme="light"] .duo{border-color:transparent;background:var(--pl-card,#e3edff)}
+html[data-theme="light"] .duo a.on{color:#fff}
+::view-transition-group(duo){animation-duration:0s;z-index:1}
+::view-transition-old(duo){display:none}
+::view-transition-new(duo){animation:none}
+::view-transition-old(duo-a),::view-transition-new(duo-a),::view-transition-old(duo-b),::view-transition-new(duo-b){animation-duration:.3s}
+::view-transition-group(duo-a),::view-transition-group(duo-b){z-index:3;animation-duration:0s}
+::view-transition-group(duo-thumb){z-index:2;animation-duration:.42s;animation-timing-function:var(--st-ease)}
+@media (max-width:700px){
+  .duo{float:none;display:flex;margin:0 0 1.4rem}
+  .duo a{flex:1;min-width:0;padding-block:.75rem}
+}
+@media (prefers-reduced-motion:reduce){::view-transition-group(duo-thumb){animation:none}}
+
 /* search chip */
 .st-kbd{display:inline-flex;align-items:center;gap:.45rem;margin-left:.6rem;padding:.42rem .65rem .42rem .55rem;
   border:1px solid var(--st-line);border-radius:10px;background:rgba(255,255,255,.035);color:var(--st-muted);
