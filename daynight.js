@@ -1,6 +1,6 @@
 /* ============================================================
    daynight.js — the only theme switch on the site.
-   A small lake scene drawn on a canvas in the top menu. One number
+   A small city scene drawn on a canvas in the top menu. One number
    runs it: p = 0 is day, 1 is night, sunset lies in between, so a
    click half way simply turns the sun around. The choice is kept in
    localStorage (rk_theme) and shared by every page and open tab.
@@ -8,7 +8,8 @@
    There are two scenes side by side, each with its own clock: the
    visitor's place and Nepal (just one for visitors in Nepal). In each
    the sun or moon stands where it is in that sky right now, and clouds,
-   rain, snow or fog follow the weather there. Clicking either flips the
+   rain, snow or fog follow the weather there. The city below is drawn
+   by daynight-cities.js. Clicking either flips the
    theme. The visitor's place and weather share weather.js's saved copy,
    so no page asks twice. With no network the clocks and sun still work
    and the sky is fair.
@@ -84,7 +85,7 @@
   // S is the scene being worked on; each() runs through both
   function scene(nepal) {
     return { nepal: nepal, sky: { sx: 100, sy: 28, low: 0, mx: 154, my: 33 }, aim: null, drift: nepal ? 96 : 0, speed: 1,
-      land: nepal || zone === 'Asia/Kathmandu' ? 'peaks' : zone === 'Asia/Dubai' ? 'towers' : 'hills',
+      zone: nepal ? 'Asia/Kathmandu' : zone, // which city daynight-cities.js draws
       wx: { cover: .3, gloom: 0, rain: 0, snow: 0, fog: 0, storm: 0 } };
   }
   var scenes = zone === 'Asia/Kathmandu' ? [scene(false)] : [scene(false), scene(true)], S = scenes[0];
@@ -235,53 +236,6 @@
   var CLOUDS = [[150, 25, 9, .1], [58, 40, 8, .4], [104, 21, 8, .5], [26, 24, 11, .75], [80, 22, 13, .8], [128, 27, 13, .85], [178, 26, 12, .75], [196, 38, 9, .9], [4, 38, 9, .9]];
   var flash = 0;
 
-  // each place has its own horizon: the Himalaya for Nepal, the skyline for Dubai, low hills elsewhere
-  var ROCK = track([[0, '#6b87a6'], [.2, '#80627c'], [.4, '#74283a'], [.62, '#42182a'], [.82, '#1b1424'], [1, '#12172c']]);
-  var SNOW = track([[0, '#ffffff'], [.2, '#ffdcc8'], [.4, '#ff9d6e'], [.62, '#b85a4c'], [.82, '#5a4c66'], [1, '#76839f']]);
-  var RANGE = [[0, 50], [16, 41], [27, 47], [44, 32], [58, 45], [68, 40], [86, 53], [102, 56], [118, 51], [134, 40], [142, 44], [160, 28], [176, 43], [186, 37], [200, 47]];
-  var PEAKS = [[16, 41, .5], [44, 32, 1], [68, 40, .55], [134, 40, .6], [160, 28, 1.15], [186, 37, .7]];
-  var TOWERS = [[14, 50, 6], [22, 46, 5], [60, 53, 6], [68, 49, 5], [75, 52, 7], [112, 50, 6], [120, 44, 6], [128, 48, 7], [137, 40, 5], [160, 42, 6], [168, 47, 7], [177, 43, 5], [184, 50, 8]];
-  function land(cp, night, dull, grey) {
-    var i;
-    if (S.land === 'peaks') {
-      ctx.fillStyle = ROCK(cp, 1, grey(120, 132, 146));
-      ctx.beginPath(); ctx.moveTo(0, HORIZON + .5);
-      RANGE.forEach(function (q) { ctx.lineTo(q[0], q[1]); });
-      ctx.lineTo(W, HORIZON + .5); ctx.fill();
-      ctx.fillStyle = SNOW(cp, 1, grey(226, 231, 237));
-      PEAKS.forEach(function (q) {
-        var x = q[0], y = q[1], k = q[2];
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 7 * k, y + 7.5 * k); ctx.lineTo(x + 3 * k, y + 6 * k); ctx.lineTo(x + 1 * k, y + 10 * k);
-        ctx.lineTo(x - 2.5 * k, y + 6.2 * k); ctx.lineTo(x - 7 * k, y + 8 * k); ctx.fill();
-      });
-      ctx.fillStyle = C.hill(cp, 1, grey(98, 110, 122));
-      ctx.beginPath(); ctx.moveTo(0, HORIZON + .5); ctx.lineTo(0, 56); ctx.quadraticCurveTo(30, 53, 62, 58); ctx.quadraticCurveTo(100, 62, 130, 58);
-      ctx.quadraticCurveTo(168, 53, 200, 57); ctx.lineTo(200, HORIZON + .5); ctx.fill();
-      return;
-    }
-    if (S.land === 'towers') {
-      ctx.fillStyle = C.hill(cp, 1, grey(98, 110, 122));
-      ctx.fillRect(0, 58.5, W, HORIZON - 58);
-      TOWERS.forEach(function (q) { ctx.fillRect(q[0], q[1], q[2], HORIZON + .5 - q[1]); });
-      // Burj Khalifa, in steps up to the needle
-      ctx.beginPath(); ctx.moveTo(143.5, HORIZON); ctx.lineTo(144.5, 47); ctx.lineTo(146, 46); ctx.lineTo(146.6, 34); ctx.lineTo(148, 33); ctx.lineTo(149, 15);
-      ctx.lineTo(150, 33); ctx.lineTo(151.4, 34); ctx.lineTo(152, 46); ctx.lineTo(153.5, 47); ctx.lineTo(154.5, HORIZON); ctx.fill();
-      // Burj Al Arab, the sail
-      ctx.beginPath(); ctx.moveTo(38, HORIZON); ctx.lineTo(38, 32); ctx.quadraticCurveTo(51, 43, 50, HORIZON); ctx.fill();
-      if (night > 0) { // lit windows
-        ctx.fillStyle = 'rgba(255,214,130,' + .85 * night + ')';
-        TOWERS.forEach(function (q, n) { for (i = 0; i < 3; i++) if ((n + i) % 3) ctx.fillRect(q[0] + 1.3 + (n + i) % 2 * 2, q[1] + 2.5 + i * 4, 1.4, 1.4); });
-        for (i = 0; i < 5; i++) ctx.fillRect(148.3, 34 + i * 5, 1.4, 1.6);
-        for (i = 0; i < 4; i++) ctx.fillRect(40.5 + i % 2 * 3, 42 + i * 4, 1.4, 1.4);
-      }
-      return;
-    }
-    ctx.fillStyle = C.hill(cp, 1, grey(98, 110, 122));
-    ctx.beginPath(); ctx.moveTo(0, HORIZON + .5); ctx.lineTo(0, 55); ctx.quadraticCurveTo(16, 50, 30, 55);
-    ctx.quadraticCurveTo(44, 53, 56, 58); ctx.lineTo(74, HORIZON + .5); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(116, HORIZON + .5); ctx.quadraticCurveTo(136, 56, 150, 55); ctx.lineTo(168, 48);
-    ctx.quadraticCurveTo(182, 53, 200, 55); ctx.lineTo(200, HORIZON + .5); ctx.fill();
-  }
   // a few birds cross a fair sky by day
   function birds(cp, night) {
     var a = (1 - ramp(.1, .3, p)) * (1 - clamp(S.wx.cover * 1.6 - .5));
@@ -371,14 +325,15 @@
     ctx.restore();
 
     birds(cp, night);
-    land(cp, night, dull, grey);
-
-    // water
-    g = ctx.createLinearGradient(0, HORIZON, 0, H);
-    g.addColorStop(0, C.seaTop(cp, 1, grey(139, 151, 163))); g.addColorStop(1, C.seaLow(cp, 1, grey(82, 96, 111)));
-    ctx.fillStyle = g; ctx.fillRect(0, HORIZON, W, H - HORIZON);
-    reflection(sunX, sunR * .95, function (q, a) { return C.sun(cp, a); }, .7 * (1 - ramp(.5, .72, p)) * (1 - .8 * dull));
-    reflection(moonX, 12, C.moon, .6 * ramp(.7, .95, p) * (1 - .5 * wx.gloom));
+    function sea() {
+      g = ctx.createLinearGradient(0, HORIZON, 0, H);
+      g.addColorStop(0, C.seaTop(cp, 1, grey(139, 151, 163))); g.addColorStop(1, C.seaLow(cp, 1, grey(82, 96, 111)));
+      ctx.fillStyle = g; ctx.fillRect(0, HORIZON, W, H - HORIZON);
+      reflection(sunX, sunR * .95, function (q, a) { return C.sun(cp, a); }, .7 * (1 - ramp(.5, .72, p)) * (1 - .8 * dull));
+      reflection(moonX, 12, C.moon, .6 * ramp(.7, .95, p) * (1 - .5 * wx.gloom));
+    }
+    if (window.__rkCity) window.__rkCity.draw(ctx, S.zone, { cp: cp, night: night, dull: dull, wet: wx.rain, wind: S.speed, t: clock, still: calm.matches, ramp: ramp, sea: sea });
+    else sea();
 
     if (wx.fog > .02) {
       for (i = 0; i < 4; i++) {

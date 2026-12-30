@@ -11,7 +11,7 @@
 html[data-theme="light"] .dn-bar{background:rgba(255,255,255,.86);color:#132033;box-shadow:0 0 0 1px rgba(20,55,100,.12),0 8px 22px -14px rgba(30,60,110,.4)}
 .dn-part{display:flex;align-items:center}
 .dn-bar .dn{
-  position:relative;flex:none;display:block;width:72px;height:33.5px;margin:0;padding:0;
+  position:relative;flex:none;display:block;width:88px;height:41px;margin:0;padding:0;
   border:0;border-radius:999px;background:#5f97cd;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;
   box-shadow:0 0 0 1px rgba(255,255,255,.75);
