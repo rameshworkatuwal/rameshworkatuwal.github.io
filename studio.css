@@ -121,3 +121,10 @@ html[data-theme="light"] .st-pal-box{box-shadow:0 40px 100px -30px rgba(20,50,90
 @media (prefers-reduced-motion:reduce){
   html.st-ready body > nav{transition:none}
 }
+
+/* ---------- Lenis (smooth wheel) ---------- */
+html.lenis,html.lenis body{height:auto}
+html.lenis.lenis.lenis{scroll-behavior:auto!important}
+/* a photo, story or match panel is open: the page behind it stays still
+   (html has its own overflow, so hiding it on body alone does nothing) */
+html:has(> body[style*="overflow: hidden"]){overflow:hidden!important}
