@@ -305,3 +305,8 @@
     signature();
   });
 })();
+
+/* the menu measures its own width, so let it measure again once Figtree is in */
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(function () { window.dispatchEvent(new Event('resize')); });
+}

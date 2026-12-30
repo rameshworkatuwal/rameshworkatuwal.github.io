@@ -19,7 +19,7 @@
 }
 
 :root{
-  --rk-ig-sans:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
+  --rk-ig-sans:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif;
 }
 
 html,body,button,input,textarea,select,a,p,li,label,small,strong,b,em,h1,h2,h3,h4,h5,h6{

@@ -7,12 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Channel — Ritesh Katuwal</title>
 <meta name="description" content="Nepal History Channel — short-form Nepali history & mythology across TikTok, Instagram, and YouTube. Managed by Ritesh Katuwal.">
-<link rel="stylesheet" href="style.css?v=20261230b">
-<link rel="stylesheet" href="widgets.css">
-<link rel="stylesheet" href="premium.css?v=20261230">
-<link rel="stylesheet" href="studio.css?v=20261230">
+<link rel="stylesheet" href="style.css?v=20261230p">
+<link rel="stylesheet" href="widgets.css?v=20261230p">
+<link rel="stylesheet" href="premium.css?v=20261230p">
+<link rel="stylesheet" href="studio.css?v=20261230p">
 <link rel="stylesheet" href="daynight.css?v=20261230e">
-<script src="studio.js?v=20261230" defer></script>
+<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="palette.css?v=20261230p">
+<script src="studio.js?v=20261230p" defer></script>
 <script src="daynight-cities.js?v=20261230e" defer></script>
 <script src="daynight.js?v=20261230e" defer></script>
 <style>
@@ -26,20 +28,20 @@
   }
   .ch-live-badge{
     display:inline-flex; align-items:center; gap:0.5rem;
-    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-size:0.68rem; letter-spacing:0.18em;
+    font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-size:0.68rem; letter-spacing:0.18em;
     color:#22e07a; text-transform:uppercase; margin-bottom:1.2rem;
   }
   .ch-live-badge .dot{ width:8px; height:8px; border-radius:50%; background:#22e07a;
     box-shadow:0 0 0 0 rgba(34,224,122,.6); animation:chpulse 2s infinite; }
   @keyframes chpulse{0%{box-shadow:0 0 0 0 rgba(34,224,122,.5)}70%{box-shadow:0 0 0 10px rgba(34,224,122,0)}100%{box-shadow:0 0 0 0 rgba(34,224,122,0)}}
   .ch-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
-  .ch-stat .num{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-weight:700;
+  .ch-stat .num{ font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-weight:700;
     font-size:clamp(1.7rem,4vw,2.6rem); color:var(--blue); line-height:1;
     text-shadow:0 0 26px rgba(56,225,255,.3); }
   .ch-stat .lbl{ font-size:0.76rem; color:var(--muted); text-transform:uppercase;
     letter-spacing:0.05em; margin-top:0.45rem; }
 
-  .ch-sub{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-weight:700; font-size:1.4rem;
+  .ch-sub{ font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-weight:700; font-size:1.4rem;
     color:var(--text); margin:0 0 1.2rem; }
 
   /* latest video */
@@ -64,14 +66,14 @@
     display:flex; align-items:center; justify-content:center; flex-shrink:0; }
   .ch-tab .ico svg{ width:24px; height:24px; }
   .ch-tab .meta{ position:relative; z-index:1; display:flex; flex-direction:column; min-width:0; }
-  .ch-tab .pl{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-weight:600; font-size:0.95rem; color:var(--text); }
+  .ch-tab .pl{ font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-weight:600; font-size:0.95rem; color:var(--text); }
   .ch-tab .hd{ font-size:0.78rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .ch-tab .cnt{ position:relative; z-index:1; margin-left:auto; text-align:right; flex-shrink:0; }
-  .ch-tab .cnt b{ display:block; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-weight:700;
+  .ch-tab .cnt b{ display:block; font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-weight:700;
     font-size:0.98rem; color:var(--text); }
   .ch-tab .cnt span{ font-size:0.68rem; color:var(--muted); }
 
-  .ch-arrow{ margin-left:auto; color:var(--muted); font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-size:1rem; transition:transform .3s,color .3s; }
+  .ch-arrow{ margin-left:auto; color:var(--muted); font-family:Figtree,-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Segoe UI Variable','Segoe UI',Roboto,sans-serif; font-size:1rem; transition:transform .3s,color .3s; }
   .ch-tab:hover .ch-arrow{ color:var(--tabc,var(--blue)); transform:translate(3px,-3px); }
   .ch-note{ font-size:0.8rem; color:var(--muted); max-width:640px; line-height:1.6; }
 
@@ -156,12 +158,12 @@ document.querySelectorAll('.nav-links a').forEach(function(link){
   });
 });
 </script>
-<script src="site.js"></script>
-<script src="theme.js?v=20261230"></script>
-<script src="availability.js"></script>
+<script src="site.js?v=20261230p"></script>
+<script src="theme.js?v=20261230p"></script>
+<script src="availability.js?v=20261230p"></script>
 <script src="weather.js?v=20261230c"></script>
-<script src="motion.js?v=20261230c"></script>
-<script src="countdown-banner.js?v=20261130" defer></script>
-<script src="chatbot.js?v=20261230" defer></script>
+<script src="motion.js?v=20261230p"></script>
+<script src="countdown-banner.js?v=20261230p" defer></script>
+<script src="chatbot.js?v=20261230p" defer></script>
 </body>
 </html>

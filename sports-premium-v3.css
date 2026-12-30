@@ -1,8 +1,8 @@
 /* Sports premium typography + Match Center v3
    Archivo = clear editorial/UI face. Barlow Condensed = scores, clocks and sports display type. */
 .sports-body{
-  --sport-ui:'Archivo',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --sport-display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+  --sport-ui:Figtree,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --sport-display:Figtree,'Arial Narrow',Arial,sans-serif;
   font-family:var(--sport-ui)!important;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;

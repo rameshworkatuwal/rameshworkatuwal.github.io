@@ -1,8 +1,8 @@
 /* Match detail premium layer — clean typography, lightweight motion, richer iconography. */
 
 .match-center-v3{
-  --sport-ui:'Plus Jakarta Sans','Archivo',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --sport-display:'Barlow Condensed','Arial Narrow',sans-serif;
+  --sport-ui:Figtree,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --sport-display:Figtree,'Arial Narrow',sans-serif;
 }
 .match-center-v3,.match-center-v3 button,.match-center-v3 a{font-family:var(--sport-ui)!important}
 

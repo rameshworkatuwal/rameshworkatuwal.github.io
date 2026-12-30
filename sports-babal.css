@@ -37,7 +37,7 @@ html[data-theme="light"] .sports-world-page::after{ mix-blend-mode:multiply; opa
 }
 @keyframes swShine{ 0%{left:-45%} 55%,100%{left:135%} }
 .sw-hero h1{
-  font-family:'Bricolage Grotesque','Archivo',system-ui,sans-serif !important;
+  font-family:Figtree,system-ui,sans-serif !important;
   font-weight:800 !important; letter-spacing:-.03em !important;
 }
 .sw-hero h1 span{
@@ -49,7 +49,7 @@ html[data-theme="light"] .sports-world-page::after{ mix-blend-mode:multiply; opa
 /* ----- section header ----- */
 .sw-section-kicker{ color:#7ce2f8 !important; letter-spacing:.26em !important; }
 .sw-section-head h2{
-  font-family:'Bricolage Grotesque','Archivo',sans-serif !important;
+  font-family:Figtree,sans-serif !important;
   font-weight:800 !important; letter-spacing:-.02em !important;
 }
 
@@ -59,13 +59,13 @@ html[data-theme="light"] .sports-world-page::after{ mix-blend-mode:multiply; opa
 
 /* ----- empty state ----- */
 .sw-empty{ padding:3rem 1rem !important; }
-.sw-empty strong{ font-family:'Bricolage Grotesque',sans-serif !important; }
+.sw-empty strong{ font-family:Figtree,sans-serif !important; }
 
 /* ----- load more ----- */
 .sw-more button{
   background:linear-gradient(100deg,#46dcff,#1b9fd6) !important; color:#04121a !important;
   border:none !important; font-weight:700 !important; border-radius:40px !important;
-  padding:.72rem 1.5rem !important; font-family:'Space Grotesk',sans-serif !important;
+  padding:.72rem 1.5rem !important; font-family:Figtree,sans-serif !important;
   transition:box-shadow .3s, transform .3s !important;
 }
 .sw-more button:hover{ box-shadow:0 12px 30px rgba(70,220,255,.42) !important; transform:translateY(-2px) !important; }
@@ -84,7 +84,7 @@ html[data-theme="light"] .sports-world-page::after{ mix-blend-mode:multiply; opa
 .sw-title-wrap{ position:relative; z-index:2; }
 .sw-kicker-babal{
   display:inline-flex; align-items:center; gap:.55rem;
-  font-family:'Space Grotesk',sans-serif; font-size:.72rem; font-weight:600;
+  font-family:Figtree,sans-serif; font-size:.72rem; font-weight:600;
   letter-spacing:.26em; text-transform:uppercase; color:#7ce2f8;
   border:1px solid rgba(70,220,255,.28); background:rgba(70,220,255,.07);
   border-radius:40px; padding:.42rem .95rem; margin-bottom:1.1rem;
@@ -93,7 +93,7 @@ html[data-theme="light"] .sports-world-page::after{ mix-blend-mode:multiply; opa
 @keyframes swLivePulse{ 0%{box-shadow:0 0 0 0 rgba(55,227,155,.6)} 70%{box-shadow:0 0 0 9px rgba(55,227,155,0)} 100%{box-shadow:0 0 0 0 rgba(55,227,155,0)} }
 .sw-hero h1{ font-size:clamp(2.8rem,7vw,5rem) !important; line-height:.96 !important; margin:0 !important; }
 .sw-sub-babal{
-  font-family:'Plus Jakarta Sans',sans-serif; color:#aeb9cf; font-size:1rem;
+  font-family:Figtree,sans-serif; color:#aeb9cf; font-size:1rem;
   margin:1rem 0 0; max-width:46ch; line-height:1.6;
 }
 html[data-theme="light"] .sw-sub-babal{ color:#c3cee4; } /* the banner stays dark in both themes */
