@@ -1,0 +1,43 @@
+/* ============================================================
+   opening.css — the short Kathmandu to Dubai opening on the home
+   page. Shown once per visit (html.op-on is set in index.html).
+   It is pure CSS, so it always clears itself even if a script fails.
+   ============================================================ */
+.op{display:none}
+html.op-on .op{
+  --op-bg:linear-gradient(180deg,#0b1730,#070810 78%); --op-ink:#eff2f8; --op-city:#2a3a63; --op-lit:#46dcff; --op-line:rgba(160,190,240,.3);
+  --op-w:min(92vw,880px,120svh);
+  position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;overflow:hidden;cursor:pointer;
+  background:var(--op-bg);color:var(--op-ink);
+  animation:op-lift .85s cubic-bezier(.76,0,.24,1) 2.65s both;
+}
+html.op-on[data-theme="light"] .op{--op-bg:linear-gradient(180deg,#e3edff,#fff 78%);--op-ink:#15120f;--op-city:#15120f;--op-lit:#2747fb;--op-line:rgba(39,71,251,.32)}
+html.op-on.op-skip .op{animation:op-lift .6s cubic-bezier(.76,0,.24,1) both}
+@keyframes op-lift{
+  from{transform:none;border-radius:0}
+  to{transform:translateY(-101%);border-radius:0 0 50% 50%/0 0 12vh 12vh;visibility:hidden}
+}
+.op-stage{position:relative;width:var(--op-w);aspect-ratio:600/330;animation:op-in .5s ease-out both}
+.op-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.op-city{fill:var(--op-city)}
+.op-cut{fill:none;stroke:var(--op-lit);stroke-width:1.6;stroke-linecap:round}
+.op-flag{fill:none;stroke:var(--op-lit);stroke-width:1.4;stroke-dasharray:3 3.4}
+.op-ground{stroke:var(--op-line);stroke-width:1.4}
+.op-route{fill:none;stroke:var(--op-line);stroke-width:1.6;stroke-dasharray:2 6;stroke-linecap:round}
+.op-trail{fill:none;stroke:var(--op-lit);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:op-draw 2.3s cubic-bezier(.45,.05,.35,1) .25s both}
+.op-plane{fill:var(--op-lit);offset-path:path('M112 150C190 12 410 6 497 88');offset-rotate:auto;animation:op-fly 2.3s cubic-bezier(.45,.05,.35,1) .25s both}
+@supports not (offset-path:path('M0 0')){.op-plane{display:none}}
+.op-name{fill:var(--op-ink);font:600 13px/1 Figtree,-apple-system,sans-serif;text-anchor:middle;opacity:.72}
+.op-hi{position:absolute;left:0;right:0;top:47%;display:grid;place-items:center;margin:0;
+  font:700 calc(var(--op-w)*.105)/1.3 Figtree,-apple-system,'Kohinoor Devanagari','Noto Sans Devanagari','Geeza Pro','Segoe UI',sans-serif;letter-spacing:-.02em}
+.op-hi span{grid-area:1/1;opacity:0;animation:op-word .92s ease both}
+.op-hi span:nth-child(1){animation-delay:.1s;letter-spacing:0}
+.op-hi span:nth-child(2){animation-delay:.9s}
+.op-hi span:nth-child(3){animation:op-last .5s ease 1.7s both;letter-spacing:0}
+@keyframes op-in{from{opacity:0;transform:translateY(14px)}}
+@keyframes op-draw{to{stroke-dashoffset:0}}
+@keyframes op-fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes op-word{0%{opacity:0;filter:blur(8px);transform:translateY(.16em)}28%,72%{opacity:1;filter:none;transform:none}100%{opacity:0;filter:blur(8px);transform:translateY(-.14em)}}
+@keyframes op-last{from{opacity:0;filter:blur(8px);transform:translateY(.16em)}to{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){html.op-on .op{display:none}}
+@media (max-width:600px){.op-name{font-size:21px}}
