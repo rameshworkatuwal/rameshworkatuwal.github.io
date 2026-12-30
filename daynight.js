@@ -4,6 +4,12 @@
    runs it: p = 0 is day, 1 is night, sunset lies in between, so a
    click half way simply turns the sun around. The choice is kept in
    localStorage (rk_theme) and shared by every page and open tab.
+
+   The scene is also true to the visitor: the sun (or moon) stands
+   where it is in their sky right now, worked out from their clock and
+   place, and clouds, rain, snow or fog follow the current weather.
+   Place and weather share weather.js's saved copy, so no page asks
+   twice. With no network the time still works and the sky is fair.
    ============================================================ */
 (function () {
   'use strict';
@@ -33,27 +39,121 @@
   // colour at p along a list of [stop, '#rrggbb']
   function track(stops) {
     var s = stops.map(function (x) { return [x[0], hex(x[1])]; });
-    return function (p, alpha) {
+    return function (p, alpha, grey) {
       var i = 0;
       while (i < s.length - 2 && p > s[i + 1][0]) i++;
       var t = clamp((p - s[i][0]) / (s[i + 1][0] - s[i][0])), a = s[i][1], b = s[i + 1][1];
-      return 'rgba(' + Math.round(mix(a[0], b[0], t)) + ',' + Math.round(mix(a[1], b[1], t)) + ',' +
-        Math.round(mix(a[2], b[2], t)) + ',' + (alpha == null ? 1 : alpha) + ')';
+      var c = [0, 1, 2].map(function (k) {
+        var v = mix(a[k], b[k], t);
+        return Math.round(grey ? mix(v, mix(grey[k], 22 + k * 3, ramp(.3, .9, p)), grey[3]) : v);
+      });
+      return 'rgba(' + c.join(',') + ',' + (alpha == null ? 1 : alpha) + ')';
     };
   }
   var C = {
-    skyTop: track([[0, '#6f8aa8'], [.2, '#77658a'], [.4, '#4d1836'], [.62, '#35102a'], [.82, '#130d1b'], [1, '#080a14']]),
-    skyMid: track([[0, '#a3b7ca'], [.2, '#d18f8c'], [.4, '#c93a2b'], [.62, '#8c2522'], [.82, '#24131f'], [1, '#0e1120']]),
-    skyLow: track([[0, '#e9ecec'], [.2, '#ffcf9c'], [.4, '#ffab3f'], [.62, '#e0641f'], [.82, '#46221f'], [1, '#1a1e33']]),
-    seaTop: track([[0, '#a9bac7'], [.2, '#d99c80'], [.4, '#d9571f'], [.62, '#93341a'], [.82, '#241419'], [1, '#12162a']]),
-    seaLow: track([[0, '#5f7a90'], [.2, '#6d4b5c'], [.4, '#5a1620'], [.62, '#34101a'], [.82, '#110b14'], [1, '#070812']]),
-    hill: track([[0, '#5d7489'], [.2, '#6a4a5c'], [.4, '#5a1a22'], [.62, '#34101a'], [.82, '#120b13'], [1, '#05060d']]),
+    skyTop: track([[0, '#4f8bc9'], [.2, '#77658a'], [.4, '#4d1836'], [.62, '#35102a'], [.82, '#130d1b'], [1, '#080a14']]),
+    skyMid: track([[0, '#93c1e8'], [.2, '#d18f8c'], [.4, '#c93a2b'], [.62, '#8c2522'], [.82, '#24131f'], [1, '#0e1120']]),
+    skyLow: track([[0, '#e6f2f7'], [.2, '#ffcf9c'], [.4, '#ffab3f'], [.62, '#e0641f'], [.82, '#46221f'], [1, '#1a1e33']]),
+    seaTop: track([[0, '#93bbd6'], [.2, '#d99c80'], [.4, '#d9571f'], [.62, '#93341a'], [.82, '#241419'], [1, '#12162a']]),
+    seaLow: track([[0, '#46789f'], [.2, '#6d4b5c'], [.4, '#5a1620'], [.62, '#34101a'], [.82, '#110b14'], [1, '#070812']]),
+    hill: track([[0, '#527189'], [.2, '#6a4a5c'], [.4, '#5a1a22'], [.62, '#34101a'], [.82, '#120b13'], [1, '#05060d']]),
     sun: track([[0, '#ffffff'], [.2, '#fff0c4'], [.4, '#ffd35c'], [.62, '#ffb03a'], [1, '#ffb03a']]),
     moon: track([[0, '#ffd9a8'], [.72, '#ffd9a8'], [.95, '#ffffff'], [1, '#ffffff']]),
-    cloud: track([[0, '#ffffff'], [.2, '#ffd9c4'], [.4, '#ff8a5c'], [.62, '#b0483a'], [1, '#2a1c2a']])
+    cloud: track([[0, '#ffffff'], [.2, '#ffd9c4'], [.4, '#ff8a5c'], [.62, '#b0483a'], [.82, '#4a3a4e'], [1, '#48516f']])
   };
   var STARS = [[22, 20, 1.1], [38, 38, .8], [52, 14, 1.2], [66, 30, .9], [80, 46, .8], [88, 18, 1.3], [102, 34, .9],
     [114, 12, 1], [122, 44, .8], [128, 24, 1.1], [30, 50, .7], [180, 22, .8], [60, 48, .7], [96, 52, .7]];
+
+  /* ---------- where the sun is for this visitor ---------- */
+  var PLACE_KEY = 'rk_wx_place_v4', DATA_KEY = 'rk_wx_data_v4'; // shared with weather.js
+  var FRESH = 10 * 60 * 1000;
+  function read(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function place() {
+    var s = read(PLACE_KEY);
+    return s && isFinite(s.lat) && isFinite(s.lon) && s.lat !== null && s.lon !== null ? s : null;
+  }
+  var sky = { sx: 100, sy: 28, low: 0, mx: 154, my: 33 };
+  function locateSun() {
+    var here = place(), now = new Date(), rad = Math.PI / 180;
+    // no place yet: the clock's offset gives the longitude, a mild latitude does the rest
+    var lat = (here ? +here.lat : 25) * rad, lon = here ? +here.lon : -now.getTimezoneOffset() / 4;
+    var d = now.getTime() / 864e5 - 10957.5;
+    var g = (357.529 + .98560028 * d) * rad;
+    var L = (280.459 + .98564736 * d + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * rad, tilt = 23.439 * rad;
+    var dec = Math.asin(Math.sin(tilt) * Math.sin(L)), ra = Math.atan2(Math.cos(tilt) * Math.sin(L), Math.cos(L)) / rad;
+    var ha = (((280.46062 + 360.98564737 * d + lon - ra) % 360) + 540) % 360 - 180; // 0 = solar noon
+    var c = (Math.sin(-.833 * rad) - Math.sin(lat) * Math.sin(dec)) / (Math.cos(lat) * Math.cos(dec));
+    var half = Math.acos(Math.max(-.9999, Math.min(.9999, c))) / rad;               // sunrise..noon in degrees
+    var f = clamp((ha + half) / (2 * half)), up = Math.abs(ha) < half;
+    // day mode after dark keeps the sun low on the side it set (or will rise) on
+    sky.sx = mix(36, 164, f); sky.sy = mix(51, 29, Math.sin(Math.PI * f));
+    sky.low = 1 - ramp(0, .17, Math.min(f, 1 - f));
+    if (up) { sky.mx = 154; sky.my = 33; } else {
+      var n = ((ha - half + 360) % 360) / (360 - 2 * half);
+      sky.mx = mix(46, 156, n); sky.my = mix(42, 28, Math.sin(Math.PI * n));
+    }
+  }
+
+  /* ---------- what the weather is there ---------- */
+  //            cover = clouds, gloom = greyness of the sky
+  var KINDS = {
+    clear: { cover: 0, gloom: 0 }, mainly: { cover: .3, gloom: 0 }, partly: { cover: .6, gloom: .1 },
+    cloudy: { cover: 1, gloom: .72 }, fog: { cover: .5, gloom: .7, fog: 1 }, drizzle: { cover: 1, gloom: .7, rain: .45 },
+    rain: { cover: 1, gloom: .82, rain: 1 }, storm: { cover: 1, gloom: .95, rain: 1, storm: 1 }, snow: { cover: 1, gloom: .6, snow: 1 }
+  };
+  function kind(code) {
+    if (code === 0) return 'clear'; if (code === 1) return 'mainly'; if (code === 2) return 'partly'; if (code === 3) return 'cloudy';
+    if (code === 45 || code === 48) return 'fog';
+    if (code >= 51 && code <= 57) return 'drizzle';
+    if (code >= 71 && code <= 77 || code === 85 || code === 86) return 'snow';
+    if (code >= 95) return 'storm';
+    return code >= 61 && code <= 82 ? 'rain' : 'mainly';
+  }
+  var PARTS = ['cover', 'gloom', 'rain', 'snow', 'fog', 'storm'];
+  var wx = { cover: .3, gloom: 0, rain: 0, snow: 0, fog: 0, storm: 0 }, aim = KINDS.mainly;
+  function useWeather(instant) {
+    var saved = read(DATA_KEY), cur = saved && saved.wx && saved.wx.current;
+    // an old report is worse than none
+    aim = cur && typeof cur.weather_code === 'number' && Date.now() - saved.at < 3 * 36e5 ? KINDS[kind(cur.weather_code)] : KINDS.mainly;
+    if (instant || calm.matches) PARTS.forEach(function (k) { wx[k] = aim[k] || 0; });
+  }
+  function json(url) {
+    return fetch(url, { mode: 'cors' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  var asking = false;
+  function askWeather() {
+    // pages with the weather pill already load it; this covers the others
+    if (asking || document.hidden || !window.fetch || document.querySelector('script[src^="weather.js"]')) return;
+    var here = place(), saved = read(DATA_KEY);
+    if (here && saved && saved.wx && saved.lat === here.lat && saved.lon === here.lon && Date.now() - saved.at < FRESH) return;
+    asking = true;
+    (here ? Promise.resolve(here) : findPlace()).then(function (at) {
+      return json('https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(at.lat) + '&longitude=' + encodeURIComponent(at.lon) +
+        '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m' +
+        '&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto').then(function (data) {
+        write(DATA_KEY, { at: Date.now(), lat: at.lat, lon: at.lon, wx: data });
+        refresh();
+      });
+    }).catch(function () {}).then(function () { asking = false; });
+  }
+  // the time zone's own city: close enough for clouds, and no permission popup
+  function findPlace() {
+    var zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    zone = { 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Rangoon': 'Asia/Yangon', 'Europe/Kiev': 'Europe/Kyiv' }[zone] || zone;
+    if (zone.indexOf('/') < 0 || /^Etc/.test(zone)) return Promise.reject(new Error('no city'));
+    var city = zone.split('/').pop().replace(/_/g, ' ');
+    return json('https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name=' + encodeURIComponent(city)).then(function (r) {
+      var list = (r && r.results) || [];
+      if (!list.length) throw new Error('no city');
+      var best = list.filter(function (x) { return x.timezone === zone; })[0] || list[0];
+      var at = { city: best.name || city, country: best.country || '', lat: best.latitude, lon: best.longitude, timezone: zone, precise: false };
+      write(PLACE_KEY, at);
+      return at;
+    });
+  }
+  function refresh() { locateSun(); useWeather(false); draw(); wake(); }
 
   var canvas, ctx, button;
   var p = theme === 'light' ? 0 : 1;
@@ -83,22 +183,38 @@
     }
   }
 
+  function puff(x, y, r, color) {
+    ctx.fillStyle = color; ctx.beginPath();
+    ctx.arc(x - r * 1.15, y - r * .42, r * .58, 0, 7); ctx.closePath();
+    ctx.moveTo(x, y); ctx.arc(x - r * .2, y - r * .72, r * .9, 0, 7); ctx.closePath();
+    ctx.moveTo(x, y); ctx.arc(x + r * .95, y - r * .46, r * .64, 0, 7); ctx.closePath();
+    ctx.rect(x - r * 1.5, y - r * .5, r * 2.9, r * .6);
+    ctx.fill();
+  }
+  // x, y, size, and how cloudy it must be before this one shows
+  var CLOUDS = [[150, 25, 9, .1], [58, 40, 8, .4], [104, 21, 8, .5], [26, 24, 11, .75], [80, 22, 13, .8], [128, 27, 13, .85], [178, 26, 12, .75], [196, 38, 9, .9], [4, 38, 9, .9]];
+  var flash = 0;
+
   function draw() {
     if (!ctx || !canvas.width) return;
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+    // a low sun borrows the first colours of the sunset; grey weather mutes them, the sunset show stays warm
+    var cp = p + .2 * sky.low * (1 - wx.gloom * .6) * (1 - ramp(0, .3, p));
+    var dull = wx.gloom * (1 - .7 * ramp(.05, .3, p) * (1 - ramp(.55, .85, p)));
+    function grey(r, g, b) { return [r, g, b, dull]; }
     var g = ctx.createLinearGradient(0, 0, 0, HORIZON);
-    g.addColorStop(0, C.skyTop(p)); g.addColorStop(.55, C.skyMid(p)); g.addColorStop(1, C.skyLow(p));
+    g.addColorStop(0, C.skyTop(cp, 1, grey(98, 111, 127))); g.addColorStop(.55, C.skyMid(cp, 1, grey(143, 154, 167))); g.addColorStop(1, C.skyLow(cp, 1, grey(198, 205, 212)));
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, HORIZON + 1);
 
-    var night = ramp(.76, 1, p), i;
-    if (night > 0) {
+    var night = ramp(.76, 1, p), open = 1 - clamp(wx.cover * 1.15 - .25), i;
+    if (night * open > 0) {
       for (i = 0; i < STARS.length; i++) {
         var s = STARS[i];
-        ctx.fillStyle = 'rgba(255,255,255,' + night * (.6 + .4 * Math.sin(clock * 2 + i * 2.1)) + ')';
+        ctx.fillStyle = 'rgba(255,255,255,' + night * open * (.6 + .4 * Math.sin(clock * 2 + i * 2.1)) + ')';
         ctx.beginPath(); ctx.arc(s[0], s[1], s[2], 0, 7); ctx.fill();
       }
       if (meteor >= 0) {
-        var mx = mix(118, 56, meteor), my = mix(8, 36, meteor), ma = Math.sin(Math.PI * meteor) * night;
+        var mx = mix(118, 56, meteor), my = mix(8, 36, meteor), ma = Math.sin(Math.PI * meteor) * night * open;
         var mg = ctx.createLinearGradient(mx, my, mx + 24, my - 11);
         mg.addColorStop(0, 'rgba(255,255,255,' + ma + ')'); mg.addColorStop(1, 'rgba(255,255,255,0)');
         ctx.strokeStyle = mg; ctx.lineWidth = 1.7; ctx.lineCap = 'round';
@@ -106,50 +222,56 @@
       }
     }
 
-    // sun: drifts to the middle, grows, sinks behind the water
-    var sunX = mix(46, 98, ramp(0, .42, p)), sunR = mix(14, 20, ramp(.1, .4, p));
-    var sunY = mix(33, 46, ramp(.05, .36, p)) + 42 * ramp(.3, .66, p);
+    // sun: from its real place towards the middle, grows, sinks behind the water
+    var veil = 1 - .5 * wx.gloom * (1 - ramp(.05, .3, p));
+    var sunX = mix(sky.sx, Math.max(74, Math.min(126, sky.sx)), ramp(0, .42, p)), sunR = mix(14, 20, ramp(.1, .4, p));
+    var sunY = mix(sky.sy, 46, ramp(.05, .36, p)) + 42 * ramp(.3, .66, p);
     var sunA = 1 - ramp(.62, .7, p);
-    // moon: comes up behind the right-hand hills
-    var rise = ramp(.62, 1, p), moonX = mix(126, 154, rise), moonY = mix(84, 33, rise), moonR = 16;
+    // moon: comes up out of the water to its own place in the night
+    var rise = ramp(.62, 1, p), moonX = mix(sky.mx - 28, sky.mx, rise), moonY = mix(84, sky.my, rise), moonR = 16;
 
     ctx.save();
     ctx.beginPath(); ctx.rect(0, 0, W, HORIZON); ctx.clip();
     if (sunA > 0) {
-      glow(sunX, sunY, mix(44, 78, ramp(.1, .4, p)), function (a) { return C.sun(p, a); }, .75 * sunA);
-      var rays = 1 - ramp(.06, .26, p);
-      if (rays > 0) {
-        ctx.strokeStyle = 'rgba(255,255,255,' + rays + ')'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      glow(sunX, sunY, mix(44, 78, ramp(.1, .4, p)), function (a) { return C.sun(cp, a); }, .75 * sunA * veil);
+      var rays = (1 - ramp(.06, .26, p)) * (1 - clamp(wx.gloom * 1.3)) * (1 - .55 * sky.low);
+      if (rays > .02) {
+        ctx.strokeStyle = C.sun(cp, rays); ctx.lineWidth = 3; ctx.lineCap = 'round';
         for (i = 0; i < 8; i++) {
           var an = i * Math.PI / 4 + p * 3 + clock * .12, r1 = sunR + 5, r2 = sunR + 5 + 5.5 * rays;
           ctx.beginPath(); ctx.moveTo(sunX + Math.cos(an) * r1, sunY + Math.sin(an) * r1);
           ctx.lineTo(sunX + Math.cos(an) * r2, sunY + Math.sin(an) * r2); ctx.stroke();
         }
       }
-      ctx.fillStyle = C.sun(p, sunA); ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, 7); ctx.fill();
+      ctx.fillStyle = C.sun(cp, sunA * veil); ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, 7); ctx.fill();
     }
     if (rise > 0) {
-      glow(moonX, moonY, 46, function (a) { return C.moon(p, a); }, .34 * rise);
+      glow(moonX, moonY, 46, function (a) { return C.moon(p, a); }, .34 * rise * (1 - .4 * wx.gloom));
       // crescent = outer arc minus an offset circle, as one path (no dark disc over the sky)
       ctx.save(); ctx.translate(moonX, moonY); ctx.rotate(-.55);
-      ctx.fillStyle = C.moon(p); ctx.beginPath();
+      ctx.fillStyle = C.moon(p, 1 - .2 * wx.gloom); ctx.beginPath();
       ctx.arc(0, 0, moonR, -1.18, 1.18, true);
       ctx.arc(9.5, 0, Math.sqrt(Math.pow(moonR * Math.cos(1.18) - 9.5, 2) + Math.pow(moonR * Math.sin(1.18), 2)),
         Math.atan2(moonR * Math.sin(1.18), moonR * Math.cos(1.18) - 9.5),
         Math.atan2(-moonR * Math.sin(1.18), moonR * Math.cos(1.18) - 9.5) + Math.PI * 2, false);
       ctx.closePath(); ctx.fill(); ctx.restore();
     }
-    var drift = p * 14 + Math.sin(clock * .25) * 2, ca = mix(.75, 0, ramp(.45, .85, p));
-    if (ca > 0) {
-      ctx.fillStyle = C.cloud(p, ca);
-      [[112, 22, 26, 2.6], [128, 26, 18, 2], [158, 37, 24, 2.4], [30, 50, 22, 2.6], [82, 14, 14, 1.6], [60, 52, 16, 1.8]].forEach(function (c, n) {
-        ctx.beginPath(); ctx.ellipse(c[0] + drift * (n % 2 ? 1 : .6), c[1], c[2], c[3], 0, 0, 7); ctx.fill();
-      });
+    CLOUDS.forEach(function (c, n) {
+      var a = clamp((wx.cover - c[3]) / .12 + .5) * (wx.cover > c[3] ? 1 : 0);
+      if (a <= 0) return;
+      var span = W + 70, x = (c[0] + clock * (1 + n % 3 * .35) + p * 14 + 35) % span - 35;
+      a *= mix(n % 2 ? .82 : .94, .9, wx.gloom) * mix(1, .8, night);
+      puff(x, c[1], c[2], C.cloud(cp, a, [204 - n % 3 * 14 - wx.rain * 34, 210 - n % 3 * 14 - wx.rain * 32, 218 - n % 3 * 14 - wx.rain * 30, dull * .9 * (1 - night)]));
+    });
+    if (night > 0 && wx.cover > .1) { // moonlight on the cloud tops, so night clouds read as clouds
+      g = ctx.createRadialGradient(moonX, moonY, 6, moonX, moonY, 90);
+      g.addColorStop(0, 'rgba(190,205,240,' + .2 * night * wx.cover + ')'); g.addColorStop(1, 'rgba(190,205,240,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, HORIZON);
     }
     ctx.restore();
 
     // hills
-    ctx.fillStyle = C.hill(p);
+    ctx.fillStyle = C.hill(cp, 1, grey(98, 110, 122));
     ctx.beginPath(); ctx.moveTo(0, HORIZON + .5); ctx.lineTo(0, 55); ctx.quadraticCurveTo(16, 50, 30, 55);
     ctx.quadraticCurveTo(44, 53, 56, 58); ctx.lineTo(74, HORIZON + .5); ctx.fill();
     ctx.beginPath(); ctx.moveTo(116, HORIZON + .5); ctx.quadraticCurveTo(136, 56, 150, 55); ctx.lineTo(168, 48);
@@ -157,14 +279,44 @@
 
     // water
     g = ctx.createLinearGradient(0, HORIZON, 0, H);
-    g.addColorStop(0, C.seaTop(p)); g.addColorStop(1, C.seaLow(p));
+    g.addColorStop(0, C.seaTop(cp, 1, grey(139, 151, 163))); g.addColorStop(1, C.seaLow(cp, 1, grey(82, 96, 111)));
     ctx.fillStyle = g; ctx.fillRect(0, HORIZON, W, H - HORIZON);
-    reflection(sunX, sunR * .95, C.sun, .7 * (1 - ramp(.5, .72, p)));
-    reflection(moonX, 12, C.moon, .6 * ramp(.7, .95, p));
+    reflection(sunX, sunR * .95, function (q, a) { return C.sun(cp, a); }, .7 * (1 - ramp(.5, .72, p)) * (1 - .8 * dull));
+    reflection(moonX, 12, C.moon, .6 * ramp(.7, .95, p) * (1 - .5 * wx.gloom));
+
+    if (wx.fog > .02) {
+      for (i = 0; i < 4; i++) {
+        var fy = 34 + i * 11, fx = Math.sin(clock * .3 + i * 1.7) * 16;
+        g = ctx.createLinearGradient(0, fy - 9, 0, fy + 9);
+        var fc = night > .5 ? '120,130,155,' : '236,240,244,';
+        g.addColorStop(0, 'rgba(' + fc + '0)'); g.addColorStop(.5, 'rgba(' + fc + wx.fog * mix(.72, .34, night) + ')'); g.addColorStop(1, 'rgba(' + fc + '0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(100 + fx, fy, 120, 9, 0, 0, 7); ctx.fill();
+      }
+    }
+    if (wx.rain > .02) {
+      ctx.strokeStyle = 'rgba(232,242,255,' + (.35 + .4 * wx.rain) + ')'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.beginPath();
+      for (i = 0; i < 26 * wx.rain; i++) {
+        var fall = (clock * (1.25 + i % 4 * .12) + i * .377) % 1, rx = (i * 47.3) % 214 - fall * 9, ry = 28 + fall * 62;
+        ctx.moveTo(rx, ry); ctx.lineTo(rx - 1.7, ry + 8);
+      }
+      ctx.stroke();
+    }
+    if (wx.snow > .02) {
+      ctx.fillStyle = 'rgba(255,255,255,' + .95 * wx.snow + ')';
+      for (i = 0; i < 24; i++) {
+        var sf = (clock * (.16 + i % 5 * .023) + i * .618 + i * i * .137) % 1;
+        ctx.beginPath(); ctx.arc((i * 47.3) % 200 + Math.sin(clock + i) * 4, 22 + sf * 70, 1.7 + i % 3 * .4, 0, 7); ctx.fill();
+      }
+    }
+    if (flash > 0) {
+      ctx.fillStyle = 'rgba(225,232,255,' + .28 * flash + ')'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(255,248,205,' + flash + ')'; ctx.lineWidth = 2.6; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(122, 26); ctx.lineTo(113, 41); ctx.lineTo(121, 41); ctx.lineTo(111, 59); ctx.stroke();
+    }
 
     // glass: soft shade under the top edge, bright lip at the bottom
     g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, 'rgba(10,14,28,.34)'); g.addColorStop(.16, 'rgba(10,14,28,0)');
+    g.addColorStop(0, 'rgba(10,14,28,.26)'); g.addColorStop(.16, 'rgba(10,14,28,0)');
     g.addColorStop(.9, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.2)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
@@ -172,19 +324,30 @@
   /* ---------- the loop only runs while something moves ---------- */
   function frame(now) {
     raf = 0;
-    var dt = Math.min(48, last ? now - last : 16); last = now;
+    var dt = Math.min(70, last ? now - last : 16); last = now;
     clock += dt / 1000;
     var goal = theme === 'light' ? 0 : 1;
     if (p !== goal) {
       p = goal > p ? Math.min(1, p + dt / DURATION) : Math.max(0, p - dt / DURATION);
-      if (p === 1) meteor = 0;
+      if (p === 1 && wx.cover < .7) meteor = 0;
       idleUntil = now + 900;
     }
+    var settling = false;
+    PARTS.forEach(function (k) {
+      var to = aim[k] || 0;
+      if (Math.abs(to - wx[k]) < .004) wx[k] = to;
+      else { wx[k] += (to - wx[k]) * Math.min(1, dt / 420); settling = true; }
+    });
+    if (flash > 0) flash = Math.max(0, flash - dt / 420);
     if (meteor >= 0) { meteor += dt / 850; if (meteor >= 1) meteor = -1; }
     draw();
-    if (p !== goal || meteor >= 0 || hovering || now < idleUntil) raf = requestAnimationFrame(frame);
+    if (p !== goal || meteor >= 0 || hovering || settling || flash > 0 || now < idleUntil) raf = requestAnimationFrame(frame);
+    else if (alive() && !slow) slow = setTimeout(function () { slow = 0; if (alive() && !raf) raf = requestAnimationFrame(frame); }, 45);
     else last = 0;
   }
+  // clouds, rain and snow keep moving, at a gentle rate and only while they can be seen
+  var slow = 0;
+  function alive() { return onScreen && !document.hidden && !calm.matches && (wx.cover > .1 || wx.rain || wx.snow || wx.fog); }
   function wake() { if (!raf && !calm.matches) { last = 0; raf = requestAnimationFrame(frame); } }
 
   /* ---------- switching ---------- */
@@ -228,6 +391,7 @@
     button.setAttribute('role', 'switch'); button.setAttribute('aria-label', 'Night mode');
     canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
     button.appendChild(canvas); ctx = canvas.getContext('2d');
+    locateSun(); useWeather(true);
     (nav.querySelector('.nav-in') || nav).appendChild(button);
     label(); size();
     button.addEventListener('click', flip);
@@ -236,11 +400,17 @@
     window.addEventListener('resize', size);
     window.addEventListener('storage', function (e) { if (e.key === KEY && stored() !== theme) settle(stored()); });
     window.addEventListener('pageshow', function (e) { if (e.persisted && stored() !== theme) settle(stored()); });
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; }).observe(button);
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; if (alive()) wake(); }).observe(button);
     // at night a shooting star crosses now and then
     setInterval(function () {
-      if (p === 1 && theme === 'dark' && onScreen && !document.hidden && !calm.matches && meteor < 0) { meteor = 0; wake(); }
+      if (p === 1 && theme === 'dark' && onScreen && !document.hidden && !calm.matches && meteor < 0 && wx.cover < .7) { meteor = 0; wake(); }
+      if (wx.storm > .5 && onScreen && !document.hidden && !calm.matches) { flash = 1; wake(); }
     }, 9000);
+    // the sun moves on every minute; the weather is asked again once it is ten minutes old
+    setInterval(function () { if (!document.hidden) { refresh(); askWeather(); } }, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { refresh(); askWeather(); } });
+    window.addEventListener('rk:weather', refresh);
+    wake(); askWeather();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();

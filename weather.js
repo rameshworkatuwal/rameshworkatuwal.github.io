@@ -235,6 +235,7 @@
     tickClock();
     el.hidden = false;
     el.classList.add('is-in');
+    try { window.dispatchEvent(new CustomEvent('rk:weather')); } catch (e) {} // the day/night switch shows the same sky
   }
 
   function fetchWeather(place) {
