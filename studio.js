@@ -86,6 +86,51 @@
     update();
   }
 
+  /* ---------- grouped menu items ---------- */
+  function menuGroups() {
+    var groups = qsa('body > nav .nm');
+    if (!groups.length) return;
+    function isBar(g) { return getComputedStyle(g.querySelector('.nm-sub')).position === 'absolute'; }
+    function set(g, open) {
+      g.classList.toggle('open', open);
+      g.querySelector('.nm-btn').setAttribute('aria-expanded', String(open));
+    }
+    function closeAll(except) { groups.forEach(function (g) { if (g !== except) set(g, false); }); }
+    groups.forEach(function (g) {
+      var btn = g.querySelector('.nm-btn'), timer = 0, mouse = false;
+      btn.addEventListener('click', function () {
+        // hovering already opened it for a mouse, so a click keeps it open; touch and keyboard toggle
+        var open = (mouse && isBar(g)) || !g.classList.contains('open');
+        mouse = false;
+        closeAll(g);
+        set(g, open);
+      });
+      btn.addEventListener('pointerdown', function (e) { mouse = e.pointerType === 'mouse'; });
+      g.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse' || !isBar(g)) return;
+        clearTimeout(timer);
+        closeAll(g);
+        set(g, true);
+      });
+      g.addEventListener('pointerleave', function (e) {
+        if (e.pointerType !== 'mouse' || !isBar(g)) return;
+        timer = setTimeout(function () { set(g, false); }, 160);
+      });
+      g.addEventListener('focusout', function (e) {
+        if (isBar(g) && e.relatedTarget && !g.contains(e.relatedTarget)) set(g, false);
+      });
+      g.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || !g.classList.contains('open')) return;
+        if (g.contains(document.activeElement)) btn.focus();
+        set(g, false);
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nm')) closeAll();
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) closeAll(); });
+  }
+
   /* ---------- editorial eyebrow above each page title ---------- */
   var EYEBROW = {
     'about.html': ['01', 'Who I am'],
@@ -301,6 +346,7 @@
     root.classList.add('st-ready');
     hygiene();
     scrollLayer();
+    menuGroups();
     palette();
     signature();
   });
