@@ -225,16 +225,14 @@ html body .gal-item:hover img{transform:scale(1.04)}
   html body .album-folder{min-height:210px}
 }
 
-/* ---------- portfolio: five category tabs on one row ---------- */
-/* There are five tabs (Video Editing, Photography, Videography, Gear,
-   AI Video) but the switch was built for four, so AI Video wrapped to a
-   second row and the sliding pill stretched over both. The pill is now
-   placed on the active tab by portfolio.html, so any column count works. */
-html body .portfolio-switch{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+/* ---------- portfolio: four category tabs on one row ---------- */
+/* The pill is placed on the active tab by portfolio.html, so any column
+   count works. */
+html body .portfolio-switch{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 html body .portfolio-switch .portfolio-tab{min-width:0}
 html body .portfolio-switch .portfolio-tab strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media (max-width:680px){
-  html body .portfolio-switch{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:2px}
+  html body .portfolio-switch{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:2px}
 }
 
 /* portfolio: play button on video cards.
