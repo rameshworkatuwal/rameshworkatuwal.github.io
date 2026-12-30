@@ -83,7 +83,8 @@
   }
   // S is the scene being worked on; each() runs through both
   function scene(nepal) {
-    return { nepal: nepal, sky: { sx: 100, sy: 28, low: 0, mx: 154, my: 33 }, aim: null, shift: nepal ? 96 : 0,
+    return { nepal: nepal, sky: { sx: 100, sy: 28, low: 0, mx: 154, my: 33 }, aim: null, drift: nepal ? 96 : 0, speed: 1,
+      land: nepal || zone === 'Asia/Kathmandu' ? 'peaks' : zone === 'Asia/Dubai' ? 'towers' : 'hills',
       wx: { cover: .3, gloom: 0, rain: 0, snow: 0, fog: 0, storm: 0 } };
   }
   var scenes = zone === 'Asia/Kathmandu' ? [scene(false)] : [scene(false), scene(true)], S = scenes[0];
@@ -125,12 +126,24 @@
     if (code >= 95) return 'storm';
     return code >= 61 && code <= 82 ? 'rain' : 'mainly';
   }
+  var WORDS = { clear: 'Clear', mainly: 'Fair', partly: 'Few clouds', cloudy: 'Overcast', fog: 'Fog', drizzle: 'Drizzle', rain: 'Rain', storm: 'Thunder', snow: 'Snow' };
+  // light, moderate and heavy rain or snow look it
+  function strength(code) {
+    return [51, 56, 61, 66, 71, 80, 85].indexOf(code) >= 0 ? .55 : [55, 57, 65, 67, 75, 82, 86, 96, 99].indexOf(code) >= 0 ? 1.35 : 1;
+  }
+  function aimFor(code) {
+    var k = KINDS[kind(code)], out = {};
+    PARTS.forEach(function (x) { out[x] = (k[x] || 0) * (x === 'rain' || x === 'snow' ? strength(code) : 1); });
+    return out;
+  }
   var PARTS = ['cover', 'gloom', 'rain', 'snow', 'fog', 'storm'];
   function useWeather(instant) {
     var saved = read(S.nepal ? NEPAL_KEY : DATA_KEY), cur = saved && saved.wx && saved.wx.current, here = S.nepal ? NEPAL : place();
     // an old report, or one for somewhere else, is worse than none
     if (!cur || typeof cur.weather_code !== 'number' || Date.now() - saved.at > 3 * 36e5 || !here || saved.lat !== here.lat || saved.lon !== here.lon) cur = null;
-    S.aim = cur ? KINDS[kind(cur.weather_code)] : KINDS.mainly;
+    S.aim = cur ? aimFor(cur.weather_code) : KINDS.mainly;
+    S.word = cur ? WORDS[kind(cur.weather_code)] : '';
+    S.speed = cur && cur.wind_speed_10m > 0 ? Math.min(4, .7 + cur.wind_speed_10m / 11) : 1; // clouds go as fast as the wind there
     S.temp = cur && typeof cur.temperature_2m === 'number' ? Math.round(cur.temperature_2m) + '°' : '';
     if (instant || calm.matches) PARTS.forEach(function (k) { S.wx[k] = S.aim[k] || 0; });
   }
@@ -222,6 +235,64 @@
   var CLOUDS = [[150, 25, 9, .1], [58, 40, 8, .4], [104, 21, 8, .5], [26, 24, 11, .75], [80, 22, 13, .8], [128, 27, 13, .85], [178, 26, 12, .75], [196, 38, 9, .9], [4, 38, 9, .9]];
   var flash = 0;
 
+  // each place has its own horizon: the Himalaya for Nepal, the skyline for Dubai, low hills elsewhere
+  var ROCK = track([[0, '#6b87a6'], [.2, '#80627c'], [.4, '#74283a'], [.62, '#42182a'], [.82, '#1b1424'], [1, '#12172c']]);
+  var SNOW = track([[0, '#ffffff'], [.2, '#ffdcc8'], [.4, '#ff9d6e'], [.62, '#b85a4c'], [.82, '#5a4c66'], [1, '#76839f']]);
+  var RANGE = [[0, 50], [16, 41], [27, 47], [44, 32], [58, 45], [68, 40], [86, 53], [102, 56], [118, 51], [134, 40], [142, 44], [160, 28], [176, 43], [186, 37], [200, 47]];
+  var PEAKS = [[16, 41, .5], [44, 32, 1], [68, 40, .55], [134, 40, .6], [160, 28, 1.15], [186, 37, .7]];
+  var TOWERS = [[14, 50, 6], [22, 46, 5], [60, 53, 6], [68, 49, 5], [75, 52, 7], [112, 50, 6], [120, 44, 6], [128, 48, 7], [137, 40, 5], [160, 42, 6], [168, 47, 7], [177, 43, 5], [184, 50, 8]];
+  function land(cp, night, dull, grey) {
+    var i;
+    if (S.land === 'peaks') {
+      ctx.fillStyle = ROCK(cp, 1, grey(120, 132, 146));
+      ctx.beginPath(); ctx.moveTo(0, HORIZON + .5);
+      RANGE.forEach(function (q) { ctx.lineTo(q[0], q[1]); });
+      ctx.lineTo(W, HORIZON + .5); ctx.fill();
+      ctx.fillStyle = SNOW(cp, 1, grey(226, 231, 237));
+      PEAKS.forEach(function (q) {
+        var x = q[0], y = q[1], k = q[2];
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 7 * k, y + 7.5 * k); ctx.lineTo(x + 3 * k, y + 6 * k); ctx.lineTo(x + 1 * k, y + 10 * k);
+        ctx.lineTo(x - 2.5 * k, y + 6.2 * k); ctx.lineTo(x - 7 * k, y + 8 * k); ctx.fill();
+      });
+      ctx.fillStyle = C.hill(cp, 1, grey(98, 110, 122));
+      ctx.beginPath(); ctx.moveTo(0, HORIZON + .5); ctx.lineTo(0, 56); ctx.quadraticCurveTo(30, 53, 62, 58); ctx.quadraticCurveTo(100, 62, 130, 58);
+      ctx.quadraticCurveTo(168, 53, 200, 57); ctx.lineTo(200, HORIZON + .5); ctx.fill();
+      return;
+    }
+    if (S.land === 'towers') {
+      ctx.fillStyle = C.hill(cp, 1, grey(98, 110, 122));
+      ctx.fillRect(0, 58.5, W, HORIZON - 58);
+      TOWERS.forEach(function (q) { ctx.fillRect(q[0], q[1], q[2], HORIZON + .5 - q[1]); });
+      // Burj Khalifa, in steps up to the needle
+      ctx.beginPath(); ctx.moveTo(143.5, HORIZON); ctx.lineTo(144.5, 47); ctx.lineTo(146, 46); ctx.lineTo(146.6, 34); ctx.lineTo(148, 33); ctx.lineTo(149, 15);
+      ctx.lineTo(150, 33); ctx.lineTo(151.4, 34); ctx.lineTo(152, 46); ctx.lineTo(153.5, 47); ctx.lineTo(154.5, HORIZON); ctx.fill();
+      // Burj Al Arab, the sail
+      ctx.beginPath(); ctx.moveTo(38, HORIZON); ctx.lineTo(38, 32); ctx.quadraticCurveTo(51, 43, 50, HORIZON); ctx.fill();
+      if (night > 0) { // lit windows
+        ctx.fillStyle = 'rgba(255,214,130,' + .85 * night + ')';
+        TOWERS.forEach(function (q, n) { for (i = 0; i < 3; i++) if ((n + i) % 3) ctx.fillRect(q[0] + 1.3 + (n + i) % 2 * 2, q[1] + 2.5 + i * 4, 1.4, 1.4); });
+        for (i = 0; i < 5; i++) ctx.fillRect(148.3, 34 + i * 5, 1.4, 1.6);
+        for (i = 0; i < 4; i++) ctx.fillRect(40.5 + i % 2 * 3, 42 + i * 4, 1.4, 1.4);
+      }
+      return;
+    }
+    ctx.fillStyle = C.hill(cp, 1, grey(98, 110, 122));
+    ctx.beginPath(); ctx.moveTo(0, HORIZON + .5); ctx.lineTo(0, 55); ctx.quadraticCurveTo(16, 50, 30, 55);
+    ctx.quadraticCurveTo(44, 53, 56, 58); ctx.lineTo(74, HORIZON + .5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(116, HORIZON + .5); ctx.quadraticCurveTo(136, 56, 150, 55); ctx.lineTo(168, 48);
+    ctx.quadraticCurveTo(182, 53, 200, 55); ctx.lineTo(200, HORIZON + .5); ctx.fill();
+  }
+  // a few birds cross a fair sky by day
+  function birds(cp, night) {
+    var a = (1 - ramp(.1, .3, p)) * (1 - clamp(S.wx.cover * 1.6 - .5));
+    if (a <= .02 || calm.matches) return;
+    ctx.strokeStyle = C.hill(cp, .85 * a); ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+    for (var i = 0; i < 3; i++) {
+      var x = (S.drift * 4.2 + i * 13 + i * i * 3) % 330 - 40, y = 17 + i * 5 % 9 + Math.sin(clock * .8 + i) * 2, f = 2.4 * Math.sin(clock * 7 + i * 1.7);
+      ctx.beginPath(); ctx.moveTo(x - 4.6, y - f); ctx.quadraticCurveTo(x - 2, y - 1.6, x, y); ctx.quadraticCurveTo(x + 2, y - 1.6, x + 4.6, y - f); ctx.stroke();
+    }
+  }
+
   function draw() {
     var canvas = S.canvas, sky = S.sky, wx = S.wx;
     if (!canvas || !canvas.width) return;
@@ -267,7 +338,7 @@
       if (rays > .02) {
         ctx.strokeStyle = C.sun(cp, rays); ctx.lineWidth = 3; ctx.lineCap = 'round';
         for (i = 0; i < 8; i++) {
-          var an = i * Math.PI / 4 + p * 3 + clock * .12, r1 = sunR + 5, r2 = sunR + 5 + 5.5 * rays;
+          var an = i * Math.PI / 4 + p * 3 + clock * .22, r1 = sunR + 5, r2 = sunR + 5 + (4.6 + 1.6 * Math.sin(clock * 2.2 + i * Math.PI)) * rays;
           ctx.beginPath(); ctx.moveTo(sunX + Math.cos(an) * r1, sunY + Math.sin(an) * r1);
           ctx.lineTo(sunX + Math.cos(an) * r2, sunY + Math.sin(an) * r2); ctx.stroke();
         }
@@ -288,7 +359,7 @@
     CLOUDS.forEach(function (c, n) {
       var a = clamp((wx.cover - c[3]) / .12 + .5) * (wx.cover > c[3] ? 1 : 0);
       if (a <= 0) return;
-      var span = W + 70, x = (c[0] + S.shift + clock * (1 + n % 3 * .35) + p * 14 + 35) % span - 35;
+      var span = W + 70, x = (c[0] + S.drift * (1 + n % 3 * .35) + p * 14 + 35) % span - 35;
       a *= mix(n % 2 ? .82 : .94, .9, wx.gloom) * mix(1, .8, night);
       puff(x, c[1], c[2], C.cloud(cp, a, [204 - n % 3 * 14 - wx.rain * 34, 210 - n % 3 * 14 - wx.rain * 32, 218 - n % 3 * 14 - wx.rain * 30, dull * .9 * (1 - night)]));
     });
@@ -299,12 +370,8 @@
     }
     ctx.restore();
 
-    // hills
-    ctx.fillStyle = C.hill(cp, 1, grey(98, 110, 122));
-    ctx.beginPath(); ctx.moveTo(0, HORIZON + .5); ctx.lineTo(0, 55); ctx.quadraticCurveTo(16, 50, 30, 55);
-    ctx.quadraticCurveTo(44, 53, 56, 58); ctx.lineTo(74, HORIZON + .5); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(116, HORIZON + .5); ctx.quadraticCurveTo(136, 56, 150, 55); ctx.lineTo(168, 48);
-    ctx.quadraticCurveTo(182, 53, 200, 55); ctx.lineTo(200, HORIZON + .5); ctx.fill();
+    birds(cp, night);
+    land(cp, night, dull, grey);
 
     // water
     g = ctx.createLinearGradient(0, HORIZON, 0, H);
@@ -323,7 +390,7 @@
       }
     }
     if (wx.rain > .02) {
-      ctx.strokeStyle = 'rgba(232,242,255,' + (.35 + .4 * wx.rain) + ')'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.beginPath();
+      ctx.strokeStyle = 'rgba(232,242,255,' + Math.min(.85, .4 + .4 * wx.rain) + ')'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.beginPath();
       for (i = 0; i < 26 * wx.rain; i++) {
         var fall = (clock * (1.25 + i % 4 * .12) + i * .377) % 1, rx = (i * 47.3) % 214 - fall * 9, ry = 28 + fall * 62;
         ctx.moveTo(rx, ry); ctx.lineTo(rx - 1.7, ry + 8);
@@ -331,8 +398,8 @@
       ctx.stroke();
     }
     if (wx.snow > .02) {
-      ctx.fillStyle = 'rgba(255,255,255,' + .95 * wx.snow + ')';
-      for (i = 0; i < 24; i++) {
+      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(.95, 1.8 * wx.snow) + ')';
+      for (i = 0; i < 22 * wx.snow; i++) {
         var sf = (clock * (.16 + i % 5 * .023) + i * .618 + i * i * .137) % 1;
         ctx.beginPath(); ctx.arc((i * 47.3) % 200 + Math.sin(clock + i) * 4, 22 + sf * 70, 1.7 + i % 3 * .4, 0, 7); ctx.fill();
       }
@@ -362,6 +429,7 @@
       idleUntil = now + 900;
     }
     var settling = false;
+    each(function () { S.drift += dt / 1000 * S.speed * 1.6; });
     each(function () { PARTS.forEach(function (k) {
       var to = S.aim[k] || 0, wx = S.wx;
       if (Math.abs(to - wx[k]) < .004) wx[k] = to;
@@ -374,9 +442,9 @@
     else if (alive() && !slow) slow = setTimeout(function () { slow = 0; if (alive() && !raf) raf = requestAnimationFrame(frame); }, 45);
     else last = 0;
   }
-  // clouds, rain and snow keep moving, at a gentle rate and only while they can be seen
+  // rays, water, birds, clouds, rain and snow keep moving, at a gentle rate and only while they can be seen
   var slow = 0;
-  function alive() { return onScreen && !document.hidden && !calm.matches && some(function (x) { var w = x.wx; return w.cover > .1 || w.rain || w.snow || w.fog; }); }
+  function alive() { return onScreen && !document.hidden && !calm.matches; }
   function open() { return some(function (x) { return x.wx.cover < .7; }); }
   function wake() { if (!raf && !calm.matches) { last = 0; raf = requestAnimationFrame(frame); } }
 
@@ -428,6 +496,7 @@
     each(function () {
       if (put(S.name, S.nepal ? 'Nepal' : (here && here.city) || zoneCity || 'Here')) moved = true;
       if (put(S.deg, S.temp || '')) moved = true;
+      if (put(S.word_, S.word || '')) moved = true;
     });
     tick();
     // the weather card (weather.js) opens under the visitor's half
@@ -479,8 +548,9 @@
       S.ctx = S.canvas.getContext('2d'); b.appendChild(S.canvas);
       S.info = document.createElement(S.nepal ? 'span' : 'button'); S.info.className = 'dn-info';
       if (!S.nepal) { S.info.type = 'button'; S.info.title = 'Weather'; S.info.disabled = true; S.info.addEventListener('click', openCard); }
-      ['deg', 'name', 'hm', 'sec'].forEach(function (k) {
-        S[k] = document.createElement('span'); S[k].className = 'dn-' + k; S.info.appendChild(S[k]);
+      [['name', 'hm', 'sec'], ['deg', 'word_']].forEach(function (names) { // who and when, over what it is like there
+        var line = document.createElement('span'); line.className = 'dn-line'; S.info.appendChild(line);
+        names.forEach(function (k) { S[k] = document.createElement('span'); S[k].className = 'dn-' + k.replace('_', ''); line.appendChild(S[k]); });
       });
       part.appendChild(b); part.appendChild(S.info); bar.appendChild(part);
       locateSun(); useWeather(true);
