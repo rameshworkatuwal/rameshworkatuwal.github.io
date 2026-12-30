@@ -22,11 +22,17 @@ html:not([data-theme="light"]) #themeToggle.dn{
 
 /* the menu is full: drop the keyboard hint before anything gets squeezed */
 @media (max-width:1280px){nav .st-kbd{display:none}}
-@media (min-width:1041px) and (max-width:1280px){
+/* inner pages also carry the weather pill, so they need room sooner */
+@media (min-width:1201px) and (max-width:1700px){
   nav > .nav-links{gap:0}
   nav > .nav-links a{padding:.4rem .5rem;white-space:nowrap}
 }
-@media (max-width:1040px){
+@media (max-width:1500px){nav > .st-kbd{display:none}}
+@media (max-width:1400px){
+  nav .wx .wx-nepal-dot,nav .wx .wx-nepal-label,nav .wx .wx-nepal-time{display:none}
+}
+@media (max-width:1260px){nav .wx .wx-city,nav .wx .wx-dot{display:none}}
+@media (max-width:1200px){
   nav > #themeToggle.dn{order:2;margin-left:auto;margin-right:.7rem}
   nav > .nav-toggle{order:3}
 }
@@ -52,7 +58,7 @@ html.dn-switch::view-transition-group(dn-toggle){animation:none}
 @keyframes dn-in{from{opacity:0}to{opacity:1}}
 
 /* ---------- light-mode gaps found while checking every page ---------- */
-@media (max-width:1040px){
+@media (max-width:1200px){
   html[data-theme="light"] body > nav .nav-links{background:rgba(255,255,255,.985);box-shadow:0 24px 40px -24px rgba(30,60,110,.35)}
 }
 html[data-theme="light"] .wtile figcaption{color:#fff}

@@ -1437,7 +1437,7 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1200px) {
   nav { padding: .9rem 5%; }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .nav-links {
