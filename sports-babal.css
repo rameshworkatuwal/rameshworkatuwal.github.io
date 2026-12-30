@@ -96,7 +96,7 @@ html[data-theme="light"] .sports-world-page::after{ mix-blend-mode:multiply; opa
   font-family:'Plus Jakarta Sans',sans-serif; color:#aeb9cf; font-size:1rem;
   margin:1rem 0 0; max-width:46ch; line-height:1.6;
 }
-html[data-theme="light"] .sw-sub-babal{ color:#51607a; }
+html[data-theme="light"] .sw-sub-babal{ color:#c3cee4; } /* the banner stays dark in both themes */
 /* glowing orb, top-right */
 .sw-orb-babal{
   position:absolute; top:-30%; right:4%; width:min(320px,34vw); aspect-ratio:1;

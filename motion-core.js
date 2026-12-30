@@ -510,7 +510,7 @@ body.rk-page-leave{opacity:.88;transition:opacity .16s ease}
   }
 
   function setupButtons() {
-    qsa('a.btn,button:not(.nav-toggle):not(.lb-nav):not(.lb-x),[data-magnet],[data-magnetic]').forEach(function (button) {
+    qsa('a.btn,button:not(.nav-toggle):not(.dn):not(.lb-nav):not(.lb-x),[data-magnet],[data-magnetic]').forEach(function (button) {
       if (button.closest('.lb,.tiktok-modal,.reel-modal')) return;
       button.classList.add('rk-magnet');
     });

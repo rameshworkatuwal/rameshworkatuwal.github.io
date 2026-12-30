@@ -49,6 +49,7 @@ body{font-optical-sizing:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-s
 html.st-ready body > nav{transition:transform .5s var(--st-ease),background .4s,box-shadow .4s,padding .4s var(--st-ease)}
 html.st-ready body > nav.st-hide{transform:translateY(-110%)}
 html body > nav.st-scrolled{box-shadow:0 18px 50px -24px rgba(0,0,0,.75)}
+html[data-theme="light"] body > nav,html[data-theme="light"] body > nav.st-scrolled{box-shadow:0 14px 36px -24px rgba(30,60,110,.35)}
 
 /* search chip */
 .st-kbd{display:inline-flex;align-items:center;gap:.45rem;margin-left:.6rem;padding:.42rem .65rem .42rem .55rem;
