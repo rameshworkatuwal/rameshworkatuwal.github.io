@@ -3,7 +3,7 @@
   'use strict';
   function loadCore(){
     var s=document.createElement('script');
-    s.src='motion-core.js?v=20260820-cleanup';
+    s.src='motion-core.js?v=20261230';
     s.defer=true;
     document.head.appendChild(s);
   }
