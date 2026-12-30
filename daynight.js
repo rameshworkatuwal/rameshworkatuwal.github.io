@@ -5,11 +5,13 @@
    click half way simply turns the sun around. The choice is kept in
    localStorage (rk_theme) and shared by every page and open tab.
 
-   The scene is also true to the visitor: the sun (or moon) stands
-   where it is in their sky right now, worked out from their clock and
-   place, and clouds, rain, snow or fog follow the current weather.
-   Place and weather share weather.js's saved copy, so no page asks
-   twice. With no network the time still works and the sky is fair.
+   There are two scenes side by side, each with its own clock: the
+   visitor's place and Nepal (just one for visitors in Nepal). In each
+   the sun or moon stands where it is in that sky right now, and clouds,
+   rain, snow or fog follow the weather there. Clicking either flips the
+   theme. The visitor's place and weather share weather.js's saved copy,
+   so no page asks twice. With no network the clocks and sun still work
+   and the sky is fair.
    ============================================================ */
 (function () {
   'use strict';
@@ -69,13 +71,26 @@
   var FRESH = 10 * 60 * 1000;
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  zone = { 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Rangoon': 'Asia/Yangon', 'Europe/Kiev': 'Europe/Kyiv' }[zone] || zone;
+  var zoneCity = zone.indexOf('/') > 0 && !/^Etc/.test(zone) ? zone.split('/').pop().replace(/_/g, ' ') : '';
+  var NEPAL = { lat: 27.7172, lon: 85.324 }, NEPAL_KEY = 'rk_wx_nepal_v1';
   function place() {
     var s = read(PLACE_KEY);
-    return s && isFinite(s.lat) && isFinite(s.lon) && s.lat !== null && s.lon !== null ? s : null;
+    // a place saved before the visitor travelled to another time zone no longer counts
+    return s && isFinite(s.lat) && isFinite(s.lon) && s.lat !== null && s.lon !== null && (!s.timezone || !zone || s.timezone === zone) ? s : null;
   }
-  var sky = { sx: 100, sy: 28, low: 0, mx: 154, my: 33 };
+  // S is the scene being worked on; each() runs through both
+  function scene(nepal) {
+    return { nepal: nepal, sky: { sx: 100, sy: 28, low: 0, mx: 154, my: 33 }, aim: null, shift: nepal ? 96 : 0,
+      wx: { cover: .3, gloom: 0, rain: 0, snow: 0, fog: 0, storm: 0 } };
+  }
+  var scenes = zone === 'Asia/Kathmandu' ? [scene(false)] : [scene(false), scene(true)], S = scenes[0];
+  function each(fn) { scenes.forEach(function (x) { S = x; fn(x); }); }
+  function some(fn) { return scenes.some(fn); }
   function locateSun() {
-    var here = place(), now = new Date(), rad = Math.PI / 180;
+    var here = S.nepal ? NEPAL : place(), sky = S.sky, now = new Date(), rad = Math.PI / 180;
     // no place yet: the clock's offset gives the longitude, a mild latitude does the rest
     var lat = (here ? +here.lat : 25) * rad, lon = here ? +here.lon : -now.getTimezoneOffset() / 4;
     var d = now.getTime() / 864e5 - 10957.5;
@@ -111,39 +126,49 @@
     return code >= 61 && code <= 82 ? 'rain' : 'mainly';
   }
   var PARTS = ['cover', 'gloom', 'rain', 'snow', 'fog', 'storm'];
-  var wx = { cover: .3, gloom: 0, rain: 0, snow: 0, fog: 0, storm: 0 }, aim = KINDS.mainly;
   function useWeather(instant) {
-    var saved = read(DATA_KEY), cur = saved && saved.wx && saved.wx.current;
-    // an old report is worse than none
-    aim = cur && typeof cur.weather_code === 'number' && Date.now() - saved.at < 3 * 36e5 ? KINDS[kind(cur.weather_code)] : KINDS.mainly;
-    if (instant || calm.matches) PARTS.forEach(function (k) { wx[k] = aim[k] || 0; });
+    var saved = read(S.nepal ? NEPAL_KEY : DATA_KEY), cur = saved && saved.wx && saved.wx.current, here = S.nepal ? NEPAL : place();
+    // an old report, or one for somewhere else, is worse than none
+    if (!cur || typeof cur.weather_code !== 'number' || Date.now() - saved.at > 3 * 36e5 || !here || saved.lat !== here.lat || saved.lon !== here.lon) cur = null;
+    S.aim = cur ? KINDS[kind(cur.weather_code)] : KINDS.mainly;
+    S.temp = cur && typeof cur.temperature_2m === 'number' ? Math.round(cur.temperature_2m) + '°' : '';
+    if (instant || calm.matches) PARTS.forEach(function (k) { S.wx[k] = S.aim[k] || 0; });
   }
   function json(url) {
     return fetch(url, { mode: 'cors' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
-  var asking = false;
+  function report(at, key) {
+    return json('https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(at.lat) + '&longitude=' + encodeURIComponent(at.lon) +
+      '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m' +
+      '&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto').then(function (data) {
+      write(key, { at: Date.now(), lat: at.lat, lon: at.lon, wx: data });
+      refresh();
+    });
+  }
+  function fresh(at, key) {
+    var saved = read(key);
+    return at && saved && saved.wx && saved.lat === at.lat && saved.lon === at.lon && Date.now() - saved.at < FRESH;
+  }
+  var asking = {};
+  function ask(key, work) {
+    if (asking[key]) return;
+    asking[key] = true;
+    work().catch(function () {}).then(function () { asking[key] = false; });
+  }
   function askWeather() {
-    // pages with the weather pill already load it; this covers the others
-    if (asking || document.hidden || !window.fetch || document.querySelector('script[src^="weather.js"]')) return;
-    var here = place(), saved = read(DATA_KEY);
-    if (here && saved && saved.wx && saved.lat === here.lat && saved.lon === here.lon && Date.now() - saved.at < FRESH) return;
-    asking = true;
-    (here ? Promise.resolve(here) : findPlace()).then(function (at) {
-      return json('https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(at.lat) + '&longitude=' + encodeURIComponent(at.lon) +
-        '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m' +
-        '&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto').then(function (data) {
-        write(DATA_KEY, { at: Date.now(), lat: at.lat, lon: at.lon, wx: data });
-        refresh();
-      });
-    }).catch(function () {}).then(function () { asking = false; });
+    if (document.hidden || !window.fetch) return;
+    if (scenes.length > 1 && !fresh(NEPAL, NEPAL_KEY)) ask(NEPAL_KEY, function () { return report(NEPAL, NEPAL_KEY); });
+    // pages with the weather card already load the visitor's own weather; this covers the others
+    if (document.querySelector('script[src^="weather.js"]') || fresh(place(), DATA_KEY)) return;
+    ask(DATA_KEY, function () {
+      var here = place();
+      return (here ? Promise.resolve(here) : findPlace()).then(function (at) { return report(at, DATA_KEY); });
+    });
   }
   // the time zone's own city: close enough for clouds, and no permission popup
   function findPlace() {
-    var zone = '';
-    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    zone = { 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Rangoon': 'Asia/Yangon', 'Europe/Kiev': 'Europe/Kyiv' }[zone] || zone;
-    if (zone.indexOf('/') < 0 || /^Etc/.test(zone)) return Promise.reject(new Error('no city'));
-    var city = zone.split('/').pop().replace(/_/g, ' ');
+    if (!zoneCity) return Promise.reject(new Error('no city'));
+    var city = zoneCity;
     return json('https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name=' + encodeURIComponent(city)).then(function (r) {
       var list = (r && r.results) || [];
       if (!list.length) throw new Error('no city');
@@ -153,18 +178,20 @@
       return at;
     });
   }
-  function refresh() { locateSun(); useWeather(false); draw(); wake(); }
+  function refresh() { each(function () { locateSun(); useWeather(false); draw(); }); words(); wake(); }
 
-  var canvas, ctx, button;
+  var ctx, bar, button;
   var p = theme === 'light' ? 0 : 1;
   var clock = 0, last = 0, raf = 0, idleUntil = 0, meteor = -1, hovering = false, onScreen = true;
 
   function size() {
     var r = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
-    var w = Math.round(button.offsetWidth * r), h = Math.round(button.offsetHeight * r);
-    if (!w || !h) return;
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    draw();
+    each(function () {
+      var w = Math.round(S.button.offsetWidth * r), h = Math.round(S.button.offsetHeight * r), c = S.canvas;
+      if (!w || !h) return;
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      draw();
+    });
   }
 
   function glow(x, y, r, colorAt, a) {
@@ -196,7 +223,9 @@
   var flash = 0;
 
   function draw() {
-    if (!ctx || !canvas.width) return;
+    var canvas = S.canvas, sky = S.sky, wx = S.wx;
+    if (!canvas || !canvas.width) return;
+    ctx = S.ctx;
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
     // a low sun borrows the first colours of the sunset; grey weather mutes them, the sunset show stays warm
     var cp = p + .2 * sky.low * (1 - wx.gloom * .6) * (1 - ramp(0, .3, p));
@@ -259,7 +288,7 @@
     CLOUDS.forEach(function (c, n) {
       var a = clamp((wx.cover - c[3]) / .12 + .5) * (wx.cover > c[3] ? 1 : 0);
       if (a <= 0) return;
-      var span = W + 70, x = (c[0] + clock * (1 + n % 3 * .35) + p * 14 + 35) % span - 35;
+      var span = W + 70, x = (c[0] + S.shift + clock * (1 + n % 3 * .35) + p * 14 + 35) % span - 35;
       a *= mix(n % 2 ? .82 : .94, .9, wx.gloom) * mix(1, .8, night);
       puff(x, c[1], c[2], C.cloud(cp, a, [204 - n % 3 * 14 - wx.rain * 34, 210 - n % 3 * 14 - wx.rain * 32, 218 - n % 3 * 14 - wx.rain * 30, dull * .9 * (1 - night)]));
     });
@@ -308,7 +337,7 @@
         ctx.beginPath(); ctx.arc((i * 47.3) % 200 + Math.sin(clock + i) * 4, 22 + sf * 70, 1.7 + i % 3 * .4, 0, 7); ctx.fill();
       }
     }
-    if (flash > 0) {
+    if (flash > 0 && wx.storm > .5) {
       ctx.fillStyle = 'rgba(225,232,255,' + .28 * flash + ')'; ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = 'rgba(255,248,205,' + flash + ')'; ctx.lineWidth = 2.6; ctx.lineJoin = 'round';
       ctx.beginPath(); ctx.moveTo(122, 26); ctx.lineTo(113, 41); ctx.lineTo(121, 41); ctx.lineTo(111, 59); ctx.stroke();
@@ -329,34 +358,35 @@
     var goal = theme === 'light' ? 0 : 1;
     if (p !== goal) {
       p = goal > p ? Math.min(1, p + dt / DURATION) : Math.max(0, p - dt / DURATION);
-      if (p === 1 && wx.cover < .7) meteor = 0;
+      if (p === 1 && open()) meteor = 0;
       idleUntil = now + 900;
     }
     var settling = false;
-    PARTS.forEach(function (k) {
-      var to = aim[k] || 0;
+    each(function () { PARTS.forEach(function (k) {
+      var to = S.aim[k] || 0, wx = S.wx;
       if (Math.abs(to - wx[k]) < .004) wx[k] = to;
       else { wx[k] += (to - wx[k]) * Math.min(1, dt / 420); settling = true; }
-    });
+    }); });
     if (flash > 0) flash = Math.max(0, flash - dt / 420);
     if (meteor >= 0) { meteor += dt / 850; if (meteor >= 1) meteor = -1; }
-    draw();
+    each(draw);
     if (p !== goal || meteor >= 0 || hovering || settling || flash > 0 || now < idleUntil) raf = requestAnimationFrame(frame);
     else if (alive() && !slow) slow = setTimeout(function () { slow = 0; if (alive() && !raf) raf = requestAnimationFrame(frame); }, 45);
     else last = 0;
   }
   // clouds, rain and snow keep moving, at a gentle rate and only while they can be seen
   var slow = 0;
-  function alive() { return onScreen && !document.hidden && !calm.matches && (wx.cover > .1 || wx.rain || wx.snow || wx.fog); }
+  function alive() { return onScreen && !document.hidden && !calm.matches && some(function (x) { var w = x.wx; return w.cover > .1 || w.rain || w.snow || w.fog; }); }
+  function open() { return some(function (x) { return x.wx.cover < .7; }); }
   function wake() { if (!raf && !calm.matches) { last = 0; raf = requestAnimationFrame(frame); } }
 
   /* ---------- switching ---------- */
   function label() {
     button.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
-    button.title = theme === 'dark' ? 'Switch to day' : 'Switch to night';
+    each(function () { S.button.title = theme === 'dark' ? 'Switch to day' : 'Switch to night'; });
   }
   function settle(t) { // no show: other tab, back button, reduced motion
-    theme = t; apply(t); label(); p = t === 'light' ? 0 : 1; meteor = -1; draw();
+    theme = t; apply(t); label(); p = t === 'light' ? 0 : 1; meteor = -1; each(draw);
   }
   function dusk() {
     if (!document.body.animate) return;
@@ -383,28 +413,94 @@
     vt.finished.catch(function () {}).then(function () { if (mine === turn) root.classList.remove('dn-switch'); });
   }
 
+  /* ---------- the words beside each scene ---------- */
+  function two(n) { return n < 10 ? '0' + n : '' + n; }
+  function put(node, text) { if (node.textContent !== text) { node.textContent = text; return true; } return false; }
+  function tick() {
+    var now = new Date(), np = new Date(now.getTime() + 345 * 6e4); // Nepal is UTC+5:45 all year
+    each(function () {
+      put(S.hm, S.nepal ? two(np.getUTCHours()) + ':' + two(np.getUTCMinutes()) : two(now.getHours()) + ':' + two(now.getMinutes()));
+      put(S.sec, ':' + two(now.getSeconds()));
+    });
+  }
+  function words() {
+    var here = place(), moved = false;
+    each(function () {
+      if (put(S.name, S.nepal ? 'Nepal' : (here && here.city) || zoneCity || 'Here')) moved = true;
+      if (put(S.deg, S.temp || '')) moved = true;
+    });
+    tick();
+    // the weather card (weather.js) opens under the visitor's half
+    var card = document.querySelector('nav .wx');
+    if (card && card.parentNode !== bar) bar.appendChild(card);
+    S = scenes[0]; S.info.disabled = !card || card.hidden;
+    if (moved) fit();
+  }
+  // give up detail step by step until the menu row fits, whatever the city is called
+  function fit() {
+    var row = bar.parentNode, cs = getComputedStyle(row), kids = row.children;
+    var room = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    function need() {
+      var sum = 0;
+      for (var i = 0; i < kids.length; i++) {
+        var k = getComputedStyle(kids[i]);
+        if (k.display === 'none' || k.position === 'absolute' || k.position === 'fixed') continue;
+        sum += kids[i].offsetWidth + 14;
+      }
+      return sum;
+    }
+    for (var step = 0; step <= 4; step++) {
+      row.setAttribute('data-sky', step);
+      if (need() <= room) break;
+    }
+    if (step > 4) row.setAttribute('data-sky', 4);
+    size();
+  }
+
+  function openCard(e) {
+    var pill = bar.querySelector('.wx-pill');
+    if (!pill) return;
+    e.stopPropagation(); // weather.js closes the card on any click outside it
+    pill.click();
+  }
+
   function build() {
     var nav = document.querySelector('body > nav') || document.querySelector('nav');
     if (!nav || document.getElementById('themeToggle')) return;
-    button = document.createElement('button');
-    button.type = 'button'; button.id = 'themeToggle'; button.className = 'dn';
-    button.setAttribute('role', 'switch'); button.setAttribute('aria-label', 'Night mode');
-    canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
-    button.appendChild(canvas); ctx = canvas.getContext('2d');
-    locateSun(); useWeather(true);
-    (nav.querySelector('.nav-in') || nav).appendChild(button);
-    label(); size();
-    button.addEventListener('click', flip);
-    button.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; wake(); } });
-    button.addEventListener('pointerleave', function () { hovering = false; });
-    window.addEventListener('resize', size);
+    var row = nav.querySelector('.nav-in') || nav, logo = row.querySelector('.nav-logo, .logo');
+    bar = document.createElement('div'); bar.className = 'dn-bar';
+    each(function () {
+      var part = document.createElement('div'), b = document.createElement('button');
+      part.className = 'dn-part';
+      b.type = 'button'; b.className = 'dn';
+      if (S.nepal) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); } // same switch: one stop is enough for keyboards
+      else { b.id = 'themeToggle'; b.setAttribute('role', 'switch'); b.setAttribute('aria-label', 'Night mode'); button = b; }
+      S.button = b; S.canvas = document.createElement('canvas'); S.canvas.setAttribute('aria-hidden', 'true');
+      S.ctx = S.canvas.getContext('2d'); b.appendChild(S.canvas);
+      S.info = document.createElement(S.nepal ? 'span' : 'button'); S.info.className = 'dn-info';
+      if (!S.nepal) { S.info.type = 'button'; S.info.title = 'Weather'; S.info.disabled = true; S.info.addEventListener('click', openCard); }
+      ['deg', 'name', 'hm', 'sec'].forEach(function (k) {
+        S[k] = document.createElement('span'); S[k].className = 'dn-' + k; S.info.appendChild(S[k]);
+      });
+      part.appendChild(b); part.appendChild(S.info); bar.appendChild(part);
+      locateSun(); useWeather(true);
+      b.addEventListener('click', flip);
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; wake(); } });
+      b.addEventListener('pointerleave', function () { hovering = false; });
+    });
+    row.insertBefore(bar, logo ? logo.nextSibling : row.firstChild);
+    label(); words(); fit();
+    setInterval(function () { if (!document.hidden && onScreen) tick(); }, 1000);
+    window.addEventListener('load', fit); // the menu gains its search chip and ☰ button after us
+    setTimeout(fit, 700);
+    window.addEventListener('resize', fit);
     window.addEventListener('storage', function (e) { if (e.key === KEY && stored() !== theme) settle(stored()); });
     window.addEventListener('pageshow', function (e) { if (e.persisted && stored() !== theme) settle(stored()); });
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; if (alive()) wake(); }).observe(button);
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; if (alive()) wake(); }).observe(bar);
     // at night a shooting star crosses now and then
     setInterval(function () {
-      if (p === 1 && theme === 'dark' && onScreen && !document.hidden && !calm.matches && meteor < 0 && wx.cover < .7) { meteor = 0; wake(); }
-      if (wx.storm > .5 && onScreen && !document.hidden && !calm.matches) { flash = 1; wake(); }
+      if (p === 1 && theme === 'dark' && onScreen && !document.hidden && !calm.matches && meteor < 0 && open()) { meteor = 0; wake(); }
+      if (some(function (x) { return x.wx.storm > .5; }) && onScreen && !document.hidden && !calm.matches) { flash = 1; wake(); }
     }, 9000);
     // the sun moves on every minute; the weather is asked again once it is ten minutes old
     setInterval(function () { if (!document.hidden) { refresh(); askWeather(); } }, 60000);

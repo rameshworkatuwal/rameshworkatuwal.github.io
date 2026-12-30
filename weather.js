@@ -294,7 +294,7 @@
 
   function start() {
     var saved = read(PLACE_KEY);
-    var first = saved && isFinite(saved.lat) ? Promise.resolve(saved) : placeFromZone();
+    var first = saved && isFinite(saved.lat) && (!saved.timezone || saved.timezone === zoneNow()) ? Promise.resolve(saved) : placeFromZone();
     first.then(function (place) {
       write(PLACE_KEY, place);
       return load(place, true);

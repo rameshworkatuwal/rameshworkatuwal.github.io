@@ -1,51 +1,79 @@
 /* ============================================================
-   daynight.css — the day/night switch in the top menu and the
+   daynight.css — the two-sky day/night switch in the top menu and the
    page-wide fade through dusk (pairs with daynight.js).
    ============================================================ */
-#themeToggle.dn{
-  position:relative;flex:none;display:block;width:82px;height:38px;margin:0 0 0 .9rem;padding:0;
-  border:0;border-radius:999px;background:#7d93ab;cursor:pointer;
+.dn-bar{
+  position:relative;flex:none;display:flex;align-items:center;gap:.35rem;margin:0 auto 0 1.4rem;padding:4px;
+  border-radius:999px;background:rgba(255,255,255,.055);color:#eef3fb;
+  box-shadow:0 0 0 1px rgba(160,185,225,.2);
+  transition:background 1.4s ease,color 1.4s ease,box-shadow 1.4s ease;
+}
+html[data-theme="light"] .dn-bar{background:rgba(255,255,255,.86);color:#132033;box-shadow:0 0 0 1px rgba(20,55,100,.12),0 8px 22px -14px rgba(30,60,110,.4)}
+.dn-part{display:flex;align-items:center}
+.dn-bar .dn{
+  position:relative;flex:none;display:block;width:72px;height:33.5px;margin:0;padding:0;
+  border:0;border-radius:999px;background:#5f97cd;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  box-shadow:0 0 0 1px rgba(255,255,255,.75),0 6px 16px -6px rgba(40,60,95,.5);
+  box-shadow:0 0 0 1px rgba(255,255,255,.75);
   transition:box-shadow .8s ease,scale .35s cubic-bezier(.19,1,.22,1);
 }
-html:not([data-theme="light"]) #themeToggle.dn{
-  background:#0c0e18;
-  box-shadow:0 0 0 1px rgba(175,195,235,.28),0 6px 18px -8px rgba(0,0,0,.8);
-}
+html:not([data-theme="light"]) .dn-bar .dn{background:#0c0e18;box-shadow:0 0 0 1px rgba(175,195,235,.28)}
 /* finger-sized hit area without a bigger pill */
-#themeToggle.dn::before{content:'';position:absolute;inset:-5px -4px}
-#themeToggle.dn canvas{display:block;width:100%;height:100%;border-radius:inherit;pointer-events:none}
-#themeToggle.dn:active{scale:.95}
-#themeToggle.dn:focus-visible{outline:2px solid #46dcff;outline-offset:4px;border-radius:999px}
-@media (hover:hover){#themeToggle.dn:hover{scale:1.05}}
+.dn-bar .dn::before{content:'';position:absolute;inset:-6px -3px}
+.dn-bar .dn canvas{display:block;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.dn-bar .dn:active{scale:.95}
+.dn-bar .dn:focus-visible,.dn-bar .dn-info:focus-visible{outline:2px solid #46dcff;outline-offset:3px;border-radius:999px}
+@media (hover:hover){.dn-bar .dn:hover{scale:1.05}}
+.dn-bar .dn-info{
+  display:flex;align-items:baseline;gap:.4rem;margin:0;padding:.35rem .6rem .35rem .55rem;border:0;background:none;color:inherit;
+  font:500 .8rem/1.1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue','Segoe UI',Roboto,sans-serif;white-space:nowrap;
+  font-variant-numeric:tabular-nums;border-radius:999px;cursor:default;opacity:1}
+.dn-bar button.dn-info:not(:disabled){cursor:pointer}
+.dn-deg,.dn-hm{font-weight:650}
+.dn-deg:empty{display:none}
+.dn-name{opacity:.68;max-width:12ch;overflow:hidden;text-overflow:ellipsis}
+.dn-sec{margin-left:-.4rem;opacity:.5}
 
-/* the menu is full: drop the keyboard hint before anything gets squeezed */
-@media (max-width:1280px){nav .st-kbd{display:none}}
-/* inner pages also carry the weather pill, so they need room sooner */
+/* data-sky is set by daynight.js: each step gives up a little more */
+[data-sky]:not([data-sky="0"]) > .st-kbd{display:none}
+[data-sky="2"] .dn-sec,[data-sky="3"] .dn-sec,[data-sky="4"] .dn-sec{display:none}
+[data-sky="3"] .dn-deg,[data-sky="4"] .dn-deg{display:none}
+/* last step and phones: the words sit under each scene */
+html [data-sky="4"] > .dn-bar.dn-bar{gap:.5rem;padding:0;background:none;box-shadow:none}
+[data-sky="4"] .dn-part{flex-direction:column;gap:3px}
+[data-sky="4"] .dn{width:64px;height:29.8px}
+[data-sky="4"] .dn-info{gap:.22rem;padding:0;font-size:.6rem;line-height:1;max-width:66px;justify-content:center}
+[data-sky="4"] .dn-name{min-width:0}
+
+@media (max-width:380px){
+  [data-sky="4"] .dn-bar .dn{width:58px;height:27px}
+  [data-sky="4"] .dn-bar .dn-info{max-width:59px;font-size:.56rem}
+}
+
+/* the old weather pill lives on only as the card that opens from the words */
+nav .dn-bar .wx{position:absolute;left:0;top:100%;width:0;height:0;margin:0}
+nav .dn-bar .wx .wx-pill{display:none}
+
+/* inner pages: tighter links leave room for both skies */
 @media (min-width:1201px) and (max-width:1700px){
   nav > .nav-links{gap:0}
-  nav > .nav-links a{padding:.4rem .5rem;white-space:nowrap}
+  nav > .nav-links a{padding:.4rem .5rem}
 }
-@media (max-width:1500px){nav > .st-kbd{display:none}}
-@media (max-width:1400px){
-  nav .wx .wx-nepal-dot,nav .wx .wx-nepal-label,nav .wx .wx-nepal-time{display:none}
-}
-@media (max-width:1260px){nav .wx .wx-city,nav .wx .wx-dot{display:none}}
+@media (min-width:1201px){nav > .nav-links a{white-space:nowrap}nav > .nav-links{flex:none}}
+.nav-in > .nlinks{flex:none}
+.nav-in > .nlinks a{white-space:nowrap}
 @media (max-width:1200px){
-  nav > #themeToggle.dn{order:2;margin-left:auto;margin-right:.7rem}
-  nav > .nav-toggle{order:3}
+  nav > .dn-bar{margin:0 .8rem 0 auto}
+  nav > .st-kbd{display:none}
 }
 @media (max-width:980px){
-  .nav-in > #themeToggle.dn{order:2;margin-left:auto;margin-right:.7rem}
-  .nav-in > .ntoggle{order:3}
+  .nav-in > .dn-bar{margin:0 .8rem 0 auto}
 }
-@media (max-width:920px){#themeToggle.dn{width:76px;height:35px}}
 
 /* ---------- the whole page fades with the sun ---------- */
 .dn-dusk{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:0;
   background:linear-gradient(180deg,#3a1a24 0%,#7a3524 45%,#c8682f 78%,#5a2a20 100%)}
-html.dn-switch #themeToggle.dn{view-transition-name:dn-toggle}
+html.dn-switch .dn-bar{view-transition-name:dn-toggle}
 html.dn-switch::view-transition{pointer-events:none}
 html.dn-switch::view-transition-old(root){animation:none;opacity:1;filter:none;transform:none;mix-blend-mode:normal}
 html.dn-switch::view-transition-new(root){animation:dn-in 1.7s cubic-bezier(.45,.05,.4,1) both;mix-blend-mode:normal}
