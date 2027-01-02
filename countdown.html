@@ -9,7 +9,7 @@
 <meta name="description" content="Precision live chronometer counting down to October 1, 2027 with real-time days, hours, minutes, seconds and milliseconds.">
 <link rel="stylesheet" href="style.css?v=20261230p">
 <link rel="stylesheet" href="widgets.css?v=20261230p">
-<link rel="stylesheet" href="countdown.css?v=20261230p">
+<link rel="stylesheet" href="countdown.css?v=20270102a">
 <link rel="stylesheet" href="studio.css?v=20261230y">
 <link rel="stylesheet" href="daynight.css?v=20261230e">
 <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -146,7 +146,7 @@
     </div>
   </div>
   <section class="countdown-page-wrap cd-bday" aria-label="Birthday countdown">
-    <div class="countdown-scene cd-bday-scene" id="cd-bday">
+    <div class="countdown-scene cd-bday-scene" id="cd-bday" data-month="6" data-day="23">
       <canvas class="cd-bday-fx cd-bday-fx-back" aria-hidden="true"></canvas>
       <div class="countdown-tiles" role="timer" aria-live="off">
         <button class="countdown-tile hero-tile cd-bday-hero" type="button" style="--i:0" title="Celebrate">
@@ -177,6 +177,43 @@
       <div class="cd-bday-today" aria-live="polite">Happy Birthday <span class="cd-bday-emoji">🎉</span></div>
       <div class="cd-bday-foot">
         <span class="cd-bday-date">23 June</span>
+        <span class="cd-bday-pct" data-b="pct">0.00%</span>
+      </div>
+      <canvas class="cd-bday-fx cd-bday-fx-front" aria-hidden="true"></canvas>
+    </div>
+  </section>
+  <section class="countdown-page-wrap cd-bday cd-wife" aria-label="Wife's birthday countdown">
+    <div class="countdown-scene cd-bday-scene" id="cd-wife" data-month="9" data-day="4" data-theme-fx="hearts">
+      <canvas class="cd-bday-fx cd-bday-fx-back" aria-hidden="true"></canvas>
+      <div class="countdown-tiles" role="timer" aria-live="off">
+        <button class="countdown-tile hero-tile cd-bday-hero" type="button" style="--i:0" title="Celebrate">
+          <div class="countdown-liquid" aria-hidden="true"><i></i><i></i></div>
+          <strong data-b="d">—</strong>
+          <span>Days to 🎂</span>
+        </button>
+        <div class="countdown-tile" style="--i:1">
+          <div class="countdown-liquid" aria-hidden="true"><i></i><i></i></div>
+          <strong data-b="h">—</strong>
+          <span>Hours</span>
+        </div>
+        <div class="countdown-tile" style="--i:2">
+          <div class="countdown-liquid" aria-hidden="true"><i></i><i></i></div>
+          <strong data-b="m">—</strong>
+          <span>Minutes</span>
+        </div>
+        <div class="countdown-tile" style="--i:3">
+          <div class="countdown-liquid" aria-hidden="true"><i></i><i></i></div>
+          <strong data-b="s">—</strong>
+          <span>Seconds</span>
+        </div>
+        <div class="countdown-tile ms-tile" style="--i:4">
+          <strong data-b="ms">—</strong>
+          <span><span class="ms-radar-dot"></span> Millisec</span>
+        </div>
+      </div>
+      <div class="cd-bday-today" aria-live="polite">Happy Birthday <span class="cd-bday-emoji">❤️</span></div>
+      <div class="cd-bday-foot">
+        <span class="cd-bday-date">Wife <span class="cd-bday-emoji">❤️</span> 4 September</span>
         <span class="cd-bday-pct" data-b="pct">0.00%</span>
       </div>
       <canvas class="cd-bday-fx cd-bday-fx-front" aria-hidden="true"></canvas>
@@ -411,7 +448,7 @@ revealEls.forEach(el => observer.observe(el));
   tick(); setInterval(tick,250);
 })();
 </script>
-<script src="countdown-birthday.js?v=20261209a"></script>
+<script src="countdown-birthday.js?v=20270102a"></script>
 <script src="countdown-newyear.js?v=20261209a"></script>
 <script src="countdown-cinematic.js?v=20261118"></script>
 <script src="site.js?v=20261230p"></script>

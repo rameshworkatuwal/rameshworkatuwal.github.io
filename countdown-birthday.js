@@ -1,11 +1,12 @@
-/* Birthday countdown: next 23 June, 00:00 GST (UTC+4). On the day itself it shows "Happy Birthday".
+/* Birthday countdowns, one per .cd-bday-scene. The date comes from data-month / data-day
+   (next one, 00:00 GST, UTC+4). On the day itself the card shows "Happy Birthday".
+   data-theme-fx="hearts" swaps balloons and confetti for heart balloons and small hearts.
    Two canvases: back = slow balloons, drifting confetti, twinkles; front = confetti bursts
    (on first view, on tapping the days tile, and every few seconds on the day).
    Everything pauses when the card is off screen or the tab is hidden. */
-(function () {
-  var scene = document.getElementById('cd-bday');
-  if (!scene) return;
-  var GST = 4 * 3600000, MONTH = 5, DAY = 23;
+Array.prototype.forEach.call(document.querySelectorAll('.cd-bday-scene'), function (scene) {
+  var GST = 4 * 3600000, MONTH = +scene.dataset.month - 1, DAY = +scene.dataset.day;
+  var HEARTS = scene.dataset.themeFx === 'hearts';
   var q = function (k) { return scene.querySelector('[data-b="' + k + '"]'); };
   var el = { d: q('d'), h: q('h'), m: q('m'), s: q('s'), ms: q('ms'), pct: q('pct') };
   var hero = scene.querySelector('.cd-bday-hero');
@@ -56,7 +57,15 @@
   var back = scene.querySelector('.cd-bday-fx-back'), front = scene.querySelector('.cd-bday-fx-front');
   var bx = back.getContext('2d'), fx = front.getContext('2d');
   var W = 0, H = 0, DPR = 1;
-  var COLORS = ['#f472b6', '#fbbf24', '#a78bfa', '#38e1ff', '#fb7185', '#34d399'];
+  var COLORS = HEARTS ? ['#ff3b5c', '#fb7185', '#e11d48', '#ffb199', '#fda4af', '#fcd9a8']
+                      : ['#f472b6', '#fbbf24', '#a78bfa', '#38e1ff', '#fb7185', '#34d399'];
+  // heart path centred on 0,0, about 2r wide
+  function heart(x, r) {
+    x.beginPath(); x.moveTo(0, r * 0.95);
+    x.bezierCurveTo(-r * 1.5, -r * 0.05, -r * 0.95, -r * 1.15, 0, -r * 0.45);
+    x.bezierCurveTo(r * 0.95, -r * 1.15, r * 1.5, -r * 0.05, 0, r * 0.95);
+    x.closePath();
+  }
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pick(a) { return a[(Math.random() * a.length) | 0]; }
 
@@ -77,10 +86,11 @@
     var gr = x.createRadialGradient(24, 24, 2, 32, 32, 34);
     gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(0.18, col); gr.addColorStop(1, shade(col));
     x.fillStyle = gr;
-    x.beginPath(); x.ellipse(32, 34, 26, 31, 0, 0, Math.PI * 2); x.fill();
+    if (HEARTS) { x.save(); x.translate(32, 36); heart(x, 29); x.fill(); x.restore(); }
+    else { x.beginPath(); x.ellipse(32, 34, 26, 31, 0, 0, Math.PI * 2); x.fill(); }
     x.beginPath(); x.moveTo(28, 66); x.lineTo(36, 66); x.lineTo(32, 71); x.closePath(); x.fillStyle = shade(col); x.fill();
     x.fillStyle = 'rgba(255,255,255,.55)';
-    x.beginPath(); x.ellipse(22, 22, 5, 9, -0.5, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.ellipse(HEARTS ? 17 : 22, HEARTS ? 25 : 22, HEARTS ? 4 : 5, HEARTS ? 7 : 9, HEARTS ? 0.5 : -0.5, 0, Math.PI * 2); x.fill();
     return (sprites[col] = c);
   }
   function shade(hex) {
@@ -143,8 +153,10 @@
       if (c.y > H + 12) drift[i] = newDrift(false);
       bx.globalAlpha = light ? 0.5 : 0.65;
       bx.fillStyle = c.col;
-      bx.save(); bx.translate(cx, c.y); bx.rotate(c.rot); bx.scale(1, Math.cos(t * 3 + c.ph));
-      bx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); bx.restore();
+      bx.save(); bx.translate(cx, c.y);
+      if (HEARTS) { bx.rotate(Math.sin(t * c.sw + c.ph) * 0.5); heart(bx, c.w * 0.75); bx.fill(); }
+      else { bx.rotate(c.rot); bx.scale(1, Math.cos(t * 3 + c.ph)); bx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); }
+      bx.restore();
     }
     // balloons with strings
     bx.lineWidth = 1;
@@ -175,7 +187,8 @@
       fx.globalAlpha = Math.min(1, (p.max - p.life) * 2);
       fx.fillStyle = p.col;
       fx.save(); fx.translate(p.x, p.y); fx.rotate(p.rot);
-      if (p.round) { fx.beginPath(); fx.arc(0, 0, p.h * 0.7, 0, 6.283); fx.fill(); }
+      if (HEARTS) { heart(fx, p.w * 0.85); fx.fill(); }
+      else if (p.round) { fx.beginPath(); fx.arc(0, 0, p.h * 0.7, 0, 6.283); fx.fill(); }
       else { fx.scale(1, Math.cos(p.rot * 1.7)); fx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
       fx.restore();
     }
@@ -217,4 +230,4 @@
     var r = hero.getBoundingClientRect(), s = scene.getBoundingClientRect();
     burst(r.left - s.left + r.width / 2, r.top - s.top + r.height / 2, W < 560 ? 90 : 140, Math.PI, -Math.PI / 2);
   });
-})();
+});
